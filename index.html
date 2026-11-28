@@ -202,17 +202,19 @@ ul.list{margin:0;padding-left:1.15em;display:grid;gap:6px}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .chip[aria-pressed="true"] span{color:var(--paper);opacity:.8}
 .chip[aria-pressed="true"] .kb{background:var(--paper);color:var(--ink)}
-.ruler{position:relative;height:84px}
-.ruler-track{position:absolute;left:0;right:0;top:36px;height:22px;border-radius:4px;background-color:var(--card);border:1px solid var(--line);
+.ruler{position:relative;height:calc(var(--rt,36px) + 48px)}
+.ruler-track{position:absolute;left:0;right:0;top:var(--rt,36px);height:22px;border-radius:4px;background-color:var(--card);border:1px solid var(--line);
   background-image:linear-gradient(to right,var(--ink2) 1.5px,transparent 1.5px),linear-gradient(to right,var(--line) 1px,transparent 1px);
   background-size:calc(100%/6) 100%,calc(100%/72) 45%;background-repeat:repeat-x}
-.ruler-sel{position:absolute;top:36px;height:22px;background:var(--sun);opacity:.5;border-radius:3px;transition:left .25s,width .25s}
+.ruler-sel{position:absolute;top:var(--rt,36px);height:22px;background:var(--sun);opacity:.5;border-radius:3px;transition:left .25s,width .25s}
 .ruler-mark{position:absolute;width:2px;background:var(--k);bottom:26px}
 .ruler-mark span{position:absolute;top:0;left:5px;font-size:.74rem;font-weight:700;color:var(--k);white-space:nowrap}
 .ruler-mark.right span{left:auto;right:5px}
-.ruler-lab{position:absolute;top:62px;font-size:.78rem;color:var(--muted);transform:translateX(-50%);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ruler-lab{position:absolute;top:calc(var(--rt,36px) + 26px);font-size:.78rem;color:var(--muted);transform:translateX(-50%);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ruler-lab.first{transform:none}
 .ruler-lab.end{transform:translateX(-100%)}
+.ruler-lab .sh{display:none}
+@media (max-width:560px){.ruler-lab .lg{display:none}.ruler-lab .sh{display:inline}}
 .stage-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
 .stage-head h2{font-size:clamp(2rem,5vw,3rem)}
 .stage-head .nick{font-family:var(--display);font-size:1.25rem;color:var(--sun);margin-top:4px}
@@ -683,8 +685,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
       <div class="tbl" style="border:0"><table style="min-width:0">
         <thead><tr><th>Edad</th><th>AEP 2024</th><th>OMS 2019</th></tr></thead>
         <tbody>
-          <tr><td class="num">0–1 año</td><td>Ninguna pantalla</td><td>No recomendadas</td></tr>
-          <tr><td class="num">1 año</td><td>Ninguna pantalla</td><td>No recomendadas</td></tr>
+          <tr><td class="num">Menos de 2 años</td><td>Ninguna pantalla</td><td>No recomendadas</td></tr>
           <tr><td class="num">2–4 años</td><td>Ninguna pantalla</td><td>Máximo 1 h; cuanto menos, mejor</td></tr>
           <tr><td class="num">5–6 años</td><td>Ninguna pantalla</td><td>—</td></tr>
           <tr><td class="num">7–12 años</td><td>Máximo 1 h al día</td><td>—</td></tr>
@@ -971,7 +972,7 @@ var STAGES = [
   lang:["Hace «aaa», «ooo» (gorjeos) y te responde cuando le hablas.","Gira la cabeza hacia tu voz.","Se turna contigo haciendo sonidos, pedorretas y grititos."],
   social:["Sonríe por iniciativa propia para llamar tu atención.","Ríe.","Reconoce a las personas conocidas.","Le gusta mirarse en el espejo."],
   sleep:["12–16 h en 24 h, siestas incluidas.","A los 6 meses, un 38 % no duerme 6 h seguidas: es normal.","Deja de envolverlo cuando intente girarse."],
-  food:["Lactancia materna exclusiva hasta los 6 meses (OMS).","La alimentación complementaria, no antes de los 4 meses ni más tarde de los 6 (AEP).","Se acerca el momento cuando se sostiene sentado con poca ayuda y se interesa por vuestra comida."],
+  food:["Lactancia materna exclusiva hasta los 6 meses (OMS).","La alimentación complementaria empieza hacia los 6 meses. Si por algún motivo se adelanta, nunca antes de los 4 ni más tarde de los 6 (AEP): las dos recomendaciones encajan.","Se acerca el momento cuando se sostiene sentado con poca ayuda y se interesa por vuestra comida."],
   acomp:["Una manta en el suelo con objetos seguros para coger, chupar y golpear.","Déjale llevarse a la boca cosas seguras: así aprende.","Imita sus sonidos y espera su respuesta: es una conversación.","«Leed» juntos: mirad imágenes y nombradlas.","Lee su estado: si gira la cara o bosteza, necesita una pausa.","Poco tiempo en hamacas y sillitas."],
   cons:["No intenta coger objetos.","No ríe ni hace sonidos.","No se gira hacia un sonido o una voz.","No sostiene la cabeza a los 4–5 meses.","Ha perdido alguna habilidad."],
   src:"CDC/AAP 2022 (hitos de 4 y 6 meses) · OMS · AEP 2024 · Pennestri 2018 · Kuhl 2003" },
@@ -1128,7 +1129,7 @@ var MONT_TEXT="María Montessori observó etapas en las que el niño se siente a
 var MONT_SRC="American Montessori Society; Montessori Academy; AMI";
 
 var WHO=[{name:"Sentarse sin apoyo",a:3.8,b:9.2},{name:"De pie con ayuda",a:4.8,b:11.4},{name:"Gatear",a:5.2,b:13.5},{name:"Caminar con ayuda",a:5.9,b:13.7},{name:"De pie sin ayuda",a:6.9,b:16.9},{name:"Caminar solo",a:8.2,b:17.6}];
-var SLEEP=[{name:"0–3 meses",a:14,b:17,s:"OMS",m:[0,4]},{name:"4–11 meses",a:12,b:16,s:"OMS · AASM",m:[4,12]},{name:"1–2 años",a:11,b:14,s:"OMS · AASM",m:[12,36]},{name:"3–5 años",a:10,b:13,s:"OMS · AASM",m:[36,72]},{name:"6 años",a:9,b:12,s:"AASM",m:[72,84]}];
+var SLEEP=[{name:"0–3 meses",a:14,b:17,s:"OMS",m:[0,4]},{name:"4–11 meses",a:12,b:16,s:"OMS · AASM",m:[4,12]},{name:"1 y 2 años",a:11,b:14,s:"12–35 meses · OMS · AASM",m:[12,36]},{name:"3, 4 y 5 años",a:10,b:13,s:"36–71 meses · OMS · AASM",m:[36,72]},{name:"6 años o más",a:9,b:12,s:"AASM",m:[72,84]}];
 var SCREENS=[{m:9,t:"cribado del desarrollo"},{m:18,t:"cribado del desarrollo y de autismo"},{m:24,t:"cribado de autismo"},{m:30,t:"cribado del desarrollo"}];
 
 var SITS=[
@@ -1218,7 +1219,7 @@ var MYTHS=[
 ];
 var SOURCES=[
  {g:"Desarrollo e hitos",items:[
-  ["CDC/AAP — Learn the Signs. Act Early (hitos de 2 meses a 5 años, 2022)","https://www.cdc.gov/ncbddd/actearly/milestones/"],
+  ["CDC/AAP — Learn the Signs. Act Early (hitos de 2 meses a 5 años, 2022)","https://www.cdc.gov/act-early/milestones/index.html"],
   ["CDC — Milestone Moments (cuaderno completo con consejos)","https://cdc.gov/act-early/media/pdfs/2025/05/Milestone-Moments-Booklet21_Eng_Sng_FNL-508-1.pdf"],
   ["Kennedy Krieger — Revisión de los hitos al 75 % (Pediatrics, 2022)","https://www.kennedykrieger.org/stories/news-and-updates/general-news-releases/new-pediatric-checklist-uses-data-and-clinician-experience-better-define-developmental-milestones"],
   ["OMS — Motor development milestones (ventanas de logro)","https://www.who.int/tools/child-growth-standards/standards/motor-development-milestones"],
@@ -1230,13 +1231,14 @@ var SOURCES=[
   ["Hess et al. — Periodo sensible y ambliopía","https://pmc.ncbi.nlm.nih.gov/articles/PMC2674474"],
   ["Pikler — Principios (WAIMH Perspectives)","https://perspectives.waimh.org/wp-content/uploads/sites/9/2017/05/Introducing-the-Piklerian-developmental-approach-History-and-principles.pdf"],
   ["American Montessori Society — Características de 2½ a 6 años","https://amshq.org/-/media/Files/AMSHQ/Families/Montessori-at-Home/Early-Childhood-Characteristics.ashx?la=en"],
-  ["Montessori Academy — Periodos sensibles","https://montessoriacademy.com.au/how-to-recognise-and-support-sensitive-periods-in-your-childs-devel"]]},
+  ["Montessori Academy — Periodos sensibles","https://montessoriacademy.com.au/how-to-recognise-and-support-sensitive-periods-in-your-childs-development/"]]},
  {g:"Sueño",items:[
   ["AASM — Consenso de horas de sueño pediátrico (2016)","https://pmc.ncbi.nlm.nih.gov/articles/PMC5078711/"],
   ["OMS — Actividad física, sedentarismo y sueño en menores de 5 años (2019)","https://www.who.int/publications/i/item/9789241550536"],
   ["AAP — Sueño seguro, recomendaciones 2022","https://healthychildren.org/English/news/Pages/safe-sleep-back-is-best-avoid-soft-bedding-inclined-surfaces-and-bedsharing.aspx"],
   ["AEP — Colecho, muerte súbita y lactancia (resumen Preevid)","https://www.murciasalud.es/preevid/24918"],
-  ["Pennestri et al. — Sueño ininterrumpido y desarrollo (2018)","https://healthenews.mcgill.ca/parents-shouldnt-worry-if-their-infant-doesnt-sleep-through-the-night-by-6-12-months-of-age/"],
+  ["Pennestri et al. — Sueño ininterrumpido, desarrollo y estado de ánimo materno (Pediatrics 2018)","https://doi.org/10.1542/peds.2017-4330"],
+  ["Universidad McGill — Resumen divulgativo del estudio de Pennestri","https://healthenews.mcgill.ca/parents-shouldnt-worry-if-their-infant-doesnt-sleep-through-the-night-by-6-12-months-of-age/"],
   ["Gradisar et al. — Intervenciones de sueño, ensayo (Pediatrics 2016)","https://pubmed.ncbi.nlm.nih.gov/27221288/"],
   ["Leung et al. — Terrores nocturnos, revisión (2021)","https://pmc.ncbi.nlm.nih.gov/articles/PMC8193803/"],
   ["NHS Highland — El llanto del bebé (curva de Barr)","https://www.nhshighland.scot.nhs.uk/your-services/all-services-a-z/maternity-and-neonatal/after-you-ve-had-your-baby/crying-and-your-baby/"]]},
@@ -1385,6 +1387,7 @@ function route(){
   $$("#side a[data-v]").forEach(function(a){ if(a.getAttribute("data-v")===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   $$("#tabbar a").forEach(function(a){ a.classList.toggle("on",a.getAttribute("data-k")===v); });
   closeDrawer();
+  if(v==="etapas"){ renderRuler(); scrollChips(); }
   if(pendingFlash){ var t=pendingFlash; pendingFlash=null; setTimeout(function(){flash(t);},40); }
   else if(changed){ window.scrollTo(0,0); }
 }
@@ -1409,7 +1412,7 @@ function renderHome(){
   h+="<div class='kids'>";
   KIDS.forEach(function(k){
     var si=stageIndex(k.months), st=si>=0?STAGES[si]:null, sl=sleepFor(k.months), sc=k.months<31?nextScreen(k.months):null;
-    h+="<article class='kid' style='--k:"+k.color+"'><div class='kid-h'><span class='kid-av'>"+esc(k.name.charAt(0).toUpperCase())+"</span><div><h3>"+esc(k.name)+"</h3><p>"+ageText(k.chrono)+(k.corr!=null?" · "+ageText(k.corr)+" corregidos":"")+"</p></div></div>";
+    h+="<article class='kid' style='--k:"+k.color+"' data-idx='"+esc(k.name)+" · "+esc(ageText(k.chrono))+"'><div class='kid-h'><span class='kid-av'>"+esc(k.name.charAt(0).toUpperCase())+"</span><div><h3>"+esc(k.name)+"</h3><p>"+ageText(k.chrono)+(k.corr!=null?" · "+ageText(k.corr)+" corregidos":"")+"</p></div></div>";
     if(st){
       h+="<button type='button' class='stagebtn' data-stage='"+si+"'>"+st.label+" <span>· "+st.nick+"</span></button><dl>";
       h+="<dt>Ahora</dt><dd><div class='keychips'>"+st.keys.map(function(x){return "<span>"+x+"</span>";}).join("")+"</div></dd>";
@@ -1423,7 +1426,7 @@ function renderHome(){
     h+="</article>";
   });
   BABIES.forEach(function(b){
-    h+="<article class='kid' style='--k:"+b.color+"'><div class='kid-h'><span class='kid-av'>"+icon("bebe")+"</span><div><h3>"+esc(b.name)+"</h3><p>En camino</p></div></div><dl>";
+    h+="<article class='kid' style='--k:"+b.color+"' data-idx='"+esc(b.name)+" · en camino'><div class='kid-h'><span class='kid-av'>"+icon("bebe")+"</span><div><h3>"+esc(b.name)+"</h3><p>En camino</p></div></div><dl>";
     if(b.days>=0) h+="<dt>Fecha</dt><dd>"+fmtDate(b.due)+" · "+(b.weeks<=1?"esta semana":"dentro de "+b.weeks+" semanas")+"</dd>";
     else h+="<dt>Fecha</dt><dd>La fecha prevista ya ha pasado. Cuando nazca, cambia «En camino» por «Ya ha nacido» en Mi familia.</dd>";
     if(KIDS.length) h+="<dt>Hermanos</dt><dd>"+KIDS.map(function(k){return esc(k.name)+" tendrá "+ageText(monthsBetween(k.birth,b.due));}).join("; ")+".</dd>";
@@ -1439,10 +1442,10 @@ function renderHome(){
 }
 function forNow(){
   var out=[], sc=sibScenario();
-  if(sc && sc.type==="espera") out.push({v:"hermano",i:"hermano",h:"Llega un hermano",d:"Cómo preparar a "+sc.olders.map(function(o){return o.k.name;}).join(" y ")+" antes del parto, y qué puede pasar después."});
+  if(sc && sc.type==="espera") out.push({v:"hermano",i:"hermano",h:"Llega un hermano",d:"Cómo preparar a "+sc.olders.map(function(o){return esc(o.k.name);}).join(" y ")+" antes del parto, y qué puede pasar después."});
   if(sc && sc.type==="reciente") out.push({v:"hermano",i:"hermano",h:"Hermano reciente",d:"Celos, regresiones y preferencia por uno de los padres: qué es normal y qué ayuda."});
   var tant=KIDS.filter(function(k){return k.months>=18&&k.months<48;});
-  if(tant.length) out.push({v:"emociones",i:"emociones",h:"Edad de más rabietas",d:tant.map(function(k){return k.name;}).join(" y ")+" está en la franja de 18 a 48 meses. Qué hacer antes, durante y después."});
+  if(tant.length) out.push({v:"emociones",i:"emociones",h:"Edad de más rabietas",d:tant.map(function(k){return esc(k.name);}).join(" y ")+" está en la franja de 18 a 48 meses. Qué hacer antes, durante y después."});
   var babies=KIDS.filter(function(k){return k.months<12;});
   if(babies.length || BABIES.some(function(b){return b.weeks<=16;})) out.push({v:"sueno",i:"sueno",h:"Sueño seguro el primer año",d:"Boca arriba, cuna despejada, en vuestra habitación; y qué dicen la AEP y la AAP sobre el colecho.",t:"[data-idx='Sueño seguro del bebé (AAP 2022)']"});
   var sep=KIDS.filter(function(k){return k.months>=6&&k.months<24;});
@@ -1547,15 +1550,22 @@ function renderChips(){
 }
 function renderRuler(){
   var r=$("#ruler"); $$(".ruler-lab,.ruler-mark",r).forEach(function(n){n.remove();});
-  for(var y=0;y<=6;y++){ var l=document.createElement("span"); l.className="ruler-lab"+(y===0?" first":"")+(y===6?" end":""); l.style.left=(y/6*100)+"%"; l.textContent=y===0?"0":y+(y===1?" año":" años"); r.appendChild(l); }
+  for(var y=0;y<=6;y++){ var l=document.createElement("span"); l.className="ruler-lab"+(y===0?" first":"")+(y===6?" end":""); l.style.left=(y/6*100)+"%"; l.innerHTML=y===0?"0":"<span class='lg'>"+y+(y===1?" año":" años")+"</span><span class='sh'>"+y+" a</span>"; r.appendChild(l); }
   var s=STAGES[cur]; var sel=$("#rulerSel"); sel.style.left=(s.from/72*100)+"%"; sel.style.width=((s.to-s.from)/72*100)+"%";
-  KIDS.forEach(function(k,j){
-    if(k.months>72) return;
-    var pct=k.months/72*100, mk=document.createElement("div");
-    mk.className="ruler-mark"+(pct>78?" right":""); mk.style.left="calc("+pct+"% - 1px)"; mk.style.setProperty("--k",k.color);
-    mk.style.top=(j%2?"16px":"0");
+  // Cada etiqueta va en el primer carril libre: así no se tapan aunque haya varios hijos de edades parecidas.
+  var W=r.clientWidth||700, lanes=[], marks=[];
+  KIDS.filter(function(k){return k.months<=72;}).slice().sort(function(a,b){return a.months-b.months;}).forEach(function(k){
+    var pct=k.months/72*100, mk=document.createElement("div"), right=pct>78;
+    mk.className="ruler-mark"+(right?" right":""); mk.style.left="calc("+pct+"% - 1px)"; mk.style.setProperty("--k",k.color);
     mk.innerHTML="<span>"+esc(k.name)+" · "+shortAge(k.months)+"</span>"; r.appendChild(mk);
+    var x=pct/100*W, w=(mk.firstChild.offsetWidth||(k.name.length+8)*7)+5;
+    var a=right?x-w:x, b=right?x:x+w, lane=0;
+    while(lane<lanes.length && lanes[lane]>a-6) lane++;
+    lanes[lane]=b; marks.push([mk,lane]);
   });
+  var n=Math.max(2,lanes.length);
+  r.style.setProperty("--rt",(n*16+4)+"px");
+  marks.forEach(function(m){ m[0].style.top=(m[1]*16)+"px"; });
 }
 function renderStage(){
   var s=STAGES[cur], box=$("#stage");
@@ -1576,8 +1586,12 @@ function renderStage(){
   $("#prevS").addEventListener("click",function(){selectStage(cur-1);});
   $("#nextS").addEventListener("click",function(){selectStage(cur+1);});
 }
-function selectStage(i){ if(i<0||i>=STAGES.length) return; cur=i; store("crecer_etapa",String(i)); renderChips(); renderRuler(); renderStage();
-  var c=$("#chips").children[i]; if(c&&c.scrollIntoView){ try{c.scrollIntoView({block:"nearest",inline:"nearest"});}catch(e){} } }
+function scrollChips(){
+  var box=$("#chips"), c=box&&box.children[cur]; if(!c||!box.clientWidth) return;
+  var l=c.offsetLeft-box.offsetLeft, r=l+c.offsetWidth;
+  if(l<box.scrollLeft+8||r>box.scrollLeft+box.clientWidth-8) box.scrollLeft=Math.max(0,l-(box.clientWidth-c.offsetWidth)/2);
+}
+function selectStage(i){ if(i<0||i>=STAGES.length) return; cur=i; store("crecer_etapa",String(i)); renderChips(); renderRuler(); renderStage(); scrollChips(); }
 
 /* ===================== GRÁFICOS ===================== */
 function axisRow(min,max,ticks,fmt,lab){
@@ -1640,7 +1654,7 @@ function bars(id,rows,color){
 function renderEmoFam(){
   var ks=KIDS.filter(function(k){return k.months>=12&&k.months<60;});
   if(!ks.length){ $("#emoFam").innerHTML=""; return; }
-  $("#emoFam").innerHTML="<div class='famnote'><div class='fh'>"+icon("familia")+"En vuestra familia</div><ul>"+ks.map(function(k){
+  $("#emoFam").innerHTML="<div class='famnote' data-idx='Rabietas en vuestra familia'><div class='fh'>"+icon("familia")+"En vuestra familia</div><ul>"+ks.map(function(k){
     var m=k.months, t;
     if(m<18) t="empiezan las primeras rabietas; distraer o dejar que pasen es válido";
     else if(m<24) t="el 87 % de los niños de su edad tiene rabietas";
@@ -1669,7 +1683,7 @@ function renderSib(){
     ph=sc.baby.chrono<1?"primeros":"meses";
     msg="<b>"+esc(sc.baby.name)+"</b> tiene "+ageText(sc.baby.chrono)+". "+sc.olders.map(function(o){return esc(o.k.name)+" tenía "+ageText(o.ageAt);}).join("; ")+" cuando nació.";
   }
-  box.innerHTML="<div class='famnote'><div class='fh'>"+icon("familia")+"En vuestra familia</div><p>"+msg+"</p><p class='small'>La fase en la que estáis y la edad del mayor están marcadas abajo.</p></div>";
+  box.innerHTML="<div class='famnote' data-idx='Nuevo hermano en vuestra familia'><div class='fh'>"+icon("familia")+"En vuestra familia</div><p>"+msg+"</p><p class='small'>La fase en la que estáis y la edad del mayor están marcadas abajo.</p></div>";
   var step=$("#sibSteps .step[data-ph='"+ph+"']");
   if(step){ step.classList.add("now"); var t=document.createElement("span"); t.className="nowtag"; t.textContent="Ahora estáis aquí"; step.insertBefore(t,step.firstChild); }
   $$("#sibAgeTbl tbody tr").forEach(function(tr){
@@ -1684,7 +1698,7 @@ function renderAlertFam(){
   $$("#teaDl .hl, #motorAl .hl").forEach(function(n){n.classList.remove("hl");});
   var ks=KIDS.filter(function(k){return k.months<72;});
   if(!ks.length){ box.innerHTML=""; return; }
-  box.innerHTML="<div class='famnote'><div class='fh'>"+icon("familia")+"En vuestra familia</div><ul>"+ks.map(function(k){
+  box.innerHTML="<div class='famnote' data-idx='Cribados y revisiones de vuestra familia'><div class='fh'>"+icon("familia")+"En vuestra familia</div><ul>"+ks.map(function(k){
     var sc=k.months<31?nextScreen(k.months):null, si=stageIndex(k.months);
     return "<li>"+badge(k,shortAge(k.months))+" Revisa los hitos de su etapa"+(si>=0?" ("+STAGES[si].label+")":"")+(sc?"; próximo cribado recomendado a los "+sc.m+" meses ("+sc.t+")":"")+".</li>";
   }).join("")+"</ul></div>";
@@ -1738,6 +1752,7 @@ function renderStatic(){
 function renderFamily(){
   renderFamMini(); renderHome(); renderChips(); renderRuler(); renderStage(); renderGantt(); renderWin(); renderWho(); renderSleep();
   renderEmoFam(); renderSib(); renderAlertFam(); renderSitFilters(); renderSits();
+  buildIndex();
 }
 
 /* ===================== BÚSQUEDA ===================== */
@@ -1803,7 +1818,6 @@ loadFam(); computeFam();
 var saved=parseInt(load("crecer_etapa"),10);
 if(!isNaN(saved)&&saved>=0&&saved<STAGES.length) cur=saved; else if(KIDS.length){ var si0=stageIndex(KIDS[KIDS.length-1].months); if(si0>=0) cur=si0; }
 renderStatic(); renderEditor(); bindEditor(); renderFamily();
-buildIndex();
 
 sov=$("#sov"); qIn=$("#q"); qRes=$("#qRes"); qh=$("#qh"); qhRes=$("#qhRes");
 $("#qTrigger").addEventListener("click",openSearch);
@@ -1819,6 +1833,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="/" && !/input|textarea|select/i.test((e.target.tagName||"")) && !e.target.isContentEditable){ e.preventDefault(); openSearch(); }
 });
 window.addEventListener("hashchange",route);
+var rzT=null; window.addEventListener("resize",function(){ clearTimeout(rzT); rzT=setTimeout(function(){ if(curView==="etapas"){ renderRuler(); scrollChips(); } },120); });
 route();
 })();
 </script>
