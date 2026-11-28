@@ -550,6 +550,36 @@ td .kbs{margin-top:6px}
 .mine-tag{background:var(--sun);color:var(--on)}
 @media (max-width:600px){.edlinks>div{grid-template-columns:1fr}}
 
+/* Alimentación y BLW: bloques, alimentos probados y menú inferior */
+.bblk{display:grid;gap:30px;align-content:start}
+.blknav{min-width:0;max-width:100%;position:sticky;top:calc(var(--top) + env(safe-area-inset-top,0px));z-index:30;background:var(--paper);padding:8px 0;margin:-14px 0 -6px;border-bottom:1px solid var(--line)}
+.blknav .agesel{width:100%;box-sizing:border-box;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;max-width:100%}
+.blknav .agesel button{flex:none}
+.blknav .agesel small{font-weight:400;color:var(--muted)}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:7px 10px;border-radius:8px}
+.trow:nth-child(odd){background:var(--soft)}
+.trow.on .tname{font-weight:700}
+.tchk{display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0}
+.tchk input{width:20px;height:20px;margin:0;flex:none}
+.tmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.tmeta input,.tmeta select{font:inherit;font-size:.86rem;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}
+.trow.g-si .tname::after{content:" ♥";color:var(--emo)}
+.trow.g-rx{background:var(--alert-soft)!important}
+.tgrp{display:grid;gap:6px}
+.tgrp h4{margin:0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:baseline}
+.tgrp h4 small{letter-spacing:0;text-transform:none;font-weight:400}
+.tsug{display:grid;gap:6px;background:var(--accent-soft);border-radius:var(--r);padding:12px 14px}
+.ftag.ok{background:var(--motor);color:var(--on)}
+.bsheet{position:fixed;inset:0;z-index:65;background:rgba(10,14,20,.45);display:flex;align-items:flex-end}
+.bs-panel{width:100%;background:var(--card);border-radius:18px 18px 0 0;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(76px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));display:grid;gap:4px;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.bs-item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:12px;color:var(--ink);text-decoration:none}
+.bs-item:hover,.bs-item:focus-visible{background:var(--soft)}
+.bs-ic{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.bs-ic svg{width:24px;height:24px}
+.bs-item b{display:block;font-size:1.02rem}
+.bs-item small{display:block;color:var(--ink2);font-size:.86rem}
+@media (max-width:640px){.trow{grid-template-columns:1fr}.tmeta{justify-content:flex-start;padding-left:30px}}
+
 /* Fuentes y paginación */
 .srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .srcs h3{font-size:1.15rem;margin-bottom:8px}
@@ -793,6 +823,8 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
   </div>
   <div id="blwFam"></div>
 
+  <nav class="blknav" aria-label="Secciones de Alimentación y BLW"><div class="agesel" id="blwNav" role="group" aria-label="Secciones"></div></nav>
+<div class="bblk" data-blk="empezar" hidden>
   <div class="grid2">
     <div class="prose" data-idx="Qué es el BLW y qué dice la investigación (BLISS)">
       <h3 class="h3">Qué dice la investigación</h3>
@@ -842,6 +874,8 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
     </div>
   </div>
 
+</div>
+<div class="bblk" data-blk="seguridad" hidden>
   <div class="sec" data-idx="Arcada o atragantamiento: cómo distinguirlos">
     <h3>¿Arcada o atragantamiento?</h3>
     <div class="tbl"><table>
@@ -856,6 +890,43 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
     <div class="btns"><button type="button" class="btn primary" data-go="alerta" data-target="#choke">Ver los primeros auxilios paso a paso</button></div>
   </div>
 
+  <div class="panel sec" data-idx="Alimentos con riesgo de atragantamiento: frutos secos, uvas, salchichas">
+    <h3>Alimentos con más riesgo de atragantamiento</h3>
+    <ul class="list">
+      <li><b>Frutos secos enteros o a trozos</b>: no antes de los 5 años. Molidos o en crema, sí.</li>
+      <li><b>Uvas, cerezas, arándanos grandes, tomates cherry y aceitunas</b>: en cuartos a lo largo.</li>
+      <li><b>Salchichas</b>: en bastones a lo largo, nunca en rodajas.</li>
+      <li><b>Manzana, zanahoria y otras verduras duras</b>: cocidas, ralladas o en láminas muy finas.</li>
+      <li><b>Palomitas, caramelos duros, chicles y gominolas</b>: no antes de los 5 años.</li>
+      <li>Carne dura o fibrosa, pescado con espinas, piel suelta de pollo.</li>
+      <li>Pan muy tierno, que hace bola: mejor tostado y en tiras.</li>
+      <li>Crema de cacahuete a cucharadas: siempre extendida fina.</li>
+    </ul>
+    <p class="srcline">AEP · AEPap (BLISS)</p>
+  </div>
+
+  <div class="sec" data-idx="Qué no darle al bebé y qué limitar: miel, sal, pescados con mercurio, bebida de arroz, espinacas">
+    <h3>Qué no darle y qué limitar</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Alimento</th><th>Cuándo</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Miel (también en preparaciones caseras)</td><td>No antes de los 12 meses</td><td>Riesgo de botulismo infantil.</td></tr>
+        <tr><td>Sal y azúcar añadidos</td><td>Nada el primer año; después, cuanto menos mejor</td><td>Sus riñones aún maduran y el azúcar acostumbra al sabor dulce.</td></tr>
+        <tr><td>Zumos y bebidas azucaradas</td><td>Zumos, no antes del año; bebidas azucaradas, nunca</td><td>Mejor la fruta entera y el agua.</td></tr>
+        <tr><td>Leche de vaca como bebida</td><td>A partir de los 12 meses</td><td>Antes, solo en preparaciones, yogur o queso. No sustituye a la leche materna ni a la de fórmula.</td></tr>
+        <tr><td>Bebidas vegetales</td><td>La de arroz, no antes de los 6 años; las demás no sustituyen a la leche el primer año</td><td>El arroz acumula arsénico. Son pobres en nutrientes para un bebé.</td></tr>
+        <tr><td>Espinacas y acelgas</td><td>Mejor después del año; de 1 a 3 años, como mucho una ración al día</td><td>Nitratos. Si se usan antes del año, que sean menos del 20 % del plato.</td></tr>
+        <tr><td>Pez espada, atún rojo, tiburón (cazón, marrajo, tintorera) y lucio</td><td>No antes de los 10 años</td><td>Mercurio. El atún claro en lata y el resto de pescados, sí.</td></tr>
+        <tr><td>Cabezas de gambas, langostinos y cigalas</td><td>Mejor evitarlas en la infancia</td><td>Cadmio.</td></tr>
+        <tr><td>Huevo o carne poco hechos, leche cruda y quesos de leche cruda</td><td>Mejor evitarlos en niños pequeños</td><td>Salmonela, listeria y otras bacterias.</td></tr>
+        <tr><td>Embutidos, galletas, bollería y ultraprocesados</td><td>Lo menos posible</td><td>Mucha sal, azúcar y grasas de mala calidad.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="srcline">AESAN (mercurio, nitratos, arsénico, cadmio) · OMS 2023 · AEP</p>
+  </div>
+
+</div>
+<div class="bblk" data-blk="cortes" hidden>
   <div class="sec" data-idx="Cómo cortar los alimentos según la edad: bastones, pinza, trocitos">
     <h3>Cómo cortar según la edad</h3>
     <div class="seq" id="blwCuts">
@@ -883,6 +954,8 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
     <p class="srcline">AEPap (BLISS) · AEP · OMS 2023</p>
   </div>
 
+</div>
+<div class="bblk" data-blk="nutricion" hidden>
   <div class="grid2">
     <div class="panel sec" data-idx="Hierro en la alimentación del bebé: carne, legumbres, vitamina C">
       <h3>Hierro en cada comida</h3>
@@ -912,41 +985,31 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
     </div>
   </div>
 
-  <div class="sec" data-idx="Qué no darle al bebé y qué limitar: miel, sal, pescados con mercurio, bebida de arroz, espinacas">
-    <h3>Qué no darle y qué limitar</h3>
-    <div class="tbl"><table>
-      <thead><tr><th>Alimento</th><th>Cuándo</th><th>Por qué</th></tr></thead>
-      <tbody>
-        <tr><td>Miel (también en preparaciones caseras)</td><td>No antes de los 12 meses</td><td>Riesgo de botulismo infantil.</td></tr>
-        <tr><td>Sal y azúcar añadidos</td><td>Nada el primer año; después, cuanto menos mejor</td><td>Sus riñones aún maduran y el azúcar acostumbra al sabor dulce.</td></tr>
-        <tr><td>Zumos y bebidas azucaradas</td><td>Zumos, no antes del año; bebidas azucaradas, nunca</td><td>Mejor la fruta entera y el agua.</td></tr>
-        <tr><td>Leche de vaca como bebida</td><td>A partir de los 12 meses</td><td>Antes, solo en preparaciones, yogur o queso. No sustituye a la leche materna ni a la de fórmula.</td></tr>
-        <tr><td>Bebidas vegetales</td><td>La de arroz, no antes de los 6 años; las demás no sustituyen a la leche el primer año</td><td>El arroz acumula arsénico. Son pobres en nutrientes para un bebé.</td></tr>
-        <tr><td>Espinacas y acelgas</td><td>Mejor después del año; de 1 a 3 años, como mucho una ración al día</td><td>Nitratos. Si se usan antes del año, que sean menos del 20 % del plato.</td></tr>
-        <tr><td>Pez espada, atún rojo, tiburón (cazón, marrajo, tintorera) y lucio</td><td>No antes de los 10 años</td><td>Mercurio. El atún claro en lata y el resto de pescados, sí.</td></tr>
-        <tr><td>Cabezas de gambas, langostinos y cigalas</td><td>Mejor evitarlas en la infancia</td><td>Cadmio.</td></tr>
-        <tr><td>Huevo o carne poco hechos, leche cruda y quesos de leche cruda</td><td>Mejor evitarlos en niños pequeños</td><td>Salmonela, listeria y otras bacterias.</td></tr>
-        <tr><td>Embutidos, galletas, bollería y ultraprocesados</td><td>Lo menos posible</td><td>Mucha sal, azúcar y grasas de mala calidad.</td></tr>
-      </tbody>
-    </table></div>
-    <p class="srcline">AESAN (mercurio, nitratos, arsénico, cadmio) · OMS 2023 · AEP</p>
+</div>
+<div class="bblk" data-blk="alimentos" hidden>
+  <div class="panel sec" id="foodPanel" data-idx="Buscador de alimentos: cómo ofrecer cada alimento según la edad">
+    <h3>Cómo ofrecer cada alimento</h3>
+    <p class="small">Más de 50 alimentos habituales, con la forma más segura de ofrecerlos a cada edad.</p>
+    <div class="blw-tools">
+      <div class="fsearch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="fq" type="search" placeholder="Busca un alimento: huevo, uvas, lentejas…" autocomplete="off" aria-label="Buscar un alimento"></div>
+      <div class="filters" id="fGroups" role="group" aria-label="Tipo de alimento"></div>
+      <div class="filters" id="fFlags" role="group" aria-label="Filtros"></div>
+      <div class="fage"><span class="small" style="font-weight:700">Edad:</span><div class="agesel" id="fAge" role="group" aria-label="Edad"></div><span id="fAgeKid" class="small"></span></div>
+      <p class="fcount" id="fCount" aria-live="polite"></p>
+    </div>
+    <div class="foods" id="foods"></div>
   </div>
 
-  <div class="panel sec" data-idx="Alimentos con riesgo de atragantamiento: frutos secos, uvas, salchichas">
-    <h3>Alimentos con más riesgo de atragantamiento</h3>
-    <ul class="list">
-      <li><b>Frutos secos enteros o a trozos</b>: no antes de los 5 años. Molidos o en crema, sí.</li>
-      <li><b>Uvas, cerezas, arándanos grandes, tomates cherry y aceitunas</b>: en cuartos a lo largo.</li>
-      <li><b>Salchichas</b>: en bastones a lo largo, nunca en rodajas.</li>
-      <li><b>Manzana, zanahoria y otras verduras duras</b>: cocidas, ralladas o en láminas muy finas.</li>
-      <li><b>Palomitas, caramelos duros, chicles y gominolas</b>: no antes de los 5 años.</li>
-      <li>Carne dura o fibrosa, pescado con espinas, piel suelta de pollo.</li>
-      <li>Pan muy tierno, que hace bola: mejor tostado y en tiras.</li>
-      <li>Crema de cacahuete a cucharadas: siempre extendida fina.</li>
-    </ul>
-    <p class="srcline">AEP · AEPap (BLISS)</p>
+</div>
+<div class="bblk" data-blk="probados" hidden>
+  <div class="panel sec" id="tryPanel" data-idx="Alimentos que ha probado el bebé: registro">
+    <h3>Alimentos que ha probado</h3>
+    <p class="small">Marca cada alimento la primera vez que lo prueba y cómo le ha ido. Los alergenos se apuntan también en el registro de alergenos. Se guarda solo en este navegador.</p>
+    <div id="tryBody" class="sec"></div>
   </div>
-
+  <div class="sec" id="tryRec"></div>
+</div>
+<div class="bblk" data-blk="alergenos" hidden>
   <div class="panel sec" data-idx="Alergenos: cómo y cuándo introducirlos (huevo, cacahuete, gluten, pescado)">
     <h3>Alergenos: sin retrasarlos</h3>
     <p>Retrasar el huevo, el cacahuete u otros alergenos no previene la alergia. Introducirlos junto con el resto de alimentos, desde el inicio de la alimentación complementaria, puede reducir el riesgo, sobre todo con el huevo bien cocido y el cacahuete. Una vez que los tolera, conviene seguir ofreciéndolos con regularidad. <span class="cite">EAACI 2021</span></p>
@@ -971,19 +1034,8 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
     <div id="algBody" class="sec"></div>
   </div>
 
-  <div class="panel sec" id="foodPanel" data-idx="Buscador de alimentos: cómo ofrecer cada alimento según la edad">
-    <h3>Cómo ofrecer cada alimento</h3>
-    <p class="small">Más de 50 alimentos habituales, con la forma más segura de ofrecerlos a cada edad.</p>
-    <div class="blw-tools">
-      <div class="fsearch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="fq" type="search" placeholder="Busca un alimento: huevo, uvas, lentejas…" autocomplete="off" aria-label="Buscar un alimento"></div>
-      <div class="filters" id="fGroups" role="group" aria-label="Tipo de alimento"></div>
-      <div class="filters" id="fFlags" role="group" aria-label="Filtros"></div>
-      <div class="fage"><span class="small" style="font-weight:700">Edad:</span><div class="agesel" id="fAge" role="group" aria-label="Edad"></div><span id="fAgeKid" class="small"></span></div>
-      <p class="fcount" id="fCount" aria-live="polite"></p>
-    </div>
-    <div class="foods" id="foods"></div>
-  </div>
-
+</div>
+<div class="bblk" data-blk="ideas" hidden>
   <div class="sec" data-idx="Ideas de comidas para empezar con BLW">
     <h3>Ideas para las primeras semanas</h3>
     <p class="prose" style="color:var(--ink2)">No son menús cerrados, sino combinaciones para inspirarte. Cada plato tiene algo con hierro, algo que aporta energía y una verdura o fruta. Un chorrito de aceite de oliva virgen extra completa casi cualquier plato.</p>
@@ -1013,6 +1065,8 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
     <div class="cards" id="blwSits"></div>
   </div>
 
+</div>
+<div class="bblk" data-blk="consultar" hidden>
   <div class="consulta" data-idx="Cuándo consultar con pediatría por la alimentación">
     <h3>Coméntalo con pediatría si…</h3>
     <ul>
@@ -1026,6 +1080,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
     </ul>
     <p class="srcline">AEP · AEPap · OMS 2023</p>
   </div>
+</div>
 </section>
 
 <!-- RECETAS -->
@@ -1489,6 +1544,11 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
   <p style="margin-top:8pt;font-size:9pt">Guía divulgativa. No sustituye la valoración de pediatría ni de enfermería.</p>
 </div>
 
+<div class="bsheet" id="bsheet" hidden><div class="bs-panel" role="dialog" aria-modal="true" aria-label="BLW">
+  <a class="bs-item" href="#recetas"><span class="bs-ic" id="bsIcR"></span><span><b>Recetas</b><small>Galería, plan semanal, lista de la compra y mis recetas</small></span></a>
+  <a class="bs-item" href="#blw/probados"><span class="bs-ic" id="bsIcT"></span><span><b>Alimentos que ha probado</b><small id="bsTry">Registro por hijo y recetas con lo que ya conoce</small></span></a>
+  <a class="bs-item" href="#blw"><span class="bs-ic" id="bsIcG"></span><span><b>Guía de alimentación y BLW</b><small>Cómo cortar, seguridad, alergenos, alimentos…</small></span></a>
+</div></div>
 <div class="rov" id="rov" hidden><div class="rpanel" id="rpanel" role="dialog" aria-modal="true" aria-labelledby="rTitle"></div></div>
 <div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="Modo cocina" hidden></div>
 <div class="print-sheet" id="recPrint" aria-hidden="true"></div>
@@ -2225,7 +2285,7 @@ function renderNav(){
   h+="</div><div class='fam-mini' id='famMini'></div>";
   side.innerHTML=h;
   var tb=[["inicio","Inicio"],["etapas","Etapas"],["blw","BLW"]];
-  $("#tabbar").innerHTML=tb.map(function(t){return "<a href='#"+t[0]+"' data-k='"+t[0]+"'>"+icon(t[0])+"<span>"+t[1]+"</span></a>";}).join("")+
+  $("#tabbar").innerHTML=tb.map(function(t){return t[0]==="blw"?"<button type='button' id='tbBlw' data-k='blw' aria-haspopup='dialog' aria-controls='bsheet'>"+icon("blw")+"<span>"+t[1]+"</span></button>":"<a href='#"+t[0]+"' data-k='"+t[0]+"'>"+icon(t[0])+"<span>"+t[1]+"</span></a>";}).join("")+
     "<button type='button' id='tbSearch'>"+icon("buscar")+"<span>Buscar</span></button><button type='button' id='tbMenu' aria-controls='side' aria-expanded='false'>"+icon("menu")+"<span>Menú</span></button>";
   $("#tiles").innerHTML=NAV.filter(function(n){return n.v!=="inicio";}).map(function(n){return "<a class='tile' href='#"+n.v+"'>"+icon(n.v)+"<b>"+n.t+"</b><span>"+n.d+"</span></a>";}).join("");
   $$("main > section.view").forEach(function(sec){
@@ -2251,17 +2311,20 @@ function closeDrawer(){ if(!side.classList.contains("open")) return; side.classL
 var curView=null, pendingFlash=null;
 function route(){
   var h=location.hash.slice(1), rid=null;
-  var rtab=null;
-  if(h.indexOf("receta/")===0){ try{ rid=decodeURIComponent(h.slice(7)); }catch(e){ rid=h.slice(7); } h="recetas"; }
+  var rtab=null, bblk=null;
+  if(h.indexOf("blw/")===0){ bblk=h.slice(4); h="blw"; }
+  else if(h.indexOf("receta/")===0){ try{ rid=decodeURIComponent(h.slice(7)); }catch(e){ rid=h.slice(7); } h="recetas"; }
   else if(h.indexOf("recetas/")===0){ rtab=h.slice(8); h="recetas"; }
   else if(h==="recetas") rtab="galeria";
   var v=VIEW_IDS.indexOf(h)>=0?h:"inicio";
   var changed=v!==curView; curView=v;
   $$("main > section.view").forEach(function(s){ s.hidden=s.getAttribute("data-view")!==v; });
   $$("#side a[data-v]").forEach(function(a){ if(a.getAttribute("data-v")===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
-  $$("#tabbar a").forEach(function(a){ var k=a.getAttribute("data-k"); a.classList.toggle("on",k===v||(k==="blw"&&v==="recetas")); });
+  $$("#tabbar [data-k]").forEach(function(a){ var k=a.getAttribute("data-k"); a.classList.toggle("on",k===v||(k==="blw"&&v==="recetas")); });
   closeDrawer();
   if(v==="etapas"){ renderRuler(); scrollChips(); }
+  closeSheet();
+  if(v==="blw") setBlk(bblk||blwBlk,!changed&&!pendingFlash);
   if(v==="recetas"&&!rid){ recBase=location.hash.slice(1)||"recetas"; }
   if(rtab) setRTab(rtab);
   if(rid) openRecipe(rid); else { closeEditor(); closePicker(); closeRecipeUI(); }
@@ -2271,6 +2334,8 @@ function route(){
 function go(v,target){ pendingFlash=target||null; if(location.hash==="#"+v) route(); else location.hash=v; }
 function flash(target){
   var n=typeof target==="string"?$(target):target; if(!n) return;
+  var bk=n.closest&&n.closest("[data-blk]");
+  if(bk&&bk.hidden){ setBlk(bk.getAttribute("data-blk")); try{ history.replaceState(null,"","#blw/"+bk.getAttribute("data-blk")); }catch(e){} }
   var far=Math.abs(n.getBoundingClientRect().top)>2500;
   try{ n.scrollIntoView({behavior:far?"auto":"smooth",block:"center"}); }catch(e){ n.scrollIntoView(); }
   n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash");
@@ -2671,7 +2736,7 @@ function renderFoods(){
   });
   $("#fCount").textContent=L.length===1?"1 alimento":L.length+" alimentos";
   $("#foods").innerHTML=L.length?L.map(function(f){
-    var tags=(f.fe?"<span class='ftag fe'>Rico en hierro</span>":"")+(f.al?"<span class='ftag al'>Alergeno: "+f.al+"</span>":"")+(f.rk===2?"<span class='ftag rk'>Riesgo de atragantamiento</span>":(f.rk===1?"<span class='ftag'>Con cuidado</span>":""));
+    var tags=(isTried(f.id)?"<span class='ftag ok'>✓ Probado</span>":"")+(f.fe?"<span class='ftag fe'>Rico en hierro</span>":"")+(f.al?"<span class='ftag al'>Alergeno: "+f.al+"</span>":"")+(f.rk===2?"<span class='ftag rk'>Riesgo de atragantamiento</span>":(f.rk===1?"<span class='ftag'>Con cuidado</span>":""));
     var rows=[["6","6–8 m",f.a],["9","9–11 m",f.b],["12","12 m +",f.c]].map(function(r){var c=r[0]===age?" class='cur'":""; return "<dt"+c+">"+r[1]+"</dt><dd"+c+">"+r[2]+"</dd>";}).join("");
     return "<article class='food' id='food-"+f.id+"'><p class='fg'>"+gl[f.g]+"</p><h4>"+f.n+"</h4>"+(tags?"<div class='ftags'>"+tags+"</div>":"")+"<dl>"+rows+"</dl>"+(f.x?"<p class='fnote'>"+f.x+"</p>":"")+(REC_BY_FOOD[f.id]?"<p class='frec'><b>Recetas:</b> "+REC_BY_FOOD[f.id].map(function(r){return "<a href='#receta/"+r.id+"'>"+r.n+"</a>";}).join(", ")+"</p>":"")+"</article>";
   }).join(""):"<p class='emptymsg'>No hay alimentos con estos filtros.</p>";
@@ -2711,7 +2776,7 @@ function bindBlw(){
     renderFoodCtl(); renderFoods();
   });
   var ab=$("#algBody");
-  ab.addEventListener("click",function(e){ var b=e.target.closest("[data-ak]"); if(!b) return; algKid=b.getAttribute("data-ak"); renderAlg(); });
+  ab.addEventListener("click",function(e){ var b=e.target.closest("[data-ak]"); if(!b) return; algKid=b.getAttribute("data-ak"); tryKid=algKid; renderAlg(); renderTry(); renderFoods(); setBlkNavOnly(); });
   ab.addEventListener("change",function(e){
     var tr=e.target.closest("tr[data-a]"), k=e.target.getAttribute("data-k"); if(!tr||!k) return;
     var key=algKey(), id=tr.getAttribute("data-a");
@@ -3436,6 +3501,106 @@ function bindMine(){
   R.addEventListener("change",function(e){ if(e.target.id==="edFe"&&ed) ed.feTouched=true; });
 }
 
+/* ===================== BLOQUES DE ALIMENTACIÓN Y BLW ===================== */
+var BLKS=[["empezar","Empezar"],["seguridad","Seguridad"],["cortes","Cómo cortar"],["nutricion","Hierro y cantidades"],["alimentos","Alimentos"],["probados","Probados"],["alergenos","Alergenos"],["ideas","Ideas y dudas"],["consultar","Cuándo consultar"]];
+var blwBlk=(function(){ var b=load("crecer_blw_bloque"); return BLKS.some(function(x){return x[0]===b;})?b:"empezar"; })();
+function setBlk(b,scroll){
+  if(!BLKS.some(function(x){return x[0]===b;})) b="empezar";
+  var prev=blwBlk; blwBlk=b; store("crecer_blw_bloque",b);
+  $$("#v-blw [data-blk]").forEach(function(x){ x.hidden=x.getAttribute("data-blk")!==b; });
+  $("#blwNav").innerHTML=BLKS.map(function(x){return "<button type='button' data-blkb='"+x[0]+"' aria-pressed='"+(x[0]===b)+"'>"+x[1]+(x[0]==="probados"&&tryCountTxt()?" <small>"+tryCountTxt()+"</small>":"")+"</button>";}).join("");
+  var nb=$("#blwNav [data-blkb='"+b+"']"), box=$("#blwNav");
+  if(nb&&box.clientWidth){ var l=nb.offsetLeft-box.offsetLeft; if(l<box.scrollLeft||l+nb.offsetWidth>box.scrollLeft+box.clientWidth) box.scrollLeft=Math.max(0,l-(box.clientWidth-nb.offsetWidth)/2); }
+  if(b==="probados") renderTry();
+  if(scroll&&prev!==b){ var nav=$("#v-blw .blknav"), top=nav.getBoundingClientRect().top+window.scrollY-(parseFloat(getComputedStyle(nav).top)||0); if(window.scrollY>top) window.scrollTo(0,top); }
+}
+
+/* ===================== ALIMENTOS PROBADOS ===================== */
+var KEY_TRY="crecer_probados", tryData={}, tryKid=null, tryFilter="todos";
+function loadTry(){ try{ tryData=JSON.parse(load(KEY_TRY)||"{}")||{}; }catch(e){ tryData={}; } if(typeof tryData!=="object") tryData={}; }
+function tryKids(){ return KIDS.filter(function(k){return k.months<48;}); }
+function tryKey(){ var ks=tryKids(); if(!ks.length) return "general"; if(tryKid&&ks.some(function(k){return k.id===tryKid;})) return tryKid; return ks[ks.length-1].id; }
+function tryRec(id){ var d=tryData[tryKey()]||{}; return d[id]||null; }
+function isTried(id){ return !!tryRec(id); }
+function tryFoods(){ return FOODS.filter(function(f){return f.id!=="agua"&&f.id!=="miel";}); }
+function tryCountTxt(){ var n=tryFoods().filter(function(f){return isTried(f.id);}).length; return n?n+"/"+tryFoods().length:""; }
+function tryKidObj(){ var k=tryKey(); return KIDS.filter(function(x){return x.id===k;})[0]||null; }
+function renderTry(){
+  var ks=tryKids(), key=tryKey(), k=tryKidObj(), fs=tryFoods(), d=tryData[key]||{};
+  var tried=fs.filter(function(f){return d[f.id];}), liked=tried.filter(function(f){return d[f.id].g==="si";}), nol=tried.filter(function(f){return d[f.id].g==="no";}), rx=tried.filter(function(f){return d[f.id].g==="rx";});
+  var h="";
+  if(ks.length>1) h+="<div class='agesel' role='group' aria-label='De quién es el registro'>"+ks.map(function(x){return "<button type='button' data-tkid='"+x.id+"' aria-pressed='"+(x.id===key)+"'>"+esc(x.name)+"</button>";}).join("")+"</div>";
+  else if(ks.length===1) h+="<div class='kbs'>"+badge(ks[0],shortAge(ks[0].months))+"</div>";
+  h+="<div class='algbar'><span class='small'><b>"+tried.length+" de "+fs.length+"</b> alimentos probados"+(liked.length?" · le gustan "+liked.length:"")+(nol.length?" · aún no le gustan "+nol.length:"")+"</span><span class='prog' aria-hidden='true'><i style='width:"+(tried.length/fs.length*100)+"%'></i></span></div>";
+  if(rx.length) h+="<p class='pwarn'>Reacción con: "+rx.map(function(f){return f.n;}).join(", ")+". Coméntalo con pediatría antes de volver a ofrecerlo.</p>";
+  if(nol.length) h+="<p class='small'>¿No le gusta? Es normal: a menudo hace falta ofrecer un alimento muchas veces, sin presión, hasta que lo acepta.</p>";
+  var pend=fs.filter(function(f){return !d[f.id]&&!(k&&k.months<12&&f.id==="leche");});
+  var pFe=pend.filter(function(f){return f.fe;}).slice(0,6), pAl=pend.filter(function(f){return f.al;}).slice(0,6);
+  if(k&&k.months>=6&&(pFe.length||pAl.length)) h+="<div class='tsug'><b>Para probar pronto</b>"+(pFe.length?"<span>Con hierro: "+pFe.map(function(f){return "<a href='#' data-tgo='"+f.id+"'>"+f.n+"</a>";}).join(", ")+"</span>":"")+(pAl.length?"<span>Alergenos, de uno en uno: "+pAl.map(function(f){return "<a href='#' data-tgo='"+f.id+"'>"+f.n+"</a>";}).join(", ")+"</span>":"")+"</div>";
+  var F=[["todos","Todos"],["pend","Pendientes"],["ok","Probados"],["si","Le gustan"],["no","Aún no le gustan"]];
+  h+="<div class='filters' role='group' aria-label='Mostrar'>"+F.map(function(x){return "<button type='button' data-tflt='"+x[0]+"' aria-pressed='"+(x[0]===tryFilter)+"'>"+x[1]+"</button>";}).join("")+"</div>";
+  var show=function(f){ var r=d[f.id]; if(tryFilter==="pend") return !r; if(tryFilter==="ok") return !!r; if(tryFilter==="si") return r&&r.g==="si"; if(tryFilter==="no") return r&&r.g==="no"; return true; };
+  var groups=FGROUPS.slice(1).map(function(g){
+    var all=fs.filter(function(f){return f.g===g[0];}), l=all.filter(show); if(!l.length) return "";
+    return "<div class='tgrp'><h4>"+g[1]+" <small>"+all.filter(function(f){return d[f.id];}).length+"/"+all.length+"</small></h4><div>"+l.map(function(f){
+      var r=d[f.id];
+      return "<div class='trow"+(r?" on g-"+(r.g||"n"):"")+"' data-tf='"+f.id+"'><label class='tchk'><input type='checkbox' data-tk='t'"+(r?" checked":"")+"><span class='tname'>"+f.n+"</span></label>"+
+        (r?"<span class='tmeta'><input type='date' data-tk='f' value='"+esc(r.f||"")+"' max='"+isoOffset(0)+"' aria-label='Fecha: "+f.n+"'><select data-tk='g' aria-label='Cómo le fue: "+f.n+"'><option value=''>¿Qué tal?</option><option value='si'"+(r.g==="si"?" selected":"")+">Le gusta</option><option value='no'"+(r.g==="no"?" selected":"")+">Aún no le gusta</option><option value='rx'"+(r.g==="rx"?" selected":"")+">Reacción</option></select></span>":"<span></span>")+"</div>";
+    }).join("")+"</div></div>";
+  }).join("");
+  h+=groups||"<p class='emptymsg'>Nada que mostrar con este filtro.</p>";
+  $("#tryBody").innerHTML=h;
+  // Recetas con lo que ya conoce
+  var kk=k, triedIds=tried.map(function(f){return f.id;});
+  var cand=REC.filter(function(r){return kidOk(r,kk);}).map(function(r){ var need=recNeeds(r), miss=need.filter(function(x){return triedIds.indexOf(x)<0&&x!=="miel";}); return {r:r,miss:miss}; });
+  var g0=cand.filter(function(x){return !x.miss.length;}), g1=cand.filter(function(x){return x.miss.length===1;});
+  var blockR=function(title,list,note){ if(!list.length) return ""; return "<div class='rgroup'><h3>"+title+"</h3>"+(note?"<p class='small'>"+note+"</p>":"")+"<div class='rgrid'>"+list.map(function(x){return recCard(x.r,kk,x.miss.length?"<p class='rmiss'>Le falta probar: <b style='color:var(--alert)'>"+x.miss.map(foodName).join(", ")+"</b></p>":"<p class='rmiss'><b>Conoce todos los ingredientes principales</b></p>");}).join("")+"</div></div>"; };
+  $("#tryRec").innerHTML=tried.length?(blockR("Recetas con alimentos que ya conoce",g0,"Sin contar básicos como el aceite, el agua o las especias.")+blockR("Le falta probar un ingrediente",g1.slice(0,9))||"<p class='emptymsg'>Todavía no hay recetas con solo lo que ha probado. Sigue marcando alimentos.</p>"):"";
+  var bt=$("#bsTry"); if(bt){ var kn=tryKidObj(); bt.textContent=tried.length?(kn?kn.name+": ":"")+tried.length+" de "+fs.length+" alimentos probados":"Registro por hijo y recetas con lo que ya conoce"; }
+}
+function setTry(id,field,val){
+  var key=tryKey(); tryData[key]=tryData[key]||{}; var d=tryData[key];
+  if(field==="t"){ if(val) d[id]=d[id]||{f:isoOffset(0),g:""}; else delete d[id]; }
+  else if(d[id]) d[id][field]=val;
+  store(KEY_TRY,JSON.stringify(tryData));
+  // Los alergenos se apuntan también en su registro
+  var f=FOODS.filter(function(x){return x.id===id;})[0], aid=f&&f.al&&ALG_FROM_FOOD[f.al];
+  if(aid&&d[id]){
+    algData[key]=algData[key]||{}; var a=algData[key][aid]=algData[key][aid]||{};
+    if(d[id].g==="rx") a.st="rx"; else if(!a.st) a.st="ok";
+    if(!a.f) a.f=d[id].f||isoOffset(0);
+    store(KEY_ALG,JSON.stringify(algData)); renderAlg();
+  }
+}
+function closeSheet(){ var b=$("#bsheet"); if(b&&!b.hidden){ b.hidden=true; var t=$("#tbBlw"); if(t) t.setAttribute("aria-expanded","false"); } }
+function bindTry(){
+  var T=$("#tryBody");
+  T.addEventListener("change",function(e){
+    var row=e.target.closest("[data-tf]"), k=e.target.getAttribute("data-tk"); if(!row||!k) return;
+    var id=row.getAttribute("data-tf");
+    setTry(id,k,k==="t"?e.target.checked:e.target.value);
+    renderTry(); renderFoods(); setBlkNavOnly();
+    var n=$("#tryBody [data-tf='"+id+"'] [data-tk='"+k+"']"); if(n) n.focus();
+  });
+  T.addEventListener("click",function(e){
+    var b=e.target.closest("[data-tkid]"); if(b){ tryKid=b.getAttribute("data-tkid"); algKid=tryKid; renderTry(); renderAlg(); renderFoods(); setBlkNavOnly(); return; }
+    b=e.target.closest("[data-tflt]"); if(b){ tryFilter=b.getAttribute("data-tflt"); renderTry(); return; }
+    b=e.target.closest("[data-tgo]"); if(b){ e.preventDefault(); goFood(b.getAttribute("data-tgo")); }
+  });
+  $("#tryRec").addEventListener("click",function(e){ var b=e.target.closest("[data-fav]"); if(b){ e.preventDefault(); toggleFav(b.getAttribute("data-fav")); renderTry(); renderRecs(); } });
+  $("#blwNav").addEventListener("click",function(e){ var b=e.target.closest("[data-blkb]"); if(!b) return; location.hash="blw/"+b.getAttribute("data-blkb"); });
+  var tb=$("#tbBlw"), sh=$("#bsheet");
+  $("#bsIcR").innerHTML=icon("recetas"); $("#bsIcT").innerHTML=icon("blw"); $("#bsIcG").innerHTML=icon("etapas");
+  tb.addEventListener("click",function(){
+    if(!sh.hidden){ closeSheet(); return; }
+    closeDrawer(); renderTry(); sh.hidden=false; tb.setAttribute("aria-expanded","true");
+    var a=sh.querySelector("a"); if(a) a.focus();
+  });
+  sh.addEventListener("click",function(e){ if(e.target===sh||e.target.closest("a")) closeSheet(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSheet(); });
+}
+function setBlkNavOnly(){ var b=blwBlk; $$("#blwNav [data-blkb]").forEach(function(x){ var k=x.getAttribute("data-blkb"); if(k==="probados") x.innerHTML="Probados"+(tryCountTxt()?" <small>"+tryCountTxt()+"</small>":""); }); }
+
 /* ===================== OTRAS SECCIONES ===================== */
 function renderStatic(){
   $("#princ").innerHTML=PRINC.map(function(p){return "<div class='pr' data-idx='Principio: "+esc(p.t)+"'><h3>"+p.t+"</h3><p>"+p.p+"</p><p class='ev'>"+p.ev+"</p></div>";}).join("");
@@ -3447,7 +3612,7 @@ function renderStatic(){
 function renderFamily(){
   renderFamMini(); renderHome(); renderChips(); renderRuler(); renderStage(); renderGantt(); renderWin(); renderWho(); renderSleep();
   renderEmoFam(); renderSib(); renderAlertFam(); renderSitFilters(); renderSits();
-  renderBlwFam(); renderBlwSits(); renderFoodCtl(); renderFoods(); renderAlg();
+  renderBlwFam(); renderBlwSits(); renderFoodCtl(); renderFoods(); renderAlg(); renderTry(); setBlkNavOnly();
   renderRecAll(); if(curRec&&!$("#rov").hidden) renderRecDetail(curRec);
   buildIndex();
 }
@@ -3469,6 +3634,7 @@ function buildIndex(){
     INDEX.push({p:viewTitle(v),t:n.getAttribute("data-idx"),x:n.textContent.replace(/\s+/g," "),go:function(){go(v,n);}});
   });
   FOODS.forEach(function(f){ INDEX.push({p:"Alimentos",t:f.n,x:[f.a,f.b,f.c,f.x||"",f.al?"Alergeno: "+f.al:""].join(" "),go:function(){ fq=""; $("#fq").value=""; fGroup="todos"; fFl={fe:false,al:false,rk:false}; renderFoodCtl(); renderFoods(); go("blw","#food-"+f.id); }}); });
+  BLKS.forEach(function(b){ INDEX.push({p:"Alimentación y BLW",t:b[1],x:"bloque sección blw "+b[1],go:function(){ location.hash="blw/"+b[0]; }}); });
   [["Con lo que tengo en casa: qué puedo cocinar","nevera"],["Plan semanal de comidas","plan"],["Lista de la compra","compra"]].forEach(function(x){ INDEX.push({p:"Recetas",t:x[0],x:"nevera despensa menú semana planificar comidas compra supermercado",go:function(){ location.hash="recetas/"+x[1]; }}); });
   REC.forEach(function(r){ INDEX.push({p:"Recetas",t:r.n,x:catName(r.cat)+" "+r.ing.map(function(i){return i[1];}).join(" ")+" "+r.pasos.join(" "),go:function(){ location.hash="receta/"+r.id; }}); });
   NAV.forEach(function(n){ if(n.d) INDEX.push({p:"Apartado",t:n.t,x:n.d,go:function(){go(n.v);}}); });
@@ -3517,7 +3683,7 @@ paintTheme();
 loadFam(); computeFam();
 var saved=parseInt(load("crecer_etapa"),10);
 if(!isNaN(saved)&&saved>=0&&saved<STAGES.length) cur=saved; else if(KIDS.length){ var si0=stageIndex(KIDS[KIDS.length-1].months); if(si0>=0) cur=si0; }
-renderStatic(); renderEditor(); bindEditor(); bindBlw(); bindRec(); bindPlan(); bindMine(); loadAlg(); loadRec(); loadPlan(); loadMine(); renderFamily();
+renderStatic(); renderEditor(); bindEditor(); bindBlw(); bindRec(); bindPlan(); bindMine(); bindTry(); loadAlg(); loadTry(); loadRec(); loadPlan(); loadMine(); setBlk(blwBlk); renderFamily();
 document.addEventListener("click",function(e){ var t=e.target.closest("[data-go]"); if(!t) return; e.preventDefault(); go(t.getAttribute("data-go"),t.getAttribute("data-target")); });
 
 sov=$("#sov"); qIn=$("#q"); qRes=$("#qRes"); qh=$("#qh"); qhRes=$("#qhRes");
