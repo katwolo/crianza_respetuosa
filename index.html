@@ -338,6 +338,71 @@ td .kbs{margin-top:6px}
 .al dd{margin:0}
 .al .hl{background:var(--sun-soft);border-radius:6px;padding:2px 6px;margin:-2px -6px}
 
+/* Alimentación y BLW */
+.blw-tools{display:grid;gap:12px}
+.fsearch{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--muted);max-width:440px}
+.fsearch:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.fsearch svg{width:18px;height:18px;flex:none}
+.fsearch input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;outline:none}
+.fage{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.agesel{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);border-radius:10px;padding:4px;max-width:100%}
+.agesel button{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:7px;padding:6px 12px;background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.agesel button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.fcount{font-size:.88rem;color:var(--muted)}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;align-items:start}
+.food{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;min-width:0}
+.food h4{margin:0;font-family:var(--display);font-weight:400;font-size:1.15rem;line-height:1.2}
+.food .fg{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.ftags{display:flex;flex-wrap:wrap;gap:5px}
+.ftag{font-size:.76rem;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--soft);color:var(--ink2)}
+.ftag.fe{background:var(--sun-soft);color:var(--food)}
+.ftag.al{background:var(--accent-soft);color:var(--accent)}
+.ftag.rk{background:var(--alert-soft);color:var(--alert)}
+.food dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 10px;font-size:.9rem}
+.food dt{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.food dd{margin:0}
+.food .cur{background:var(--sun-soft);color:var(--ink);border-radius:6px;box-shadow:0 0 0 4px var(--sun-soft)}
+.food .fnote{font-size:.84rem;color:var(--ink2);border-top:1px dashed var(--line);padding-top:7px}
+.algbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.prog{flex:1;min-width:140px;max-width:320px;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--motor);transition:width .3s}
+.algt select,.algt input{font:inherit;font-size:.9rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);max-width:100%}
+.algt td:nth-child(2){color:var(--ink2)}
+.algt tr.st-ok td:first-child::before{content:"✓ ";color:var(--motor)}
+.algt tr.st-rx,.algt tr.st-rx td{background:var(--alert-soft)}
+.algt tr.st-rx td:first-child::before{content:"! ";color:var(--alert)}
+.rx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rx>div{border-radius:var(--r);padding:12px 14px;display:grid;gap:6px;background:var(--soft)}
+.rx>div.bad{background:var(--alert-soft);border:1.5px solid var(--alert)}
+.rx b{display:block}
+.steps-al{margin:0;padding-left:1.2em;display:grid;gap:6px}
+@media (max-width:640px){
+  table.algt{min-width:0}
+  .algt thead{display:none}
+  .algt tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;padding:12px;border-bottom:1px solid var(--line)}
+  .algt tr:last-child{border-bottom:0}
+  .algt td{border:0;padding:0}
+  .algt td:nth-child(1),.algt td:nth-child(2){grid-column:1/-1}
+  .algt td:nth-child(2){font-size:.88rem}
+  .algt select,.algt input{width:100%}
+  .rx{grid-template-columns:1fr}
+}
+.print-sheet{display:none}
+@media print{
+  body.print-blw{background:#fff;padding:0}
+  body.print-blw::before{display:none}
+  body.print-blw>*:not(.print-sheet){display:none!important}
+  body.print-blw .print-sheet{display:block!important;font-family:var(--body);font-size:10.5pt;line-height:1.4}
+  body.print-blw .print-sheet *{color:#000!important;background:transparent!important;border-color:#888!important;box-shadow:none!important}
+  .print-sheet h1{font-family:var(--display);font-size:18pt;margin:0 0 2pt}
+  .print-sheet h2{font-family:var(--display);font-size:13pt;margin:10pt 0 4pt}
+  .print-sheet table{min-width:0;width:100%;font-size:9.5pt;border:1px solid #888}
+  .print-sheet th,.print-sheet td{padding:4pt 6pt}
+  .print-sheet ul{margin:0;padding-left:1.1em}
+  .print-sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:12pt}
+  .print-sheet .sos{border:2px solid #000!important;padding:6pt 8pt;margin-top:8pt}
+}
+
 /* Fuentes y paginación */
 .srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .srcs h3{font-size:1.15rem;margin-bottom:8px}
@@ -568,6 +633,251 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
       </ul>
       <p class="srcline">CDC Learn the Signs. Act Early (consejos por edades); OMS 2019</p>
     </div>
+  </div>
+</section>
+
+<!-- ALIMENTACIÓN Y BLW -->
+<section class="view" id="v-blw" data-view="blw" hidden>
+  <div class="vh">
+    <p class="eyebrow">Alimentación y BLW</p>
+    <h2>Empezar a comer, a su ritmo</h2>
+    <p>Hacia los 6 meses, la leche ya no basta por sí sola y empieza la alimentación complementaria. Con el BLW (<i>baby-led weaning</i>, alimentación guiada por el bebé), el bebé come por sí mismo alimentos enteros y blandos desde el principio, en lugar de purés con cuchara. Se puede hacer con seguridad si se cuidan tres cosas: <b>la forma de los alimentos, el hierro y la postura</b>.</p>
+    <div class="btns" style="margin-top:6px"><button type="button" class="btn" id="blwPrintBtn">Imprimir la hoja para la nevera</button><button type="button" class="btn" data-go="alerta" data-target="#choke">Atragantamiento: qué hacer</button></div>
+  </div>
+  <div id="blwFam"></div>
+
+  <div class="grid2">
+    <div class="prose" data-idx="Qué es el BLW y qué dice la investigación (BLISS)">
+      <h3 class="h3">Qué dice la investigación</h3>
+      <p>En el BLW el bebé se sienta a la mesa con la familia, coge la comida con las manos y decide cuánto come. La leche sigue siendo su alimento principal durante el primer año: al principio, la comida es sobre todo para explorar.</p>
+      <p>La versión con más evidencia es el <b>BLISS</b>, un BLW con tres ajustes: en cada comida, un alimento rico en hierro y otro que aporte energía; formas fáciles de coger; y evitar los alimentos con más riesgo de atragantamiento. En un ensayo con 206 familias de Nueva Zelanda, los bebés BLISS no se atragantaron más que los que comían con cuchara, y su peso al año y a los 2 años fue similar. <span class="cite">Fangupo et al. 2016 · Taylor et al. 2017</span></p>
+      <p>En ese estudio, un 35 % de los bebés se atragantó alguna vez entre los 6 y los 8 meses, con cualquier método. Por eso la seguridad importa siempre, coma como coma.</p>
+      <p>Triturados, trocitos o una mezcla de ambos: todo es válido. Lo importante es no retrasar los grumos y los trocitos. Los bebés que no los prueban hasta después de los 9–10 meses tienen más dificultades con la comida más adelante. <span class="cite">Coulthard et al. 2009 · AEPap</span></p>
+    </div>
+    <div class="panel sec" data-idx="Triturados, BLW, BLISS o mixto: formas de empezar a comer">
+      <h3>Cuatro formas de empezar</h3>
+      <div class="tbl" style="border:0"><table style="min-width:0">
+        <thead><tr><th>Enfoque</th><th>Cómo es</th><th>A tener en cuenta</th></tr></thead>
+        <tbody>
+          <tr><td>Triturados</td><td>Purés con cuchara que se van espesando hasta llegar a trocitos.</td><td>Pasar a grumos antes de los 9–10 meses y dejar que decida cuánto come.</td></tr>
+          <tr><td>BLW</td><td>Alimentos enteros y blandos que coge solo desde el principio.</td><td>Cuidar el hierro y los alimentos de riesgo. Pide paciencia y tolerar la suciedad.</td></tr>
+          <tr><td>BLISS</td><td>BLW con hierro y energía en cada comida y una lista de alimentos que evitar.</td><td>El que tiene más estudios de seguridad.</td></tr>
+          <tr><td>Mixto</td><td>Trocitos que coge solo y, a veces, cuchara (gachas, yogur, legumbres).</td><td>Muy habitual. Mejor la cuchara precargada que él mismo se lleva a la boca.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel sec" data-idx="Señales de que el bebé está preparado para empezar a comer">
+      <h3>¿Está preparado?</h3>
+      <ul class="list">
+        <li>Tiene <b>unos 6 meses</b>, nunca menos de 4. Si nació prematuro, cuenta su edad corregida y coméntalo con pediatría.</li>
+        <li>Se mantiene <b>sentado con poco apoyo</b> y sostiene bien la cabeza.</li>
+        <li>Coge cosas y se las lleva a la boca con precisión.</li>
+        <li>Ya no empuja con la lengua todo lo que le entra en la boca.</li>
+        <li>Muestra interés por vuestra comida.</li>
+      </ul>
+      <p class="small">No son señales de que necesite comer: despertarse más por la noche, que le salgan dientes o que mire la comida. Tampoco hacen falta dientes: las encías aplastan los alimentos blandos.</p>
+      <p class="srcline">OMS 2023 · AEP · AEPap (BLISS)</p>
+    </div>
+    <div class="panel sec" data-idx="Seguridad en la mesa: postura, supervisión">
+      <h3>Seguridad en la mesa</h3>
+      <ul class="list">
+        <li><b>Sentado erguido</b>, en la trona o en tu regazo. Nunca recostado ni en la hamaca.</li>
+        <li><b>Siempre con un adulto mirando.</b> Nunca en el coche, en el carrito ni caminando.</li>
+        <li>Él se lleva la comida a la boca: no le metas trozos ni le metas prisa.</li>
+        <li>Sin pantallas ni juguetes durante la comida.</li>
+        <li>Quien le cuide debe saber qué hacer ante un atragantamiento.</li>
+        <li>Explica a abuelos y a la escuela infantil cómo se cortan los alimentos.</li>
+      </ul>
+      <p class="srcline">AEPap (BLISS) · AEP</p>
+    </div>
+  </div>
+
+  <div class="sec" data-idx="Arcada o atragantamiento: cómo distinguirlos">
+    <h3>¿Arcada o atragantamiento?</h3>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>Arcada</th><th>Atragantamiento</th></tr></thead>
+      <tbody>
+        <tr><td>Qué es</td><td>Un reflejo que empuja la comida hacia delante. Le protege, y a los 6 meses se activa muy cerca de los labios.</td><td>La comida bloquea la vía respiratoria.</td></tr>
+        <tr><td>Cómo se ve</td><td>Tose, hace ruido, saca la lengua, se pone rojo, le lloran los ojos. Puede vomitar.</td><td><b>Silencio.</b> No puede toser, llorar ni respirar bien. Cara de pánico; los labios se ponen azulados.</td></tr>
+        <tr><td>Qué hacer</td><td>Mantén la calma y no le metas los dedos: puedes empujar la comida más adentro. Deja que lo resuelva él.</td><td><b>Actúa enseguida</b>: golpes en la espalda y compresiones, y llama al 112.</td></tr>
+        <tr><td>Frecuencia</td><td>Muy habitual al principio. Disminuye con la práctica.</td><td>Poco frecuente si se cuidan la forma de los alimentos y la postura.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="btns"><button type="button" class="btn primary" data-go="alerta" data-target="#choke">Ver los primeros auxilios paso a paso</button></div>
+  </div>
+
+  <div class="sec" data-idx="Cómo cortar los alimentos según la edad: bastones, pinza, trocitos">
+    <h3>Cómo cortar según la edad</h3>
+    <div class="seq" id="blwCuts">
+      <div class="step" data-cut="6"><h3>6–8 meses · Con toda la mano</h3><ul>
+        <li><b>Bastones</b> del tamaño de un dedo de adulto: los coge con el puño y muerde lo que sobresale.</li>
+        <li><b>Blandos</b>: que se aplasten al apretarlos entre tu pulgar y tu índice.</li>
+        <li>Formas grandes para chupar: un muslo de pollo sin huesecillos, un ramito de brócoli con el tallo.</li>
+        <li>Lo pequeño y redondo (uvas, arándanos, tomates cherry), aplastado o en cuartos a lo largo.</li>
+        <li>Untables en tostadas en tiras: aguacate, hummus, crema de cacahuete fina.</li>
+      </ul></div>
+      <div class="step" data-cut="9"><h3>9–11 meses · La pinza</h3><ul>
+        <li><b>Trocitos blandos</b> del tamaño de un garbanzo para practicar la pinza con el pulgar y el índice.</li>
+        <li>Texturas variadas: grumos, desmigados, guisos con trocitos.</li>
+        <li>Puede empezar con la cuchara precargada y a beber en vaso abierto.</li>
+        <li>Lo pequeño y redondo, igual: en cuartos a lo largo.</li>
+      </ul></div>
+      <div class="step" data-cut="12"><h3>12 meses o más · La mesa familiar</h3><ul>
+        <li>Come lo mismo que la familia, en trozos que pueda manejar.</li>
+        <li>Separa su parte <b>antes de añadir sal o azúcar</b>.</li>
+        <li>Uvas, cerezas, tomates cherry y aceitunas, en cuartos a lo largo hasta los 4–5 años.</li>
+        <li>Frutos secos, solo molidos o en crema hasta los 5 años como mínimo.</li>
+        <li>Manzana y zanahoria crudas, ralladas o en láminas muy finas.</li>
+      </ul></div>
+    </div>
+    <p class="srcline">AEPap (BLISS) · AEP · OMS 2023</p>
+  </div>
+
+  <div class="grid2">
+    <div class="panel sec" data-idx="Hierro en la alimentación del bebé: carne, legumbres, vitamina C">
+      <h3>Hierro en cada comida</h3>
+      <p>Hacia los 6 meses se agotan las reservas de hierro con las que nació, sobre todo si toma pecho, y la leche ya no cubre lo que necesita. El hierro es clave para el desarrollo del cerebro.</p>
+      <ul class="list">
+        <li><b>El que mejor se absorbe</b>: carne (ternera, cordero, cerdo magro), muslo de pollo, pescado, mejillones y yema de huevo.</li>
+        <li><b>De origen vegetal</b>: lentejas, garbanzos, alubias, tofu, cereales integrales y crema de frutos secos.</li>
+        <li><b>Un truco</b>: acompaña el hierro vegetal con fruta o verdura rica en vitamina C (naranja, kiwi, fresas, pimiento, brócoli).</li>
+        <li>Si chupa la carne y la escupe, ya ha tomado parte del jugo. Prueba también albóndigas, carne desmigada o guisada.</li>
+      </ul>
+      <p class="srcline">OMS 2023 · AEPap (BLISS)</p>
+    </div>
+    <div class="panel sec" data-idx="Cuántas comidas al día y cuánto debe comer el bebé">
+      <h3>Cuántas veces y cuánto</h3>
+      <dl style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0">
+        <dt class="num" style="font-weight:700">6–8 m</dt><dd style="margin:0">2–3 comidas al día. Al principio, una basta: es para explorar.</dd>
+        <dt class="num" style="font-weight:700">9–11 m</dt><dd style="margin:0">3–4 comidas y, si tiene hambre, algún tentempié.</dd>
+        <dt class="num" style="font-weight:700">12–24 m</dt><dd style="margin:0">3–4 comidas y 1–2 tentempiés.</dd>
+      </dl>
+      <ul class="list">
+        <li>La leche, a demanda: sigue siendo su alimento principal el primer año.</li>
+        <li>Agua en vaso abierto desde el principio, a sorbos.</li>
+        <li>Tú decides qué se ofrece y cuándo; él decide si come y cuánto.</li>
+        <li>Sin premios, castigos ni distracciones para que coma más.</li>
+      </ul>
+      <p class="srcline">OMS 2023 · AEP</p>
+    </div>
+  </div>
+
+  <div class="sec" data-idx="Qué no darle al bebé y qué limitar: miel, sal, pescados con mercurio, bebida de arroz, espinacas">
+    <h3>Qué no darle y qué limitar</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Alimento</th><th>Cuándo</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Miel (también en preparaciones caseras)</td><td>No antes de los 12 meses</td><td>Riesgo de botulismo infantil.</td></tr>
+        <tr><td>Sal y azúcar añadidos</td><td>Nada el primer año; después, cuanto menos mejor</td><td>Sus riñones aún maduran y el azúcar acostumbra al sabor dulce.</td></tr>
+        <tr><td>Zumos y bebidas azucaradas</td><td>Zumos, no antes del año; bebidas azucaradas, nunca</td><td>Mejor la fruta entera y el agua.</td></tr>
+        <tr><td>Leche de vaca como bebida</td><td>A partir de los 12 meses</td><td>Antes, solo en preparaciones, yogur o queso. No sustituye a la leche materna ni a la de fórmula.</td></tr>
+        <tr><td>Bebidas vegetales</td><td>La de arroz, no antes de los 6 años; las demás no sustituyen a la leche el primer año</td><td>El arroz acumula arsénico. Son pobres en nutrientes para un bebé.</td></tr>
+        <tr><td>Espinacas y acelgas</td><td>Mejor después del año; de 1 a 3 años, como mucho una ración al día</td><td>Nitratos. Si se usan antes del año, que sean menos del 20 % del plato.</td></tr>
+        <tr><td>Pez espada, atún rojo, tiburón (cazón, marrajo, tintorera) y lucio</td><td>No antes de los 10 años</td><td>Mercurio. El atún claro en lata y el resto de pescados, sí.</td></tr>
+        <tr><td>Cabezas de gambas, langostinos y cigalas</td><td>Mejor evitarlas en la infancia</td><td>Cadmio.</td></tr>
+        <tr><td>Huevo o carne poco hechos, leche cruda y quesos de leche cruda</td><td>Mejor evitarlos en niños pequeños</td><td>Salmonela, listeria y otras bacterias.</td></tr>
+        <tr><td>Embutidos, galletas, bollería y ultraprocesados</td><td>Lo menos posible</td><td>Mucha sal, azúcar y grasas de mala calidad.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="srcline">AESAN (mercurio, nitratos, arsénico, cadmio) · OMS 2023 · AEP</p>
+  </div>
+
+  <div class="panel sec" data-idx="Alimentos con riesgo de atragantamiento: frutos secos, uvas, salchichas">
+    <h3>Alimentos con más riesgo de atragantamiento</h3>
+    <ul class="list">
+      <li><b>Frutos secos enteros o a trozos</b>: no antes de los 5 años. Molidos o en crema, sí.</li>
+      <li><b>Uvas, cerezas, arándanos grandes, tomates cherry y aceitunas</b>: en cuartos a lo largo.</li>
+      <li><b>Salchichas</b>: en bastones a lo largo, nunca en rodajas.</li>
+      <li><b>Manzana, zanahoria y otras verduras duras</b>: cocidas, ralladas o en láminas muy finas.</li>
+      <li><b>Palomitas, caramelos duros, chicles y gominolas</b>: no antes de los 5 años.</li>
+      <li>Carne dura o fibrosa, pescado con espinas, piel suelta de pollo.</li>
+      <li>Pan muy tierno, que hace bola: mejor tostado y en tiras.</li>
+      <li>Crema de cacahuete a cucharadas: siempre extendida fina.</li>
+    </ul>
+    <p class="srcline">AEP · AEPap (BLISS)</p>
+  </div>
+
+  <div class="panel sec" data-idx="Alergenos: cómo y cuándo introducirlos (huevo, cacahuete, gluten, pescado)">
+    <h3>Alergenos: sin retrasarlos</h3>
+    <p>Retrasar el huevo, el cacahuete u otros alergenos no previene la alergia. Introducirlos junto con el resto de alimentos, desde el inicio de la alimentación complementaria, puede reducir el riesgo, sobre todo con el huevo bien cocido y el cacahuete. Una vez que los tolera, conviene seguir ofreciéndolos con regularidad. <span class="cite">EAACI 2021</span></p>
+    <ul class="list">
+      <li><b>Uno nuevo cada vez</b>, en casa, por la mañana o al mediodía, y cuando esté bien.</li>
+      <li>Poca cantidad la primera vez; si va bien, algo más los días siguientes.</li>
+      <li>Deja <b>2–3 días</b> antes de otro alergeno nuevo: así sabrás cuál ha causado una reacción.</li>
+      <li>Formas seguras: huevo bien cocido; crema de cacahuete o de frutos secos extendida fina o diluida; pescado sin espinas.</li>
+      <li>Si ya lo tolera, ofrécelo a menudo, por ejemplo un par de veces por semana.</li>
+      <li><b>Eczema grave o alguna alergia alimentaria ya diagnosticada</b>: habla con pediatría antes de introducir el huevo y el cacahuete.</li>
+    </ul>
+    <div class="rx">
+      <div><b>Reacción leve</b><span>Ronchas o rojeces alrededor de la boca o en la piel, algún vómito aislado.</span><span class="small">Para, apúntalo en el registro y coméntalo con pediatría antes de volver a ofrecerlo.</span></div>
+      <div class="bad"><b>Reacción grave: llama al 112</b><span>Le cuesta respirar, tose o está ronco, se le hinchan los labios o la lengua, vomita varias veces, está pálido o decaído.</span></div>
+    </div>
+    <p class="srcline">EAACI 2021 (Halken et al.) · AEP · AAP</p>
+  </div>
+
+  <div class="panel sec" id="algPanel" data-idx="Registro de alergenos introducidos">
+    <h3>Registro de alergenos</h3>
+    <p class="small">Marca cuándo ha probado cada alergeno y cómo le ha sentado. Se guarda solo en este navegador.</p>
+    <div id="algBody" class="sec"></div>
+  </div>
+
+  <div class="panel sec" id="foodPanel" data-idx="Buscador de alimentos: cómo ofrecer cada alimento según la edad">
+    <h3>Cómo ofrecer cada alimento</h3>
+    <p class="small">Más de 50 alimentos habituales, con la forma más segura de ofrecerlos a cada edad.</p>
+    <div class="blw-tools">
+      <div class="fsearch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="fq" type="search" placeholder="Busca un alimento: huevo, uvas, lentejas…" autocomplete="off" aria-label="Buscar un alimento"></div>
+      <div class="filters" id="fGroups" role="group" aria-label="Tipo de alimento"></div>
+      <div class="filters" id="fFlags" role="group" aria-label="Filtros"></div>
+      <div class="fage"><span class="small" style="font-weight:700">Edad:</span><div class="agesel" id="fAge" role="group" aria-label="Edad"></div><span id="fAgeKid" class="small"></span></div>
+      <p class="fcount" id="fCount" aria-live="polite"></p>
+    </div>
+    <div class="foods" id="foods"></div>
+  </div>
+
+  <div class="sec" data-idx="Ideas de comidas para empezar con BLW">
+    <h3>Ideas para las primeras semanas</h3>
+    <p class="prose" style="color:var(--ink2)">No son menús cerrados, sino combinaciones para inspirarte. Cada plato tiene algo con hierro, algo que aporta energía y una verdura o fruta. Un chorrito de aceite de oliva virgen extra completa casi cualquier plato.</p>
+    <div class="grid2">
+      <div class="panel sec"><h3>Para empezar (6–8 meses)</h3><ul class="list">
+        <li>Bastones de boniato asado, tortilla francesa en tiras y gajos de aguacate.</li>
+        <li>Brócoli al vapor, muslo de pollo deshuesado en tiras y pera madura.</li>
+        <li>Tostada en tiras con hummus, bastones de calabacín y plátano.</li>
+        <li>Albóndigas tiernas de ternera, judías verdes enteras y melocotón maduro.</li>
+        <li>Merluza en lascas grandes, gajos de patata cocida y calabaza asada.</li>
+        <li>Tortitas de avena y plátano con crema de cacahuete extendida fina.</li>
+        <li>Hamburguesitas de lentejas, tiras de pimiento asado y gajos de naranja.</li>
+      </ul></div>
+      <div class="panel sec"><h3>Hacia los 9–11 meses</h3>
+        <dl style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0">
+          <dt style="font-weight:700">Desayuno</dt><dd style="margin:0">Gachas espesas de avena con fruta aplastada y frutos secos molidos; o pan tostado con aguacate y huevo revuelto.</dd>
+          <dt style="font-weight:700">Comida</dt><dd style="margin:0">Lentejas guisadas con verduras y pan; o arroz con pollo desmigado y guisantes.</dd>
+          <dt style="font-weight:700">Merienda</dt><dd style="margin:0">Yogur natural con fruta en trocitos; o queso fresco y tortitas de maíz.</dd>
+          <dt style="font-weight:700">Cena</dt><dd style="margin:0">Tortilla de calabacín, tomate en trocitos y pan; o salmón desmigado con boniato.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>Si pasa…</h3>
+    <div class="cards" id="blwSits"></div>
+  </div>
+
+  <div class="consulta" data-idx="Cuándo consultar con pediatría por la alimentación">
+    <h3>Coméntalo con pediatría si…</h3>
+    <ul>
+      <li>no gana peso, pierde peso o está decaído;</li>
+      <li>a los 9–10 meses sigue sin aceptar nada que no sea triturado fino, o tiene arcadas o vómitos en casi todas las comidas;</li>
+      <li>le cuesta mucho masticar o tragar, o tose y se atraganta a menudo al comer;</li>
+      <li>tiene signos de alergia después de un alimento (si le cuesta respirar, llama al 112);</li>
+      <li>tiene eczema grave o una alergia alimentaria diagnosticada, <b>antes</b> de introducir el huevo y el cacahuete;</li>
+      <li>nació prematuro o tiene dificultades motoras, para decidir cuándo y cómo empezar;</li>
+      <li>las comidas son una fuente de mucha angustia, para el niño o para vosotros.</li>
+    </ul>
+    <p class="srcline">AEP · AEPap · OMS 2023</p>
   </div>
 </section>
 
@@ -834,6 +1144,25 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
       </ul>
       <p class="small">Emergencias: <b class="num">112</b> · Consultas de salud en Cataluña: <b class="num">061</b> (Salut Respon). <span class="cite">NHS Highland</span></p>
     </div>
+    <div class="al urgent" id="choke" data-idx="Atragantamiento: primeros auxilios (golpes en la espalda y compresiones)">
+      <h3>Atragantamiento: qué hacer</h3>
+      <p><b>Si tose con fuerza, llora o hace ruido</b>, está sacando la comida: anímale a toser y no le metas los dedos.</p>
+      <p><b>Si no puede toser, llorar ni respirar</b>, pide ayuda, que alguien llame al <b class="num">112</b> (o llama tú con el manos libres) y empieza ya:</p>
+      <p><b>Menor de 1 año</b></p>
+      <ol class="steps-al">
+        <li>Ponlo boca abajo sobre tu antebrazo, con la cabeza más baja que el cuerpo, sujetándole la mandíbula. Dale <b>5 golpes</b> firmes entre los omóplatos con el talón de la mano.</li>
+        <li>Si no sale, gíralo boca arriba sobre el otro brazo y haz <b>5 compresiones</b> en el centro del pecho con dos dedos, justo por debajo de la línea de los pezones.</li>
+        <li>Alterna 5 golpes y 5 compresiones hasta que salga o pierda el conocimiento.</li>
+      </ol>
+      <p><b>Mayor de 1 año</b></p>
+      <ol class="steps-al">
+        <li>Inclínalo hacia delante y dale <b>5 golpes</b> en la espalda, entre los omóplatos.</li>
+        <li>Si no sale, colócate detrás, rodéale con los brazos y haz <b>5 compresiones abdominales</b> hacia dentro y hacia arriba, entre el ombligo y el esternón.</li>
+        <li>Alterna 5 y 5.</li>
+      </ol>
+      <p><b>Si pierde el conocimiento</b>: llama al 112 si nadie lo ha hecho y empieza la reanimación (RCP). No barras la boca a ciegas con el dedo; saca el objeto solo si lo ves.</p>
+      <p class="small">Un curso de primeros auxilios pediátricos es la mejor preparación. <span class="cite">ERC 2021</span></p>
+    </div>
     <div class="al" data-idx="Señales de alerta a cualquier edad: pérdida de habilidades">
       <h3>A cualquier edad</h3>
       <ul>
@@ -909,6 +1238,51 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
   </div>
 </div>
 
+<div class="print-sheet" id="blwPrint" aria-hidden="true">
+  <h1>Empezar a comer · hoja para la nevera</h1>
+  <p>Crecer con respeto · Guía de crianza de 0 a 6 años</p>
+  <h2>Cómo cortar según la edad</h2>
+  <table>
+    <thead><tr><th>Edad</th><th>Cómo ofrecerlo</th></tr></thead>
+    <tbody>
+      <tr><td>6–8 meses</td><td>Bastones del tamaño de un dedo de adulto, blandos (que se aplasten entre el pulgar y el índice). Formas grandes para chupar. Lo pequeño y redondo, aplastado o en cuartos.</td></tr>
+      <tr><td>9–11 meses</td><td>Trocitos blandos del tamaño de un garbanzo (pinza). Grumos, desmigados, guisos con trocitos.</td></tr>
+      <tr><td>12 meses o más</td><td>Lo mismo que la familia, en trozos manejables y sin sal ni azúcar añadidos. Uvas, cerezas y tomates cherry en cuartos hasta los 4–5 años.</td></tr>
+    </tbody>
+  </table>
+  <div class="cols">
+    <div>
+      <h2>No darle</h2>
+      <ul>
+        <li>Miel antes de los 12 meses.</li>
+        <li>Sal ni azúcar añadidos el primer año.</li>
+        <li>Frutos secos enteros antes de los 5 años (molidos, sí).</li>
+        <li>Uvas y similares enteras; salchichas en rodajas.</li>
+        <li>Palomitas, caramelos duros y chicles antes de los 5 años.</li>
+        <li>Pez espada, atún rojo, tiburón y lucio antes de los 10 años.</li>
+        <li>Bebida de arroz antes de los 6 años.</li>
+        <li>Leche de vaca como bebida antes de los 12 meses.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>En cada comida</h2>
+      <ul>
+        <li>Sentado erguido y con un adulto mirando.</li>
+        <li>Algo con hierro: carne, pescado, huevo, legumbres, tofu.</li>
+        <li>Algo que dé energía: aguacate, boniato, pasta, aceite de oliva.</li>
+        <li>Fruta o verdura (la vitamina C ayuda a absorber el hierro).</li>
+        <li>Alergenos: uno nuevo cada vez, 2–3 días entre uno y otro.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sos">
+    <h2 style="margin-top:0">Atragantamiento · Emergencias: 112</h2>
+    <p><b>Tose o hace ruido:</b> anímale a toser, no metas los dedos.</p>
+    <p><b>No puede toser, llorar ni respirar:</b> llama al 112. Menor de 1 año: 5 golpes en la espalda (boca abajo sobre tu antebrazo) y 5 compresiones en el pecho con dos dedos; alterna. Mayor de 1 año: 5 golpes en la espalda y 5 compresiones abdominales; alterna. Si pierde el conocimiento: RCP.</p>
+  </div>
+  <p style="margin-top:8pt;font-size:9pt">Guía divulgativa. No sustituye la valoración de pediatría ni de enfermería.</p>
+</div>
+
 <script>
 (function(){
 "use strict";
@@ -926,6 +1300,7 @@ var ICON={
  hermano:"<circle cx='8' cy='6' r='2.6'/><path d='M4 21v-6.5a4 4 0 0 1 8 0V21'/><circle cx='17.5' cy='11' r='2'/><path d='M14.5 21v-3.5a3 3 0 0 1 6 0V21'/>",
  alerta:"<path d='M12 3.5 2.5 20h19z'/><path d='M12 10v4.5M12 17.2v.1'/>",
  fuentes:"<path d='M4.5 4.5A1.5 1.5 0 0 1 6 3h13.5v15H6a1.5 1.5 0 0 0-1.5 1.5z'/><path d='M4.5 19.5A1.5 1.5 0 0 0 6 21h13.5'/>",
+ blw:"<path d='M12 7.5c-1.6-1.4-4.2-1.7-6-.4-2.3 1.6-2.6 5-1.5 8 1.1 3 3.2 5.9 5.3 5.9.9 0 1.4-.5 2.2-.5s1.3.5 2.2.5c2.1 0 4.2-2.9 5.3-5.9 1.1-3 .8-6.4-1.5-8-1.8-1.3-4.4-1-6 .4z'/><path d='M12 7.5c0-2.2 1.1-3.8 3.2-4.5'/>",
  buscar:"<circle cx='11' cy='11' r='6.5'/><path d='m20 20-4.2-4.2'/>",
  menu:"<path d='M4 7h16M4 12h16M4 17h16'/>",
  sol:"<circle cx='12' cy='12' r='4.2'/><path d='M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6'/>",
@@ -941,6 +1316,7 @@ var NAV=[
  {v:"etapas",t:"Etapas 0–6 años",g:"Desarrollo",d:"Hitos, sueño, alimentación y cómo acompañar en diez etapas."},
  {v:"ventanas",t:"Periodos sensibles",g:"Desarrollo",d:"Cuándo el cerebro está especialmente preparado."},
  {v:"sueno",t:"Sueño",g:"Día a día",d:"Horas, sueño seguro, colecho, despertares y terrores."},
+ {v:"blw",t:"Alimentación y BLW",g:"Día a día",d:"Empezar a comer: cómo cortar, hierro, alergenos y seguridad."},
  {v:"emociones",t:"Emociones y rabietas",g:"Día a día",d:"Por qué pasan y qué hacer antes, durante y después."},
  {v:"situaciones",t:"Situaciones",g:"Día a día",d:"Muerde, dice no a todo, no come, pañal, miedos…"},
  {v:"respeto",t:"Crianza respetuosa",g:"Crianza",d:"Calidez y límites, mitos, pantallas y movimiento."},
@@ -972,7 +1348,7 @@ var STAGES = [
   lang:["Hace «aaa», «ooo» (gorjeos) y te responde cuando le hablas.","Gira la cabeza hacia tu voz.","Se turna contigo haciendo sonidos, pedorretas y grititos."],
   social:["Sonríe por iniciativa propia para llamar tu atención.","Ríe.","Reconoce a las personas conocidas.","Le gusta mirarse en el espejo."],
   sleep:["12–16 h en 24 h, siestas incluidas.","A los 6 meses, un 38 % no duerme 6 h seguidas: es normal.","Deja de envolverlo cuando intente girarse."],
-  food:["Lactancia materna exclusiva hasta los 6 meses (OMS).","La alimentación complementaria empieza hacia los 6 meses. Si por algún motivo se adelanta, nunca antes de los 4 ni más tarde de los 6 (AEP): las dos recomendaciones encajan.","Se acerca el momento cuando se sostiene sentado con poca ayuda y se interesa por vuestra comida."],
+  food:["Lactancia materna exclusiva hasta los 6 meses (OMS).","La alimentación complementaria empieza hacia los 6 meses. Si por algún motivo se adelanta, nunca antes de los 4 ni más tarde de los 6 (AEP): las dos recomendaciones encajan.","Se acerca el momento cuando se sostiene sentado con poca ayuda y se interesa por vuestra comida.","Señales de que está preparado y cómo empezar con seguridad: <a href='#blw'>Alimentación y BLW</a>."],
   acomp:["Una manta en el suelo con objetos seguros para coger, chupar y golpear.","Déjale llevarse a la boca cosas seguras: así aprende.","Imita sus sonidos y espera su respuesta: es una conversación.","«Leed» juntos: mirad imágenes y nombradlas.","Lee su estado: si gira la cara o bosteza, necesita una pausa.","Poco tiempo en hamacas y sillitas."],
   cons:["No intenta coger objetos.","No ríe ni hace sonidos.","No se gira hacia un sonido o una voz.","No sostiene la cabeza a los 4–5 meses.","Ha perdido alguna habilidad."],
   src:"CDC/AAP 2022 (hitos de 4 y 6 meses) · OMS · AEP 2024 · Pennestri 2018 · Kuhl 2003" },
@@ -984,7 +1360,7 @@ var STAGES = [
   lang:["Hace sílabas repetidas: «mamama», «bababa».","Levanta los brazos para que lo cojas.","Entre los 6 y los 12 meses se especializa en los sonidos de los idiomas que oye."],
   social:["Siente vergüenza o miedo ante desconocidos.","Reacciona cuando te vas: te busca, llora.","Mira cuando lo llamas por su nombre.","Pone varias caras: contento, triste, enfadado, sorprendido.","Se ríe cuando jugáis al cucú-tras."],
   sleep:["12–16 h en 24 h; a menudo 2–3 siestas.","La ansiedad de separación también se nota al dormirse.","Despertarse es normal; la lactancia materna se asocia a más despertares."],
-  food:["Empieza la alimentación complementaria a los 6 meses, mientras sigue la leche.","Huevo, pescado, gluten y frutos secos (triturados) sin retrasarlos, un alimento nuevo cada pocos días.","Ni sal, ni azúcar, ni miel antes de los 12 meses (botulismo).","Triturados, trozos blandos (BLW) o ambos: todo es válido.","Nunca enteros: frutos secos, uvas, tomates cherry, salchichas en rodajas, palomitas."],
+  food:["Empieza la alimentación complementaria a los 6 meses, mientras sigue la leche.","Huevo, pescado, gluten y frutos secos (triturados) sin retrasarlos, un alimento nuevo cada pocos días.","Ni sal, ni azúcar, ni miel antes de los 12 meses (botulismo).","Triturados, trozos blandos (BLW) o ambos: todo es válido.","Nunca enteros: frutos secos, uvas, tomates cherry, salchichas en rodajas, palomitas.","Cómo cortar cada alimento, hierro y registro de alergenos: <a href='#blw'>Alimentación y BLW</a>."],
   acomp:["Despídete siempre cuando te vayas, corto y alegre, y dile que volverás. No te vayas a escondidas.","Déjale moverse libremente en el suelo; evita ponerlo en posturas que aún no alcanza solo.","Nombra lo que mira y lo que hace.","Pide lo que quieres en positivo: «Es hora de sentarse» mejor que «No te levantes».","Come con él, en la mesa, y acepta que se manchará.","Si llora ante alguien nuevo, no lo fuerces: deja que se acostumbre desde tus brazos."],
   cons:["No se sienta sin apoyo hacia los 9–10 meses.","No hace sílabas ni balbucea.","No mira cuando lo llamas por su nombre.","No aguanta peso en las piernas cuando lo sostienes de pie.","Ha perdido alguna habilidad."],
   src:"CDC/AAP 2022 (hitos de 9 meses) · OMS 2006 · AEP · Kuhl 2003 · Ainsworth/Bowlby" },
@@ -996,7 +1372,7 @@ var STAGES = [
   lang:["Dice adiós con la mano.","Dice «mamá», «papá» o un nombre especial.","Entiende el «no»: se detiene un momento.","Señala para pedir."],
   social:["Juega a juegos como palmas palmitas.","La ansiedad de separación se intensifica: es máxima entre los 14 y los 18 meses."],
   sleep:["12–16 h en 24 h; normalmente 2 siestas.","Un 28 % no duerme 6 h seguidas a los 12 meses."],
-  food:["Texturas cada vez más grumosas y trocitos blandos.","Come con los dedos y con la familia.","Agua o leche; no necesita zumo. Nada de bebidas azucaradas."],
+  food:["Texturas cada vez más grumosas y trocitos blandos.","Come con los dedos y con la familia.","Agua o leche; no necesita zumo. Nada de bebidas azucaradas.","Trocitos para practicar la pinza y qué no darle todavía: <a href='#blw'>Alimentación y BLW</a>."],
   acomp:["Casa a prueba de niños: guarda medicamentos, productos de limpieza y objetos pequeños.","Reserva el «no» para el peligro. Para lo demás, redirige: ofrece otra cosa o cámbialo de sitio.","Responde cuando señala: «¿Quieres el vaso? Aquí tienes el vaso».","Enseña lo que sí: si tira de la cola al gato, muéstrale cómo acariciarlo.","No le pegues ni le grites; tampoco hacen falta explicaciones largas.","Dale tiempo para conocer a cuidadores nuevos, con su peluche o su mantita."],
   cons:["No señala ni dice adiós con la mano a los 12 meses.","No balbucea.","No se sostiene de pie con apoyo.","No busca las cosas que le escondes.","Ha perdido alguna habilidad."],
   src:"CDC/AAP 2022 (hitos de 12 meses) · OMS 2006 · Pennestri 2018 · AEP (autismo)" },
@@ -1008,7 +1384,7 @@ var STAGES = [
   lang:["Dice 1–2 palabras además de «mamá» o «papá» (15 m) y 3 o más (18 m).","Mira el objeto que nombras.","Sigue órdenes de un paso sin gestos: «Dámelo»."],
   social:["Se aleja, pero comprueba que estés.","Señala para enseñarte cosas interesantes.","Te enseña objetos que le gustan.","Da abrazos y besos; abraza peluches.","Imita a otros niños mientras juega."],
   sleep:["11–14 h en 24 h, siestas incluidas.","A menudo pasa de 2 siestas a 1."],
-  food:["La misma comida que la familia, adaptada.","Vaso sin tapa y cuchara, con derrames incluidos.","Rutina de comidas: sentaos con él a la mesa."],
+  food:["La misma comida que la familia, adaptada.","Vaso sin tapa y cuchara, con derrames incluidos.","Rutina de comidas: sentaos con él a la mesa.","Alimentos con riesgo de atragantamiento y qué limitar: <a href='#blw'>Alimentación y BLW</a>."],
   acomp:["Espera rabietas: son normales. Puedes intentar distraerlo, pero también es válido dejar que pasen.","Pon palabras a las emociones: «Estás frustrado porque no podemos salir, pero no se pega».","Déjale ayudar: traer los zapatos, poner los calcetines en el cesto.","Repite y amplía lo que dice: «¡Ba!» «¡Sí, la pelota!».","Rutina tranquila para dormir: pijama, dientes, 1 o 2 cuentos.","Cero pantallas. Deja también el móvil cuando estéis juntos."],
   cons:["No camina solo a los 18 meses.","No dice palabras sencillas a los 18 meses.","No señala para enseñarte cosas.","No imita ni mira hacia donde señalas.","Ha dejado de decir palabras que decía."],
   src:"CDC/AAP 2022 (hitos de 15 y 18 meses) · OMS 2006 · AAP (cribado)" },
@@ -1196,7 +1572,104 @@ var SITS=[
 {id:"llanto",t:"El bebé llora y no hay manera",age:"0–4 meses",r:[0,4],
  why:"El llanto aumenta desde las 2–3 semanas, tiene su pico a las 6–8 y baja a los 3–4 meses. A menudo cuesta calmarlo y es más intenso por la tarde-noche. Es una fase normal.",
  todo:["Revisa hambre, pañal, temperatura y cansancio.","Contacto, balanceo, paseo, sonido suave y constante.","Haced turnos y pedid ayuda.","Si te desborda, déjalo en un lugar seguro y sal unos minutos.","Consulta si el llanto es débil y agudo, si está flojo, tiene fiebre o no come."],
- say:"(Respira. Esta etapa se acaba. No lo sacudas nunca.)"}
+ say:"(Respira. Esta etapa se acaba. No lo sacudas nunca.)"},
+{id:"arcadas",t:"Hace muchas arcadas al comer",age:"6–9 meses",r:[6,10],blw:true,
+ why:"La arcada es un reflejo que protege: empuja la comida hacia delante. A los 6 meses se activa muy cerca de los labios y, con la práctica, se va retrasando y aparece menos.",
+ todo:["Mantén la calma y una cara tranquila: si te asustas, se asusta.","No le metas los dedos en la boca: puedes empujar la comida más adentro.","Comprueba que está sentado erguido.","Ofrece bastones largos y blandos, no trozos pequeños.","Si casi siempre acaban en vómito o no mejoran con las semanas, coméntalo con pediatría."],
+ say:"Muy bien, ya está. Lo has sacado tú."},
+{id:"tira",t:"Lo tira todo al suelo",age:"6–18 meses",r:[6,18],blw:true,
+ why:"Tirar es experimentar (¿qué pasa si lo suelto?) y, a menudo, su forma de decir que ya no quiere más.",
+ todo:["Pon poca cantidad cada vez y añade más si la pide.","Si tira y no come, probablemente ha terminado: retira el plato con calma.","Un mantel o una sábana bajo la trona os ahorra trabajo.","Sin riñas y sin mucha reacción: si se convierte en un juego, lo repetirá.","Dale otras ocasiones de tirar: pelotas, cubos en el parque."],
+ say:"Parece que ya has terminado. Recogemos."},
+{id:"pococome",t:"Apenas come nada",age:"6–12 meses",r:[6,12],blw:true,
+ why:"Los primeros meses la comida sirve sobre todo para explorar texturas y sabores; la leche sigue cubriendo casi todo lo que necesita. Muchos bebés comen muy poco hasta los 8–9 meses.",
+ todo:["Sigue con la leche a demanda.","Ofrécele comida cada día, sin presión, sentado con vosotros.","Prioriza los alimentos con hierro.","Fíjate en su curva de peso en las revisiones, no en el plato.","Consulta si no gana peso, está decaído o a los 9–10 meses sigue rechazándolo casi todo."],
+ say:"Hoy has probado el brócoli. ¡Mira cómo lo aplastas!"},
+{id:"llenaboca",t:"Se llena la boca de golpe",age:"6–18 meses",r:[6,18],blw:true,
+ why:"Aún está aprendiendo a medir cuánto le cabe. Suele mejorar con la práctica y viéndoos comer.",
+ todo:["Pon pocos trozos en la bandeja a la vez.","Come a su lado y exagera los bocados pequeños: aprende imitando.","Enséñale a sacarlo: «Escúpelo en mi mano».","No le metas los dedos para sacarlo."],
+ say:"Uy, es mucho. Escúpelo aquí y probamos un trocito."},
+{id:"solopecho",t:"Solo quiere pecho o biberón",age:"6–12 meses",r:[6,12],blw:true,
+ why:"La leche es lo que conoce y le da seguridad. Pasar a comer es un aprendizaje que lleva semanas o meses.",
+ todo:["Ofrécele la comida cuando no tenga mucha hambre ni mucho sueño; por ejemplo, un rato después de una toma.","Comed juntos: ver comer a la familia le anima.","Deja que toque, chupe y juegue con la comida.","No le fuerces ni escondas la comida en la leche.","Si a los 9–10 meses sigue sin aceptar casi nada, coméntalo con pediatría."],
+ say:"Esto es calabaza. Puedes tocarla."},
+{id:"escupecarne",t:"Chupa la carne y la escupe",age:"6–12 meses",r:[6,12],blw:true,
+ why:"Es normal: al chuparla toma parte del jugo y del hierro, y aprende a manejar una textura difícil.",
+ todo:["Deja que la chupe: no es desperdicio.","Ofrece también formas más fáciles: albóndigas tiernas, carne desmigada, guisos.","El muslo de pollo y la carne guisada son más jugosos que la pechuga o la plancha.","Combínala con otras fuentes de hierro: huevo, legumbres, mejillones."],
+ say:"Qué bien la chupas. Aquí tienes una albóndiga."},
+{id:"estrenimiento",t:"Estreñimiento al empezar a comer",age:"6–24 meses",r:[6,24],blw:true,
+ why:"Al empezar a comer, las cacas cambian de color, de olor y de consistencia. Es normal que haga menos o más duras unos días.",
+ todo:["Agua en vaso abierto con las comidas.","Fruta (pera, ciruela, kiwi), verduras y legumbres.","Movimiento: mucho tiempo en el suelo.","Consulta si llora al hacer caca, hay sangre, las cacas son muy duras durante días o tiene la barriga hinchada."],
+ say:"(Sin presión. Un masaje en la barriga y tiempo en el suelo ayudan.)"}
+];
+
+var FGROUPS=[["todos","Todos"],["fruta","Fruta"],["verdura","Verdura"],["proteina","Proteínas y legumbres"],["cereal","Cereales y pan"],["lacteo","Lácteos"],["otros","Otros"]];
+// fe: rico en hierro · al: alergeno · rk: 1 con cuidado, 2 riesgo de atragantamiento · a/b/c: 6–8, 9–11 y 12 meses o más
+var FOODS=[
+{id:"platano",n:"Plátano",g:"fruta",a:"Medio plátano con un poco de piel como asa, o un bastón grueso.",b:"Rodajas cortadas en cuartos o trocitos.",c:"Rodajas o trocitos.",x:"Aplastado sirve para untar tostadas o para endulzar gachas y tortitas sin azúcar."},
+{id:"aguacate",n:"Aguacate",g:"fruta",a:"Gajos gruesos y maduros. Si resbalan, rebózalos en coco rallado o en avena molida.",b:"Dados pequeños o untado en tostadas.",c:"Dados o untado.",x:"Aporta mucha energía y grasas saludables."},
+{id:"pera",n:"Pera",g:"fruta",rk:1,a:"Muy madura, en gajos sin piel. Si está dura, cocida o asada.",b:"Trocitos blandos sin piel.",c:"Trocitos o láminas finas; si está dura, rallada."},
+{id:"manzana",n:"Manzana",g:"fruta",rk:2,a:"Asada o cocida en gajos blandos, o cruda y rallada. Nunca en trozos crudos.",b:"Cocida en trocitos o cruda rallada.",c:"Rallada o en láminas muy finas. Los trozos crudos y duros, más adelante.",x:"Cruda y dura, es una de las frutas con más riesgo de atragantamiento."},
+{id:"melocoton",n:"Melocotón y nectarina",g:"fruta",a:"Muy maduros, en gajos grandes sin hueso.",b:"Trocitos blandos, con o sin piel.",c:"Trocitos o gajos."},
+{id:"mango",n:"Mango",g:"fruta",a:"Tiras gruesas y maduras; puedes dejar algo de piel como asa.",b:"Trocitos.",c:"Trocitos."},
+{id:"fresa",n:"Fresas",g:"fruta",a:"Grandes y enteras para que las muerda, o aplastadas.",b:"En cuartos o en láminas.",c:"En trozos.",x:"Vitamina C: ayuda a absorber el hierro."},
+{id:"arandano",n:"Arándanos",g:"fruta",rk:2,a:"Aplastados con el dedo.",b:"Aplastados o en mitades.",c:"En mitades o aplastados hasta los 4 años."},
+{id:"uva",n:"Uvas",g:"fruta",rk:2,a:"Sin pepitas, en cuartos a lo largo y, mejor aún, aplastadas.",b:"En cuartos a lo largo.",c:"En cuartos a lo largo, al menos hasta los 4–5 años.",x:"Nunca enteras ni en mitades: por su forma y su tamaño pueden taponar la vía respiratoria."},
+{id:"cereza",n:"Cerezas",g:"fruta",rk:2,a:"Sin hueso, en cuartos a lo largo.",b:"Sin hueso, en cuartos a lo largo.",c:"Sin hueso y en cuartos hasta los 4–5 años."},
+{id:"citricos",n:"Naranja y mandarina",g:"fruta",rk:1,a:"Gajos grandes pelados y sin pepitas, para chupar.",b:"Gajos sin la piel blanca, en trocitos.",c:"Gajos pelados, en trozos si hace falta.",x:"Vitamina C: ayuda a absorber el hierro."},
+{id:"melon",n:"Sandía y melón",g:"fruta",a:"Tiras gruesas sin pepitas.",b:"Trocitos sin pepitas.",c:"Trozos."},
+{id:"kiwi",n:"Kiwi",g:"fruta",a:"Bastones de kiwi maduro, sin piel.",b:"Trocitos.",c:"Trozos.",x:"Vitamina C. Las frutas ácidas pueden enrojecer la piel de alrededor de la boca; no suele ser alergia, pero si salen ronchas en otras zonas, coméntalo."},
+{id:"ciruela",n:"Ciruela",g:"fruta",a:"Muy madura, en mitades y sin hueso.",b:"Trocitos.",c:"Trozos.",x:"Ayuda si hay estreñimiento."},
+{id:"brocoli",n:"Brócoli y coliflor",g:"verdura",a:"Ramitos al vapor con el tallo como asa.",b:"Ramitos pequeños.",c:"Trocitos.",x:"El brócoli aporta vitamina C."},
+{id:"zanahoria",n:"Zanahoria",g:"verdura",rk:2,a:"Bastones gruesos muy cocidos, que se aplasten entre los dedos. Nunca cruda.",b:"Cocida, en trocitos.",c:"Cocida a trozos, o cruda y rallada."},
+{id:"calabacin",n:"Calabacín",g:"verdura",a:"Bastones con piel, al vapor o asados.",b:"Trocitos.",c:"Trozos o en tortilla."},
+{id:"calabaza",n:"Calabaza",g:"verdura",a:"Gajos asados.",b:"Dados asados.",c:"Dados o en crema."},
+{id:"boniato",n:"Boniato y patata",g:"verdura",a:"Bastones o gajos asados o cocidos.",b:"Dados.",c:"Dados o en tortilla.",x:"Aportan energía."},
+{id:"judias",n:"Judías verdes",g:"verdura",a:"Enteras y bien cocidas.",b:"En trocitos.",c:"En trocitos."},
+{id:"pimiento",n:"Pimiento",g:"verdura",a:"Tiras asadas y sin piel.",b:"Tiras o trocitos asados.",c:"Asado o en sofrito; crudo, en tiras muy finas.",x:"Mucha vitamina C."},
+{id:"tomate",n:"Tomate",g:"verdura",rk:1,a:"Gajos grandes y maduros. Los cherry, siempre en cuartos a lo largo.",b:"Trocitos.",c:"Trocitos; los cherry, en cuartos hasta los 4–5 años."},
+{id:"pepino",n:"Pepino",g:"verdura",rk:1,a:"Un bastón grueso pelado (lo chupará más que comerá).",b:"Rodajas finas cortadas en trocitos.",c:"Láminas o trocitos."},
+{id:"esparrago",n:"Espárragos verdes",g:"verdura",a:"Enteros y bien cocidos, sin la parte dura.",b:"En trocitos.",c:"En trozos."},
+{id:"guisantes",n:"Guisantes",g:"verdura",rk:1,a:"Aplastados.",b:"Enteros si están blandos: buenos para practicar la pinza.",c:"Enteros."},
+{id:"maiz",n:"Maíz",g:"verdura",rk:1,a:"Un trozo grande de mazorca cocida para roer.",b:"Granos aplastados.",c:"Granos enteros."},
+{id:"espinaca",n:"Espinacas y acelgas",g:"verdura",a:"Mejor después del año, por los nitratos. Si se usan, que sean menos del 20 % del plato.",b:"Mejor después del año, por los nitratos. Si se usan, que sean menos del 20 % del plato.",c:"Cocidas, en tortilla, en croquetas o con legumbres; como mucho una ración al día hasta los 3 años."},
+{id:"huevo",n:"Huevo",g:"proteina",fe:1,al:"Huevo",a:"Tortilla francesa en tiras o huevo duro en cuartos. Siempre bien cocido.",b:"Tortilla en trocitos o huevo duro picado.",c:"Revuelto, en tortilla o duro, siempre bien hecho."},
+{id:"pollo",n:"Pollo y pavo",g:"proteina",fe:1,a:"Muslo deshuesado y jugoso en tiras grandes, o el muslo entero para roer, sin piel ni huesecillos. Albóndigas tiernas.",b:"Desmigado o en trocitos.",c:"Trocitos.",x:"El muslo tiene más hierro que la pechuga."},
+{id:"ternera",n:"Ternera, cordero y cerdo magro",g:"proteina",fe:1,a:"Tiras finas y tiernas, cortadas contra la fibra (las chupará); albóndigas o hamburguesa casera en bastones.",b:"Carne picada en guisos o trocitos tiernos.",c:"Trocitos tiernos.",x:"La fuente de hierro que mejor se absorbe."},
+{id:"pescadob",n:"Pescado blanco (merluza, bacalao, lenguado)",g:"proteina",al:"Pescado",a:"Al vapor o al horno, en lascas grandes. Revisa bien las espinas.",b:"Desmigado.",c:"Desmigado o en trozos."},
+{id:"azul",n:"Salmón, sardina y otros pescados azules pequeños",g:"proteina",al:"Pescado",a:"Al horno, en lascas grandes y sin espinas.",b:"Desmigado.",c:"Desmigado.",x:"Grasas omega-3. Evita el pez espada, el atún rojo, el tiburón y el lucio hasta los 10 años."},
+{id:"atun",n:"Atún claro en lata",g:"proteina",al:"Pescado",a:"Al natural, mezclado en albóndigas, tortilla o tortitas.",b:"Desmigado o mezclado.",c:"Desmigado.",x:"Con moderación. El atún rojo, no antes de los 10 años."},
+{id:"mejillon",n:"Mejillones y almejas",g:"proteina",fe:1,al:"Moluscos",a:"Cocidos y picados, en tortilla o tortitas.",b:"Picados o en trocitos.",c:"En trocitos.",x:"Muy ricos en hierro."},
+{id:"gamba",n:"Gambas y langostinos",g:"proteina",al:"Crustáceos",a:"Cocidos y picados, sin la cabeza.",b:"Picados.",c:"En trocitos.",x:"No le des las cabezas (cadmio)."},
+{id:"lentejas",n:"Lentejas",g:"proteina",fe:1,a:"Bien cocidas y aplastadas en una tostada, o en hamburguesitas.",b:"Enteras y blandas, en guiso.",c:"Enteras."},
+{id:"garbanzos",n:"Garbanzos y alubias",g:"proteina",fe:1,rk:1,a:"En hummus o aplastados.",b:"Aplastados o partidos.",c:"Enteros y muy blandos; aplástalos si se los traga sin masticar.",x:"El hummus suele llevar sésamo (tahini), que también es un alergeno."},
+{id:"tofu",n:"Tofu",g:"proteina",fe:1,al:"Soja",a:"Bastones de tofu firme, al horno o a la plancha.",b:"Dados.",c:"Dados."},
+{id:"cacahuete",n:"Cacahuete",g:"proteina",rk:2,al:"Cacahuete",a:"Crema 100 % cacahuete, sin sal ni azúcar, extendida fina en una tostada o diluida en yogur o fruta aplastada.",b:"Crema extendida fina o diluida.",c:"Crema extendida fina o diluida. Enteros o a trozos, no antes de los 5 años.",x:"Nunca a cucharadas: es espesa y pegajosa."},
+{id:"frutossecos",n:"Almendras, nueces y avellanas",g:"proteina",rk:2,al:"Frutos de cáscara",a:"Molidos muy finos en yogur, gachas o masas, o en crema extendida fina.",b:"Molidos o en crema.",c:"Molidos o en crema. Enteros, no antes de los 5 años.",x:"Introduce cada fruto seco por separado."},
+{id:"sesamo",n:"Sésamo (tahini)",g:"proteina",al:"Sésamo",a:"Tahini extendido fino en una tostada o en hummus.",b:"Tahini o hummus.",c:"Tahini, hummus o semillas molidas."},
+{id:"pan",n:"Pan",g:"cereal",rk:1,al:"Trigo (gluten)",a:"Tostado en tiras, con algo untado (aguacate, hummus, crema de frutos secos fina).",b:"Tiras o trocitos de pan tostado.",c:"Pan en trozos.",x:"El pan muy tierno hace bola en la boca. Mejor bajo en sal."},
+{id:"pasta",n:"Pasta",g:"cereal",al:"Trigo (gluten)",a:"Formas grandes y bien cocidas: macarrones, fusilli, tiras de lasaña.",b:"Pasta pequeña o en trocitos.",c:"La de la familia."},
+{id:"arroz",n:"Arroz",g:"cereal",a:"Bolitas de arroz cocido o tortitas caseras; suelto le costará al principio.",b:"Suelto o en guisos: buena práctica de pinza.",c:"El de la familia.",x:"Varía los cereales, porque el arroz acumula arsénico. Bebida de arroz, no antes de los 6 años."},
+{id:"avena",n:"Avena",g:"cereal",al:"Gluten",a:"Gachas espesas, o tortitas de avena y plátano en tiras.",b:"Gachas con cuchara precargada o tortitas.",c:"Gachas, tortitas o en masas.",x:"La avena suele llevar trazas de gluten."},
+{id:"quinoa",n:"Quinoa y cuscús",g:"cereal",al:"Trigo en el cuscús",a:"En bolitas o en tortitas.",b:"Suelta, con cuchara o con los dedos.",c:"La de la familia."},
+{id:"yogur",n:"Yogur natural",g:"lacteo",al:"Leche",a:"Natural, entero y sin azúcar, con cuchara precargada o como salsa para mojar.",b:"Con cuchara o con fruta en trocitos.",c:"Natural y sin azúcar."},
+{id:"queso",n:"Queso",g:"lacteo",rk:1,al:"Leche",a:"Queso fresco o tierno pasteurizado, en tiras finas.",b:"Rallado o en trocitos.",c:"Trocitos; los curados, poco, por la sal.",x:"Evita los quesos de leche cruda."},
+{id:"leche",n:"Leche de vaca",g:"lacteo",al:"Leche",a:"Solo en preparaciones (bechamel, tortitas), no como bebida.",b:"Solo en preparaciones, no como bebida.",c:"Entera, como bebida, a partir de los 12 meses."},
+{id:"aceite",n:"Aceite de oliva virgen extra",g:"otros",a:"Un chorrito en verduras, legumbres y pescado.",b:"Un chorrito en las comidas.",c:"El de la familia.",x:"Aporta energía y grasas saludables."},
+{id:"miel",n:"Miel",g:"otros",a:"No: riesgo de botulismo antes de los 12 meses.",b:"No: riesgo de botulismo antes de los 12 meses.",c:"Con moderación, como todo lo dulce."},
+{id:"agua",n:"Agua",g:"otros",a:"A sorbos, en vaso abierto, con las comidas.",b:"En vaso abierto o con pajita.",c:"La bebida de siempre.",x:"Ni zumos ni bebidas azucaradas."}
+];
+var ALG=[
+{id:"leche",n:"Leche de vaca",how:"Yogur natural entero, queso fresco pasteurizado o leche en preparaciones."},
+{id:"huevo",n:"Huevo",how:"Bien cocido: tortilla francesa en tiras o huevo duro en cuartos."},
+{id:"gluten",n:"Trigo (gluten)",how:"Pan tostado en tiras, pasta o tortitas. Poca cantidad al principio."},
+{id:"cacahuete",n:"Cacahuete",how:"Crema 100 % cacahuete extendida fina en una tostada, o diluida en yogur o fruta."},
+{id:"frutoscascara",n:"Frutos de cáscara",how:"Almendra, avellana, nuez, anacardo…: molidos muy finos o en crema, uno cada vez."},
+{id:"sesamo",n:"Sésamo",how:"Tahini extendido fino o en hummus."},
+{id:"soja",n:"Soja",how:"Tofu en bastones o yogur de soja natural."},
+{id:"pescado",n:"Pescado",how:"Merluza, bacalao o salmón al horno, en lascas y sin espinas."},
+{id:"crustaceos",n:"Crustáceos",how:"Gambas o langostinos cocidos y picados, sin la cabeza."},
+{id:"moluscos",n:"Moluscos",how:"Mejillones o almejas cocidos y picados."}
 ];
 
 var PRINC=[
@@ -1261,6 +1734,14 @@ var SOURCES=[
   ["Kennedy y Kramer — Programa More Fun With Sisters and Brothers (2008)","https://bpb-us-e1.wpmucdn.com/sites.northeastern.edu/dist/d/3128/files/2023/02/Kennedy-Kramer-2008.pdf"],
   ["Volling Lab — Teoría de la mente y relación entre hermanos (208 familias)","https://deepblue.lib.umich.edu/items/73ea04ca-bcaf-49e1-9c95-c7a13b53dd94/full"],
   ["Universidad Ben-Gurion — Cómo influyen las madres en la relación entre hermanos","https://www.bgu.ac.il/en/news-and-articles/how-mothers-shape-sibling-harmony/"]]},
+ {g:"Alimentación complementaria y BLW",items:[
+  ["OMS — Guía de alimentación complementaria de 6 a 23 meses (2023)","https://www.who.int/publications/i/item/9789240081864"],
+  ["Taylor et al. — Ensayo BLISS: BLW modificado y peso (JAMA Pediatrics 2017)","https://doi.org/10.1001/jamapediatrics.2017.0805"],
+  ["Fangupo et al. — BLW y atragantamiento (Pediatrics 2016)","https://doi.org/10.1542/peds.2016-0772"],
+  ["Coulthard et al. — Introducción tardía de los trocitos y dificultades con la comida (2009)","https://doi.org/10.1111/j.1740-8709.2008.00153.x"],
+  ["Halken et al. — Guía EAACI para prevenir la alergia alimentaria (2021)","https://doi.org/10.1111/pai.13496"],
+  ["Van de Voorde et al. — ERC 2021: soporte vital pediátrico y atragantamiento","https://doi.org/10.1016/j.resuscitation.2021.02.015"],
+  ["AESAN — Recomendaciones de consumo de pescado por la presencia de mercurio","https://www.aesan.gob.es/AECOSAN/web/seguridad_alimentaria/ampliacion/mercurio.htm"]]},
  {g:"Alimentación, salud y alerta",items:[
   ["AEP — Posicionamiento sobre la guía de lactancia de la OMS (2024)","https://aeped.es/sites/default/files/20240723_ndp_aep_lactancia_oms_def.pdf"],
   ["AEPap — Hoja de recomendaciones BLW modificado (BLISS)","https://www.aepap.org/sites/default/files/pagina/archivos-adjuntos/bliss.pdf"],
@@ -1394,7 +1875,8 @@ function route(){
 function go(v,target){ pendingFlash=target||null; if(location.hash==="#"+v) route(); else location.hash=v; }
 function flash(target){
   var n=typeof target==="string"?$(target):target; if(!n) return;
-  try{ n.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){ n.scrollIntoView(); }
+  var far=Math.abs(n.getBoundingClientRect().top)>2500;
+  try{ n.scrollIntoView({behavior:far?"auto":"smooth",block:"center"}); }catch(e){ n.scrollIntoView(); }
   n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash");
 }
 
@@ -1444,6 +1926,10 @@ function forNow(){
   var out=[], sc=sibScenario();
   if(sc && sc.type==="espera") out.push({v:"hermano",i:"hermano",h:"Llega un hermano",d:"Cómo preparar a "+sc.olders.map(function(o){return esc(o.k.name);}).join(" y ")+" antes del parto, y qué puede pasar después."});
   if(sc && sc.type==="reciente") out.push({v:"hermano",i:"hermano",h:"Hermano reciente",d:"Celos, regresiones y preferencia por uno de los padres: qué es normal y qué ayuda."});
+  var pre=KIDS.filter(function(k){return k.months>=4&&k.months<6;});
+  if(pre.length) out.push({v:"blw",i:"blw",h:"Se acerca su primera comida",d:pre.map(function(k){return esc(k.name);}).join(" y ")+" empezará a comer hacia los 6 meses. Señales de que está preparado, seguridad y cómo empezar."});
+  var eat=KIDS.filter(function(k){return k.months>=6&&k.months<12;});
+  if(eat.length) out.push({v:"blw",i:"blw",h:"Comer con las manos",d:"Cómo cortar cada alimento para "+eat.map(function(k){return esc(k.name);}).join(" y ")+", hierro en cada comida y registro de alergenos.",t:"#foodPanel"});
   var tant=KIDS.filter(function(k){return k.months>=18&&k.months<48;});
   if(tant.length) out.push({v:"emociones",i:"emociones",h:"Edad de más rabietas",d:tant.map(function(k){return esc(k.name);}).join(" y ")+" está en la franja de 18 a 48 meses. Qué hacer antes, durante y después."});
   var babies=KIDS.filter(function(k){return k.months<12;});
@@ -1733,12 +2219,116 @@ function renderSitFilters(){
 function renderSits(){
   var R={"todas":[0,999],"0-1":[0,12],"1-3":[12,36],"3-6":[36,72]};
   var L=SITS.filter(function(s){ if(sitFilter==="familia") return famSitMatch(s); var r=R[sitFilter]||R.todas; return s.r[0]<r[1]&&s.r[1]>r[0]; });
-  $("#sits").innerHTML=L.length?L.map(function(s){
-    var ks=sitKids(s), sib=s.sib&&sibScenario();
-    return "<article class='sit' id='sit-"+s.id+"'><p class='age'>"+s.age+"</p><h3>"+s.t+"</h3>"+
-      ((ks.length||sib)?"<div class='kbs'>"+ks.map(function(k){return badge(k,k.due?"pronto":"");}).join("")+(sib&&!ks.length?"<span class='kb' style='--k:var(--accent)'>Nuevo hermano</span>":"")+"</div>":"")+
-      "<p class='why'>"+s.why+"</p><ul>"+s.todo.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul><p class='say'><b>Puedes decir</b>"+s.say+"</p></article>";
-  }).join(""):"<p class='emptymsg'>No hay situaciones para este filtro.</p>";
+  $("#sits").innerHTML=L.length?L.map(function(s){return sitCard(s,"sit-");}).join(""):"<p class='emptymsg'>No hay situaciones para este filtro.</p>";
+}
+function sitCard(s,pre){
+  var ks=sitKids(s), sib=s.sib&&sibScenario();
+  return "<article class='sit' id='"+pre+s.id+"'><p class='age'>"+s.age+"</p><h3>"+s.t+"</h3>"+
+    ((ks.length||sib)?"<div class='kbs'>"+ks.map(function(k){return badge(k,k.due?"pronto":"");}).join("")+(sib&&!ks.length?"<span class='kb' style='--k:var(--accent)'>Nuevo hermano</span>":"")+"</div>":"")+
+    "<p class='why'>"+s.why+"</p><ul>"+s.todo.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul><p class='say'><b>Puedes decir</b>"+s.say+"</p></article>";
+}
+
+/* ===================== ALIMENTACIÓN Y BLW ===================== */
+function untilSix(m){ var d=6-m; return d<0.5?"ya está a punto":inMonths(d); }
+function renderBlwFam(){
+  var box=$("#blwFam");
+  if(!hasFam()){ box.innerHTML="<div class='famnote'><div class='fh'>"+icon("familia")+"Adaptado a vuestra familia</div><p>Añade a tus hijos en <a href='#familia'>Mi familia</a>: aquí verás en qué momento de la alimentación está cada uno, y el buscador mostrará la forma de ofrecer cada alimento a su edad.</p></div>"; return; }
+  var ks=KIDS.filter(function(k){return k.months<24;});
+  if(!ks.length&&!BABIES.length){ box.innerHTML=""; return; }
+  box.innerHTML="<div class='famnote' data-idx='Alimentación de vuestra familia'><div class='fh'>"+icon("familia")+"En vuestra familia</div><ul>"+ks.map(function(k){
+    var m=k.months, t;
+    if(m<4) t="toma solo leche. Empezará a comer hacia los 6 meses ("+untilSix(m)+").";
+    else if(m<6) t="se acerca su primera comida: hacia los 6 meses ("+untilSix(m)+"). Fíjate en las señales de que está preparado.";
+    else if(m<9) t="está en la fase de bastones grandes y blandos. Hierro en cada comida y alergenos, uno a uno.";
+    else if(m<12) t="ya puede practicar la pinza: trocitos blandos y texturas variadas.";
+    else t="come de la mesa familiar, adaptado: sin sal ni azúcar añadidos, uvas en cuartos y frutos secos solo molidos.";
+    return "<li>"+badge(k,shortAge(m))+" "+t+"</li>";
+  }).join("")+BABIES.map(function(b){ return "<li>"+badge(b,"en camino")+" solo leche hasta los 6 meses.</li>"; }).join("")+"</ul></div>";
+}
+function renderBlwSits(){ $("#blwSits").innerHTML=SITS.filter(function(s){return s.blw;}).map(function(s){return sitCard(s,"blwsit-");}).join(""); }
+
+var fq="", fGroup="todos", fFl={fe:false,al:false,rk:false}, fAge=null;
+function blwDefault(){
+  var ks=KIDS.filter(function(k){return k.months>=4&&k.months<24;});
+  if(!ks.length) return {a:"6",k:null};
+  var y=ks[ks.length-1]; return {a:y.months<9?"6":(y.months<12?"9":"12"),k:y};
+}
+function renderFoodCtl(){
+  var d=blwDefault(), age=fAge||d.a;
+  $("#fGroups").innerHTML=FGROUPS.map(function(g){return "<button type='button' data-fg='"+g[0]+"' aria-pressed='"+(g[0]===fGroup)+"'>"+g[1]+"</button>";}).join("");
+  $("#fFlags").innerHTML=[["fe","Ricos en hierro"],["al","Alergenos"],["rk","Con riesgo de atragantamiento"]].map(function(f){return "<button type='button' data-ff='"+f[0]+"' aria-pressed='"+fFl[f[0]]+"'>"+f[1]+"</button>";}).join("");
+  $("#fAge").innerHTML=[["6","6–8 m"],["9","9–11 m"],["12","12 m o más"]].map(function(a){return "<button type='button' data-fa='"+a[0]+"' aria-pressed='"+(a[0]===age)+"'>"+a[1]+"</button>";}).join("");
+  $("#fAgeKid").innerHTML=(d.k&&age===d.a)?"La edad de "+badge(d.k,shortAge(d.k.months)):"";
+}
+function renderFoods(){
+  var d=blwDefault(), age=fAge||d.a, q=norm(fq.trim());
+  var gl={}; FGROUPS.forEach(function(g){gl[g[0]]=g[1];});
+  var L=FOODS.filter(function(f){
+    if(fGroup!=="todos"&&f.g!==fGroup) return false;
+    if(fFl.fe&&!f.fe) return false;
+    if(fFl.al&&!f.al) return false;
+    if(fFl.rk&&!f.rk) return false;
+    if(q&&norm([f.n,f.a,f.b,f.c,f.x||"",f.al||""].join(" ")).indexOf(q)<0) return false;
+    return true;
+  });
+  $("#fCount").textContent=L.length===1?"1 alimento":L.length+" alimentos";
+  $("#foods").innerHTML=L.length?L.map(function(f){
+    var tags=(f.fe?"<span class='ftag fe'>Rico en hierro</span>":"")+(f.al?"<span class='ftag al'>Alergeno: "+f.al+"</span>":"")+(f.rk===2?"<span class='ftag rk'>Riesgo de atragantamiento</span>":(f.rk===1?"<span class='ftag'>Con cuidado</span>":""));
+    var rows=[["6","6–8 m",f.a],["9","9–11 m",f.b],["12","12 m +",f.c]].map(function(r){var c=r[0]===age?" class='cur'":""; return "<dt"+c+">"+r[1]+"</dt><dd"+c+">"+r[2]+"</dd>";}).join("");
+    return "<article class='food' id='food-"+f.id+"'><p class='fg'>"+gl[f.g]+"</p><h4>"+f.n+"</h4>"+(tags?"<div class='ftags'>"+tags+"</div>":"")+"<dl>"+rows+"</dl>"+(f.x?"<p class='fnote'>"+f.x+"</p>":"")+"</article>";
+  }).join(""):"<p class='emptymsg'>No hay alimentos con estos filtros.</p>";
+}
+
+var KEY_ALG="crecer_alergenos", algData={}, algKid=null;
+function loadAlg(){ try{ algData=JSON.parse(load(KEY_ALG)||"{}")||{}; }catch(e){ algData={}; } if(typeof algData!=="object") algData={}; }
+function algKids(){ return KIDS.filter(function(k){return k.months<48;}); }
+function algKey(){ var ks=algKids(); if(!ks.length) return "general"; if(algKid&&ks.some(function(k){return k.id===algKid;})) return algKid; return ks[ks.length-1].id; }
+function renderAlg(){
+  var ks=algKids(), key=algKey(), d=algData[key]||{}, h="";
+  if(ks.length>1) h+="<div class='agesel' role='group' aria-label='De quién es el registro'>"+ks.map(function(k){return "<button type='button' data-ak='"+k.id+"' aria-pressed='"+(k.id===key)+"'>"+esc(k.name)+"</button>";}).join("")+"</div>";
+  else if(ks.length===1) h+="<div class='kbs'>"+badge(ks[0],shortAge(ks[0].months))+"</div>";
+  h+="<div class='algbar'><span class='small' id='algCount'></span><span class='prog' aria-hidden='true'><i id='algProg'></i></span></div>";
+  h+="<div class='tbl'><table class='algt'><thead><tr><th>Alergeno</th><th>Cómo ofrecerlo</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>"+ALG.map(function(a){
+    var r=d[a.id]||{};
+    return "<tr data-a='"+a.id+"'"+(r.st?" class='st-"+r.st+"'":"")+"><td>"+a.n+"</td><td>"+a.how+"</td>"+
+      "<td><select data-k='st' aria-label='Estado: "+a.n+"'><option value=''>Pendiente</option><option value='ok'"+(r.st==="ok"?" selected":"")+">Sin reacción</option><option value='rx'"+(r.st==="rx"?" selected":"")+">Reacción: consultar</option></select></td>"+
+      "<td><input type='date' data-k='f' value='"+esc(r.f||"")+"' max='"+isoOffset(0)+"' aria-label='Fecha: "+a.n+"'></td></tr>";
+  }).join("")+"</tbody></table></div>";
+  $("#algBody").innerHTML=h; algProgress();
+}
+function algProgress(){
+  var d=algData[algKey()]||{};
+  var ok=ALG.filter(function(a){return d[a.id]&&d[a.id].st==="ok";}).length, rx=ALG.filter(function(a){return d[a.id]&&d[a.id].st==="rx";}).length;
+  $("#algCount").textContent=ok+" de "+ALG.length+" introducidos sin reacción"+(rx?" · "+rx+" con reacción: coméntalo con pediatría":"");
+  $("#algProg").style.width=(ok/ALG.length*100)+"%";
+}
+function bindBlw(){
+  $("#fq").addEventListener("input",function(e){ fq=e.target.value; renderFoods(); });
+  $("#foodPanel").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    if(b.hasAttribute("data-fg")) fGroup=b.getAttribute("data-fg");
+    else if(b.hasAttribute("data-ff")){ var k=b.getAttribute("data-ff"); fFl[k]=!fFl[k]; }
+    else if(b.hasAttribute("data-fa")) fAge=b.getAttribute("data-fa");
+    else return;
+    renderFoodCtl(); renderFoods();
+  });
+  var ab=$("#algBody");
+  ab.addEventListener("click",function(e){ var b=e.target.closest("[data-ak]"); if(!b) return; algKid=b.getAttribute("data-ak"); renderAlg(); });
+  ab.addEventListener("change",function(e){
+    var tr=e.target.closest("tr[data-a]"), k=e.target.getAttribute("data-k"); if(!tr||!k) return;
+    var key=algKey(), id=tr.getAttribute("data-a");
+    algData[key]=algData[key]||{}; var r=algData[key][id]=algData[key][id]||{};
+    r[k]=e.target.value; if(!r.st&&!r.f) delete algData[key][id];
+    tr.className=r.st?"st-"+r.st:"";
+    store(KEY_ALG,JSON.stringify(algData)); algProgress();
+  });
+  $("#blwPrintBtn").addEventListener("click",function(){
+    document.body.classList.add("print-blw");
+    var done=function(){ document.body.classList.remove("print-blw"); window.removeEventListener("afterprint",done); };
+    window.addEventListener("afterprint",done);
+    try{ window.print(); }catch(e){}
+    setTimeout(function(){ if(!window.matchMedia||!window.matchMedia("print").matches) done(); },1000);
+  });
 }
 
 /* ===================== OTRAS SECCIONES ===================== */
@@ -1752,6 +2342,7 @@ function renderStatic(){
 function renderFamily(){
   renderFamMini(); renderHome(); renderChips(); renderRuler(); renderStage(); renderGantt(); renderWin(); renderWho(); renderSleep();
   renderEmoFam(); renderSib(); renderAlertFam(); renderSitFilters(); renderSits();
+  renderBlwFam(); renderBlwSits(); renderFoodCtl(); renderFoods(); renderAlg();
   buildIndex();
 }
 
@@ -1771,6 +2362,7 @@ function buildIndex(){
     var sec=n.closest("[data-view]"); if(!sec) return; var v=sec.getAttribute("data-view");
     INDEX.push({p:viewTitle(v),t:n.getAttribute("data-idx"),x:n.textContent.replace(/\s+/g," "),go:function(){go(v,n);}});
   });
+  FOODS.forEach(function(f){ INDEX.push({p:"Alimentos",t:f.n,x:[f.a,f.b,f.c,f.x||"",f.al?"Alergeno: "+f.al:""].join(" "),go:function(){ fq=""; $("#fq").value=""; fGroup="todos"; fFl={fe:false,al:false,rk:false}; renderFoodCtl(); renderFoods(); go("blw","#food-"+f.id); }}); });
   NAV.forEach(function(n){ if(n.d) INDEX.push({p:"Apartado",t:n.t,x:n.d,go:function(){go(n.v);}}); });
   INDEX.forEach(function(e){ e.nt=norm(e.t); e.nx=norm(e.x); });
 }
@@ -1817,7 +2409,8 @@ paintTheme();
 loadFam(); computeFam();
 var saved=parseInt(load("crecer_etapa"),10);
 if(!isNaN(saved)&&saved>=0&&saved<STAGES.length) cur=saved; else if(KIDS.length){ var si0=stageIndex(KIDS[KIDS.length-1].months); if(si0>=0) cur=si0; }
-renderStatic(); renderEditor(); bindEditor(); renderFamily();
+renderStatic(); renderEditor(); bindEditor(); bindBlw(); loadAlg(); renderFamily();
+document.addEventListener("click",function(e){ var t=e.target.closest("[data-go]"); if(!t) return; e.preventDefault(); go(t.getAttribute("data-go"),t.getAttribute("data-target")); });
 
 sov=$("#sov"); qIn=$("#q"); qRes=$("#qRes"); qh=$("#qh"); qhRes=$("#qhRes");
 $("#qTrigger").addEventListener("click",openSearch);
