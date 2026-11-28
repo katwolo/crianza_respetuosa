@@ -389,11 +389,14 @@ td .kbs{margin-top:6px}
 }
 .print-sheet{display:none}
 @media print{
-  body.print-blw{background:#fff;padding:0}
-  body.print-blw::before{display:none}
-  body.print-blw>*:not(.print-sheet){display:none!important}
-  body.print-blw .print-sheet{display:block!important;font-family:var(--body);font-size:10.5pt;line-height:1.4}
-  body.print-blw .print-sheet *{color:#000!important;background:transparent!important;border-color:#888!important;box-shadow:none!important}
+  body.printing{background:#fff;padding:0}
+  body.printing::before{display:none}
+  body.printing>*:not(.print-on){display:none!important}
+  body.printing .print-sheet.print-on{display:block!important;font-family:var(--body);font-size:10.5pt;line-height:1.4}
+  body.printing .print-sheet *{color:#000!important;background:transparent!important;border-color:#888!important;box-shadow:none!important}
+  .print-sheet ol{margin:0;padding-left:1.3em}
+  .print-sheet .prec{break-after:page}
+  .print-sheet .prec:last-child{break-after:auto}
   .print-sheet h1{font-family:var(--display);font-size:18pt;margin:0 0 2pt}
   .print-sheet h2{font-family:var(--display);font-size:13pt;margin:10pt 0 4pt}
   .print-sheet table{min-width:0;width:100%;font-size:9.5pt;border:1px solid #888}
@@ -401,6 +404,76 @@ td .kbs{margin-top:6px}
   .print-sheet ul{margin:0;padding-left:1.1em}
   .print-sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:12pt}
   .print-sheet .sos{border:2px solid #000!important;padding:6pt 8pt;margin-top:8pt}
+}
+
+/* Recetas */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
+.rcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
+.rcard:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.rlink{display:grid;color:inherit;text-decoration:none}
+.rimg,.rhero{position:relative;aspect-ratio:4/3;background:var(--soft);overflow:hidden}
+.rph{position:absolute;inset:0;display:grid;place-items:center;color:var(--rc,var(--accent));background:radial-gradient(circle at 30% 25%,var(--card) 0,transparent 65%),var(--soft)}
+.rph svg{width:32%;max-width:120px;height:auto;opacity:.8;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.rimg img,.rhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rbody{padding:12px 14px 14px;display:grid;gap:6px;align-content:start}
+.rbody h3{font-size:1.15rem;line-height:1.2}
+.rcat{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--rc,var(--muted))}
+.rmeta{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.rwarn{font-size:.82rem;font-weight:700;color:var(--alert)}
+.fav{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--muted);box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer}
+.fav svg{width:20px;height:20px}
+.fav[aria-pressed="true"]{color:var(--emo)}
+.fav[aria-pressed="true"] svg,.btn[aria-pressed="true"] svg{fill:currentColor}
+.btn svg{width:18px;height:18px}
+.frec{font-size:.84rem;color:var(--ink2)}
+.rov{position:fixed;inset:0;z-index:70;background:rgba(10,14,20,.55);overflow-y:auto;padding:calc(4vh + env(safe-area-inset-top,0px)) 16px 4vh;display:grid;justify-items:center;align-items:start}
+.rpanel{position:relative;width:min(900px,100%);background:var(--paper);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.rbar{position:sticky;top:0;z-index:4;height:0;display:flex;justify-content:flex-end;align-items:flex-start}
+.rbar .sclose{margin:12px;box-shadow:var(--shadow);font-weight:700}
+.rhero{aspect-ratio:16/8;border-radius:16px 16px 0 0}
+.phact{position:absolute;right:12px;bottom:12px;left:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.phact .btn{background:var(--card);border-color:var(--card);color:var(--ink);font-size:.88rem;padding:7px 12px;box-shadow:var(--shadow)}
+.phact .btn.danger{color:var(--alert)}
+.phmsg.err{color:var(--alert)}
+.phmsg{background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font-size:.85rem;font-weight:700}
+.rdet{padding:20px clamp(16px,4vw,32px) 28px;display:grid;gap:22px}
+.rdet h2.rt{font-size:clamp(1.6rem,4vw,2.3rem)}
+.rdet .h3{font-size:1.25rem}
+.ingl{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ingl li{padding-left:18px;position:relative}
+.ingl li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--rc,var(--accent))}
+.ingb{font:inherit;text-align:left;background:none;border:0;border-bottom:1.5px dashed var(--accent);color:var(--ink);padding:0;cursor:pointer}
+.ingb:hover{color:var(--accent)}
+.rsteps{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:12px}
+.rsteps li{counter-increment:p;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.rsteps li::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:700;font-size:.9rem}
+.rage{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px}
+.rage dt{font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rage dd{margin:0}
+.rage .cur{background:var(--sun-soft);color:var(--ink);border-radius:6px;box-shadow:0 0 0 4px var(--sun-soft)}
+.rseg{border-left:4px solid var(--sun);background:var(--sun-soft);border-radius:8px;padding:12px 14px}
+.cook{position:fixed;inset:0;z-index:80;background:var(--paper);overflow-y:auto;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:16px;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ck-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;max-width:900px;margin:0 auto;width:100%}
+.ck-top h2{font-size:clamp(1.3rem,3.5vw,1.8rem)}
+.ck-ing{max-width:900px;margin:0 auto;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.ck-ing summary{cursor:pointer;font-weight:700}
+.ck-ing ul{margin:8px 0 0;padding-left:1.2em;display:grid;gap:4px}
+.ck-step{align-self:center;max-width:900px;margin:0 auto;display:grid;gap:14px;width:100%}
+.ck-n{font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
+.ck-t{font-family:var(--display);font-size:clamp(1.5rem,5vw,2.6rem);line-height:1.25}
+.ck-seg{background:var(--sun-soft);border-radius:10px;padding:12px 14px}
+.ck-nav{display:flex;justify-content:space-between;gap:12px;align-items:center;max-width:900px;margin:0 auto;width:100%}
+.ck-nav .btn{font-size:1.05rem;padding:12px 20px}
+.ck-nav .btn:disabled{opacity:.4;cursor:default}
+.ck-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.ck-dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.ck-dots i.on{background:var(--accent)}
+.ck-wl{text-align:center}
+@media (max-width:600px){
+  .rov{padding:0}
+  .rpanel{border-radius:0;min-height:100%}
+  .rhero{aspect-ratio:4/3;border-radius:0}
+  .ck-nav .btn{padding:12px 14px}
 }
 
 /* Fuentes y paginación */
@@ -881,6 +954,28 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
   </div>
 </section>
 
+<!-- RECETAS -->
+<section class="view" id="v-recetas" data-view="recetas" hidden>
+  <div class="vh">
+    <p class="eyebrow">Recetas BLW</p>
+    <h2>Recetas para comer con las manos</h2>
+    <p>Sin sal, sin azúcar y sin miel, pensadas para que el bebé las coja solo y para compartir con toda la familia. Cada receta dice desde qué edad es, cómo servirla a cada edad, qué alergenos lleva y cómo conservarla.</p>
+    <p class="small">«Ver cómo se prepara» y «Ver cómo queda» buscan la receta en YouTube y Google Imágenes: son vídeos y fotos de otras personas. Si ves sal, miel, azúcar o cortes peligrosos, sigue las indicaciones de esta guía.</p>
+  </div>
+  <div class="panel blw-tools" id="recCtl">
+    <div class="fsearch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="rq" type="search" placeholder="Busca una receta o un ingrediente: lentejas, tortitas…" autocomplete="off" aria-label="Buscar una receta o un ingrediente"></div>
+    <div class="fage" id="rKids"></div>
+    <div class="filters" id="rCats" role="group" aria-label="Tipo de receta"></div>
+    <div class="filters" id="rMoms" role="group" aria-label="Momento del día"></div>
+    <div class="filters" id="rSins" role="group" aria-label="Sin alergenos"></div>
+    <div class="filters" id="rFlags" role="group" aria-label="Otros filtros"></div>
+  </div>
+  <p class="fcount" id="recCount" aria-live="polite"></p>
+  <div class="rgrid" id="recGrid"></div>
+  <div class="btns"><button type="button" class="btn" id="recPrintFav">Imprimir mis favoritas</button></div>
+  <p class="small">¿Habéis hecho una receta? Ábrela y pulsa «Añadir mi foto». La foto se guarda solo en este navegador.</p>
+</section>
+
 <!-- EMOCIONES -->
 <section class="view" id="v-emociones" data-view="emociones" hidden>
   <div class="vh">
@@ -1283,6 +1378,10 @@ footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--mute
   <p style="margin-top:8pt;font-size:9pt">Guía divulgativa. No sustituye la valoración de pediatría ni de enfermería.</p>
 </div>
 
+<div class="rov" id="rov" hidden><div class="rpanel" id="rpanel" role="dialog" aria-modal="true" aria-labelledby="rTitle"></div></div>
+<div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="Modo cocina" hidden></div>
+<div class="print-sheet" id="recPrint" aria-hidden="true"></div>
+
 <script>
 (function(){
 "use strict";
@@ -1301,6 +1400,13 @@ var ICON={
  alerta:"<path d='M12 3.5 2.5 20h19z'/><path d='M12 10v4.5M12 17.2v.1'/>",
  fuentes:"<path d='M4.5 4.5A1.5 1.5 0 0 1 6 3h13.5v15H6a1.5 1.5 0 0 0-1.5 1.5z'/><path d='M4.5 19.5A1.5 1.5 0 0 0 6 21h13.5'/>",
  blw:"<path d='M12 7.5c-1.6-1.4-4.2-1.7-6-.4-2.3 1.6-2.6 5-1.5 8 1.1 3 3.2 5.9 5.3 5.9.9 0 1.4-.5 2.2-.5s1.3.5 2.2.5c2.1 0 4.2-2.9 5.3-5.9 1.1-3 .8-6.4-1.5-8-1.8-1.3-4.4-1-6 .4z'/><path d='M12 7.5c0-2.2 1.1-3.8 3.2-4.5'/>",
+ recetas:"<path d='M3.5 11.5h17a8.5 8.5 0 0 1-17 0z'/><path d='M8 8c0-1.2 1.2-1.6 1.2-2.8M12 8c0-1.2 1.2-1.6 1.2-2.8M16 8c0-1.2 1.2-1.6 1.2-2.8'/>",
+ corazon:"<path d='M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z'/>",
+ camara:"<path d='M4 8h3l1.5-2.2h7L17 8h3v11.5H4z'/><circle cx='12' cy='13.5' r='3.5'/>",
+ play:"<circle cx='12' cy='12' r='9'/><path d='m10 8.5 5.2 3.5-5.2 3.5z'/>",
+ imagen:"<rect x='3.5' y='4.5' width='17' height='15' rx='2'/><circle cx='9' cy='10' r='1.8'/><path d='m20.5 16-5-5-8 8.5'/>",
+ imprimir:"<path d='M7 9V3.5h10V9'/><rect x='3.5' y='9' width='17' height='8' rx='1.5'/><path d='M7 14h10v6.5H7z'/>",
+ cocina:"<path d='M4 11h16v2.5a6.5 6.5 0 0 1-6.5 6.5h-3A6.5 6.5 0 0 1 4 13.5z'/><path d='M2.5 11H4M20 11h1.5M9 8c0-1.2 1-1.6 1-2.8M14 8c0-1.2 1-1.6 1-2.8'/>",
  buscar:"<circle cx='11' cy='11' r='6.5'/><path d='m20 20-4.2-4.2'/>",
  menu:"<path d='M4 7h16M4 12h16M4 17h16'/>",
  sol:"<circle cx='12' cy='12' r='4.2'/><path d='M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6'/>",
@@ -1317,6 +1423,7 @@ var NAV=[
  {v:"ventanas",t:"Periodos sensibles",g:"Desarrollo",d:"Cuándo el cerebro está especialmente preparado."},
  {v:"sueno",t:"Sueño",g:"Día a día",d:"Horas, sueño seguro, colecho, despertares y terrores."},
  {v:"blw",t:"Alimentación y BLW",g:"Día a día",d:"Empezar a comer: cómo cortar, hierro, alergenos y seguridad."},
+ {v:"recetas",t:"Recetas BLW",g:"Día a día",d:"Sin sal ni azúcar, por edades, con vídeos, fotos y modo cocina."},
  {v:"emociones",t:"Emociones y rabietas",g:"Día a día",d:"Por qué pasan y qué hacer antes, durante y después."},
  {v:"situaciones",t:"Situaciones",g:"Día a día",d:"Muerde, dice no a todo, no come, pañal, miedos…"},
  {v:"respeto",t:"Crianza respetuosa",g:"Crianza",d:"Calidez y límites, mitos, pantallas y movimiento."},
@@ -1672,6 +1779,172 @@ var ALG=[
 {id:"moluscos",n:"Moluscos",how:"Mejillones o almejas cocidos y picados."}
 ];
 
+var RCATS=[["todas","Todas"],["desayuno","Desayunos y tortitas"],["bocado","Bocados con hierro"],["verdura","Verduras"],["untable","Untables"],["guiso","Platos de cuchara"],["merienda","Meriendas"]];
+var RCOL={desayuno:"var(--sun)",bocado:"var(--emo)",verdura:"var(--motor)",untable:"var(--lang)",guiso:"var(--food)",merienda:"var(--cog)"};
+var RMOMS=[["desayuno","Desayuno"],["comida","Comida"],["merienda","Merienda"],["cena","Cena"]];
+var RSINS=[["huevo","Sin huevo",["huevo"]],["leche","Sin lácteos",["leche"]],["gluten","Sin gluten",["gluten"]],["fs","Sin frutos secos",["cacahuete","frutoscascara"]],["pm","Sin pescado ni marisco",["pescado","crustaceos","moluscos"]]];
+// m: edad mínima en meses · min: minutos · fe: rica en hierro · frz: se congela · al: alergenos (ids de ALG) · intro: pensada para introducir ese alergeno
+// ing: [id del alimento en FOODS o null, texto] · edad: [6–8 m, 9–11 m, 12 m o más] · q: búsqueda para vídeos y fotos · links: enlaces propios [texto, url]
+var REC=[
+{id:"tortitas-avena-platano",n:"Tortitas de avena y plátano",cat:"desayuno",mom:["desayuno","merienda"],m:6,min:15,rac:"8–10 tortitas",frz:1,al:["huevo","gluten"],
+ ing:[["platano","1 plátano muy maduro"],["huevo","1 huevo"],["avena","4 cucharadas de copos de avena finos"],["aceite","Unas gotas de aceite de oliva"]],
+ pasos:["Aplasta el plátano con un tenedor hasta que quede casi líquido.","Añade el huevo y bate bien.","Incorpora la avena y deja reposar 5 minutos para que espese.","Calienta una sartén antiadherente a fuego medio con unas gotas de aceite.","Pon cucharadas de masa y cocina 2–3 minutos por cada lado, hasta que estén doradas y hechas por dentro.","Deja que se templen antes de servir."],
+ edad:["En tiras del ancho de dos dedos.","En trocitos, o enteras si son pequeñas.","Enteras, con fruta o yogur."],
+ seg:"El huevo tiene que quedar bien cuajado: parte una para comprobarlo.",fam:"Igual para todos. Los adultos pueden añadir fruta, yogur o canela.",cons:"Nevera, 2 días. Se congelan separadas con papel de horno; caliéntalas en la sartén o en la tostadora.",q:"tortitas de avena y plátano para bebés"},
+{id:"tortitas-calabacin",n:"Tortitas de calabacín y huevo",cat:"verdura",mom:["comida","cena"],m:6,min:20,rac:"6–8 tortitas",frz:1,al:["huevo","gluten"],
+ ing:[["calabacin","1 calabacín pequeño"],["huevo","1 huevo"],[null,"3 cucharadas de harina de trigo (o de garbanzo, para que no lleve gluten)"],["aceite","Unas gotas de aceite de oliva"]],
+ pasos:["Ralla el calabacín y escúrrelo bien con las manos o con un paño.","Mézclalo con el huevo batido y la harina hasta tener una masa espesa.","Calienta una sartén antiadherente con unas gotas de aceite.","Pon cucharadas de masa, aplánalas y cocina 3–4 minutos por cada lado.","Comprueba que están hechas por dentro y deja templar."],
+ edad:["En tiras.","En trocitos.","Enteras."],
+ seg:"Que queden bien cuajadas por dentro.",fam:"Para los adultos, añade queso rallado o especias después de separar las del bebé.",cons:"Nevera, 2 días. Se congelan.",q:"tortitas de calabacín para bebés BLW"},
+{id:"gachas-avena-pera",n:"Gachas de avena y pera",cat:"desayuno",mom:["desayuno"],m:6,min:10,rac:"1 ración",al:["gluten"],
+ ing:[["avena","4 cucharadas de copos de avena finos"],[null,"120 ml de agua, leche materna o de fórmula (la leche de vaca, a partir de los 12 meses)"],["pera","½ pera madura rallada"],[null,"Una pizca de canela (opcional)"]],
+ pasos:["Pon la avena y el líquido en un cazo a fuego medio.","Remueve 4–5 minutos hasta que espese.","Retira del fuego y añade la pera rallada y la canela.","Deja templar: tiene que estar tibia, no caliente."],
+ edad:["Muy espesas, en una cuchara precargada que coja él. También puedes dejarlas cuajar en un molde y cortarlas en cuadrados.","Con cuchara precargada o con los dedos.","Con su cuchara."],
+ seg:"Prueba la temperatura en tu muñeca: la avena guarda mucho el calor.",fam:"Los adultos pueden añadir frutos secos picados o más fruta.",cons:"Mejor recién hechas. Nevera, 1 día.",q:"gachas de avena para bebés"},
+{id:"torrijas-sin-azucar",n:"Tostadas francesas sin azúcar",cat:"desayuno",mom:["desayuno","merienda"],m:6,min:15,rac:"2 rebanadas",frz:1,al:["huevo","gluten","leche"],
+ ing:[["pan","2 rebanadas de pan del día anterior"],["huevo","1 huevo"],["leche","2 cucharadas de leche (materna, de fórmula o de vaca, solo en la preparación)"],[null,"Canela (opcional)"],["aceite","Unas gotas de aceite de oliva"]],
+ pasos:["Bate el huevo con la leche y la canela.","Empapa bien las rebanadas por los dos lados.","Cocínalas en una sartén con unas gotas de aceite, 2–3 minutos por lado, hasta que el huevo esté hecho.","Córtalas en tiras y deja templar."],
+ edad:["En tiras del tamaño de un dedo.","En trocitos.","Enteras o en tiras, con fruta."],
+ seg:"Que no quede huevo crudo en el centro.",fam:"Los adultos pueden añadir fruta o yogur por encima.",cons:"Nevera, 1 día. Se congelan en tiras.",q:"tostadas francesas sin azúcar para bebés"},
+{id:"muffins-huevo-verdura",n:"Muffins de huevo y verduras",cat:"verdura",mom:["desayuno","cena"],m:6,min:25,rac:"6 muffins",frz:1,fe:1,al:["huevo"],
+ ing:[["huevo","4 huevos"],["brocoli","Un puñado de brócoli cocido y picado"],["pimiento","½ pimiento asado y picado"],["aceite","Aceite para el molde"]],
+ pasos:["Precalienta el horno a 180 °C y engrasa un molde de magdalenas.","Bate los huevos.","Reparte las verduras en los huecos y cubre con el huevo.","Hornea 15–18 minutos, hasta que estén cuajados y al pincharlos salga limpio.","Deja templar y desmolda."],
+ edad:["Cortados en cuartos o en tiras.","En trocitos.","Enteros."],
+ seg:"Bien cuajados por dentro.",fam:"Añade queso rallado o especias a los de los adultos.",cons:"Nevera, 3 días. Se congelan.",q:"muffins de huevo y verduras para bebés"},
+{id:"albondigas-ternera",n:"Albóndigas tiernas de ternera",cat:"bocado",mom:["comida","cena"],m:6,min:35,rac:"15–20 albóndigas",frz:1,fe:1,al:["huevo","gluten"],
+ ing:[["ternera","300 g de carne picada de ternera"],["huevo","1 huevo"],["pan","2 cucharadas de pan rallado"],[null,"¼ de cebolla rallada"],[null,"Perejil picado"],["tomate","Tomate triturado para la salsa (opcional)"]],
+ pasos:["Mezcla la carne con el huevo, el pan rallado, la cebolla y el perejil.","Forma albóndigas alargadas, como un dedo gordo: así las coge mejor.","Hornéalas a 180 °C durante 20 minutos, o cuécelas 20 minutos en salsa de tomate.","Parte una: no tiene que quedar rosa por dentro.","Deja templar."],
+ edad:["Alargadas y enteras, para que las coja con el puño.","Partidas en trocitos.","Enteras, con salsa."],
+ seg:"La carne picada tiene que quedar bien hecha por dentro.",fam:"Haz las de los adultos con la misma masa y sala solo su salsa.",cons:"Nevera, 2 días. Se congelan ya cocinadas.",q:"albóndigas para bebés BLW"},
+{id:"hamburguesitas-lentejas",n:"Hamburguesitas de lentejas y zanahoria",cat:"bocado",mom:["comida","cena"],m:6,min:30,rac:"8 hamburguesitas",frz:1,fe:1,al:[],
+ ing:[["lentejas","200 g de lentejas cocidas y escurridas"],["zanahoria","1 zanahoria rallada"],["garbanzos","3 cucharadas de harina de garbanzo"],[null,"Una pizca de comino"],["aceite","1 cucharada de aceite de oliva"]],
+ pasos:["Aplasta las lentejas con un tenedor, dejando algún trocito.","Mézclalas con la zanahoria, la harina, el comino y el aceite.","Forma hamburguesitas o bastones.","Hornea a 200 °C unos 20 minutos, dándoles la vuelta a mitad.","Deja templar: por dentro quedan blandas."],
+ edad:["En bastones.","En trocitos.","Enteras; a los mayores, en un panecillo."],
+ seg:"Que estén blandas por dentro.",fam:"Acompaña las de los adultos con una salsa de yogur con especias.",cons:"Nevera, 3 días. Se congelan crudas o hechas.",q:"hamburguesas de lentejas para bebés"},
+{id:"croquetas-garbanzo",n:"Croquetas de garbanzo al horno",cat:"bocado",mom:["comida","cena"],m:6,min:30,rac:"12 croquetas",frz:1,fe:1,al:[],
+ ing:[["garbanzos","250 g de garbanzos cocidos y escurridos"],[null,"½ diente de ajo (opcional)"],[null,"Perejil o cilantro"],[null,"2 cucharadas de harina de garbanzo"],["aceite","2 cucharadas de aceite de oliva"],[null,"Comino"]],
+ pasos:["Tritura los garbanzos con el ajo, las hierbas, el comino y el aceite, dejando algo de textura.","Añade la harina hasta que se pueda moldear.","Forma bolitas aplastadas o bastones.","Hornea a 200 °C unos 20 minutos, girándolas a mitad.","Deja templar."],
+ edad:["En bastones.","En trocitos.","Enteras."],
+ seg:"Mejor aplastadas y blandas por dentro: las bolitas redondas y duras son un riesgo.",fam:"Para los adultos, con hummus o yogur y sal al gusto.",cons:"Nevera, 3 días. Se congelan.",q:"falafel al horno para bebés"},
+{id:"bocaditos-pollo",n:"Bocaditos de pollo al horno",cat:"bocado",mom:["comida","cena"],m:6,min:30,rac:"12–15 bocaditos",frz:1,fe:1,al:["huevo","gluten"],
+ ing:[["pollo","2 muslos de pollo deshuesados y sin piel"],["huevo","1 huevo"],["avena","4 cucharadas de copos de avena molidos"],[null,"Pimentón dulce (opcional)"],["aceite","Un hilo de aceite de oliva"]],
+ pasos:["Pica el pollo muy fino, a cuchillo o con la picadora.","Mézclalo con el huevo y la mitad de la avena.","Forma bastones y rebózalos en el resto de la avena con un poco de pimentón.","Hornea a 200 °C unos 18–20 minutos, girándolos a mitad.","Comprueba que están hechos por dentro y deja templar."],
+ edad:["En bastones.","En trocitos.","Enteros."],
+ seg:"El pollo, siempre bien hecho por dentro.",fam:"Para los adultos, sala y añade especias a su parte antes de hornear.",cons:"Nevera, 2 días. Se congelan.",q:"nuggets de pollo caseros para bebés"},
+{id:"bastones-merluza",n:"Bastones de merluza al horno",cat:"bocado",mom:["comida","cena"],m:6,min:20,rac:"2–3 raciones",frz:1,al:["pescado","huevo","gluten"],
+ ing:[["pescadob","250 g de lomos de merluza sin piel ni espinas"],["huevo","1 huevo"],["pan","4 cucharadas de pan rallado"],["aceite","Un hilo de aceite de oliva"]],
+ pasos:["Revisa el pescado con los dedos y quita cualquier espina.","Córtalo en tiras gruesas.","Pásalas por huevo batido y por pan rallado.","Colócalas en una bandeja con papel de horno y un hilo de aceite.","Hornea a 200 °C unos 12 minutos, hasta que el pescado se separe en lascas."],
+ edad:["En bastones; si se deshacen, en lascas grandes.","En lascas o trocitos.","Enteros."],
+ seg:"Vuelve a revisar las espinas al servir.",fam:"Sala la parte de los adultos al sacarla del horno.",cons:"Nevera, 1 día. Se pueden congelar crudos ya rebozados.",q:"pescado rebozado al horno para bebés"},
+{id:"tortilla-patata-calabacin",n:"Tortilla de patata y calabacín",cat:"guiso",mom:["comida","cena"],m:6,min:35,rac:"4 raciones",fe:1,al:["huevo"],
+ ing:[["boniato","2 patatas medianas"],["calabacin","½ calabacín"],["huevo","4 huevos"],["aceite","Aceite de oliva"]],
+ pasos:["Pela y corta la patata y el calabacín en láminas finas.","Póchalos a fuego lento con aceite hasta que estén muy tiernos y escúrrelos.","Mézclalos con los huevos batidos.","Cuaja la tortilla por los dos lados, bien hecha por dentro.","Deja templar antes de cortar."],
+ edad:["En bastones.","En trocitos.","En cuñas pequeñas."],
+ seg:"Bien cuajada: nada de tortilla jugosa para los pequeños.",fam:"Separa la parte del bebé y sala el resto, o sala cada ración en el plato.",cons:"Nevera, 2 días.",q:"tortilla de patata y calabacín para bebés"},
+{id:"bastones-boniato",n:"Bastones de boniato al horno",cat:"verdura",mom:["comida","cena"],m:6,min:35,rac:"2–3 raciones",frz:1,al:[],
+ ing:[["boniato","1 boniato"],["aceite","1 cucharada de aceite de oliva"],[null,"Pimentón dulce u orégano (opcional)"]],
+ pasos:["Precalienta el horno a 200 °C.","Pela el boniato y córtalo en bastones del tamaño de un dedo de adulto.","Mézclalos con el aceite y las especias.","Hornea 25–30 minutos, girándolos a mitad.","Comprueba que se aplastan fácilmente entre tus dedos."],
+ edad:["Enteros, en bastones.","En trocitos.","En bastones, como guarnición."],
+ seg:"Por dentro tienen que estar muy blandos; si una punta queda dura, córtala.",fam:"Sala los de los adultos al sacarlos del horno.",cons:"Nevera, 2 días. Se congelan.",q:"bastones de boniato al horno para bebés"},
+{id:"verduras-asadas",n:"Verduras asadas en bastones",cat:"verdura",mom:["comida","cena"],m:6,min:35,rac:"3–4 raciones",al:[],
+ ing:[["calabacin","1 calabacín"],["pimiento","1 pimiento rojo"],["calabaza","Un trozo de calabaza"],["aceite","Aceite de oliva"]],
+ pasos:["Precalienta el horno a 200 °C.","Corta las verduras en bastones gruesos; deja la piel al calabacín para que se sostenga.","Riégalas con aceite y hornea 25–30 minutos.","Pela el pimiento cuando se temple.","Comprueba que todo se aplasta entre tus dedos."],
+ edad:["En bastones gruesos.","En trocitos.","Como guarnición."],
+ seg:"Quita la piel del pimiento asado: es fina y se pega al paladar.",fam:"Aliña las de los adultos con sal y vinagre.",cons:"Nevera, 3 días.",q:"verduras asadas para bebés BLW"},
+{id:"hummus-sin-sal",n:"Hummus sin sal",cat:"untable",mom:["desayuno","merienda","cena"],m:6,min:10,rac:"1 tarro pequeño",frz:1,fe:1,al:["sesamo"],intro:"sesamo",
+ ing:[["garbanzos","250 g de garbanzos cocidos y escurridos"],["sesamo","1 cucharada de tahini"],[null,"Zumo de ½ limón"],["aceite","2 cucharadas de aceite de oliva"],["agua","Agua o el caldo de cocción, hasta que quede cremoso"]],
+ pasos:["Si los garbanzos son de bote, enjuágalos bien para quitarles la sal.","Tritura todo hasta que quede muy fino y cremoso.","Añade agua poco a poco si está espeso.","Prueba: sin sal, el limón y el aceite le dan el sabor."],
+ edad:["Untado fino en tostadas en tiras o en bastones de verdura cocida.","Untado o para mojar.","Para mojar, como el resto de la familia."],
+ seg:"Si es su primer contacto con el sésamo, ofrécelo por la mañana y en poca cantidad.",fam:"Los adultos pueden añadir sal y pimentón en su plato.",cons:"Nevera, 3–4 días. Se congela.",q:"hummus casero sin sal para bebés"},
+{id:"untable-salmon",n:"Untable de salmón y queso fresco",cat:"untable",mom:["desayuno","cena"],m:6,min:15,rac:"4 tostadas",al:["pescado","leche"],
+ ing:[["azul","100 g de salmón sin espinas"],["queso","2 cucharadas de queso fresco batido o de untar, pasteurizado"],[null,"Unas gotas de limón"],[null,"Eneldo (opcional)"]],
+ pasos:["Cocina el salmón al vapor o al horno 10–12 minutos.","Desmenúzalo con un tenedor y revisa que no queden espinas.","Mézclalo con el queso y el limón hasta que quede cremoso."],
+ edad:["Untado en tostadas en tiras.","En tostadas o pan blando.","En bocadillo o tostada."],
+ seg:"Revisa las espinas dos veces.",fam:"Para los adultos, añade sal, pimienta o alcaparras.",cons:"Nevera, 1 día.",q:"paté de salmón para bebés"},
+{id:"tostada-cacahuete-platano",n:"Tostadas de crema de cacahuete y plátano",cat:"untable",mom:["desayuno","merienda"],m:6,min:5,rac:"1 ración",al:["cacahuete","gluten"],intro:"cacahuete",
+ ing:[["pan","1 rebanada de pan"],["cacahuete","1 cucharadita de crema 100 % cacahuete, sin sal ni azúcar"],["platano","½ plátano maduro"]],
+ pasos:["Tuesta el pan y córtalo en tiras.","Aplasta el plátano y mézclalo con la crema de cacahuete: así queda más fina.","Unta una capa muy fina sobre las tiras."],
+ edad:["En tiras con una capa fina.","En tiras o trocitos.","Como la familia."],
+ seg:"Nunca a cucharadas: la crema espesa se pega al paladar. Si es la primera vez, poca cantidad, por la mañana y en casa.",fam:"Un desayuno para todos.",cons:"Al momento.",q:"tostada de crema de cacahuete para bebés"},
+{id:"tostada-aguacate-tomate",n:"Tostadas de aguacate y tomate",cat:"untable",mom:["desayuno","cena"],m:6,min:5,rac:"1 ración",al:["gluten"],
+ ing:[["pan","1 rebanada de pan"],["aguacate","½ aguacate maduro"],["tomate","½ tomate maduro rallado"],["aceite","Unas gotas de aceite de oliva"]],
+ pasos:["Tuesta el pan y córtalo en tiras.","Aplasta el aguacate con unas gotas de aceite.","Unta el pan con el tomate rallado y cúbrelo con el aguacate."],
+ edad:["En tiras.","En tiras o trocitos.","Como la familia."],
+ seg:"El pan tostado se deshace mejor que el tierno, que hace bola.",fam:"Sal y pimienta solo en las de los adultos.",cons:"Al momento: el aguacate se oscurece.",q:"tostadas de aguacate para bebés"},
+{id:"lentejas-verduras",n:"Lentejas guisadas con verduras",cat:"guiso",mom:["comida"],m:6,min:45,rac:"4–5 raciones",frz:1,fe:1,al:[],
+ ing:[["lentejas","200 g de lentejas pardinas"],["zanahoria","1 zanahoria"],["boniato","1 patata"],["pimiento","½ pimiento"],[null,"½ cebolla y 1 diente de ajo"],["tomate","1 tomate maduro"],["aceite","Aceite de oliva"],[null,"1 hoja de laurel y pimentón dulce"]],
+ pasos:["Pica la cebolla, el ajo, el pimiento y el tomate y sofríelos a fuego lento con aceite.","Añade el pimentón, las lentejas lavadas, la zanahoria y la patata en trozos, y el laurel.","Cubre con agua y cuece a fuego lento 35–40 minutos, hasta que todo esté muy tierno.","Retira el laurel y separa la ración del bebé antes de salar.","Deja templar."],
+ edad:["Espesas, aplastadas sobre una tostada o en cuchara precargada; las verduras, en trozos grandes.","Enteras, con cuchara o con los dedos.","Como la familia."],
+ seg:"Retira la hoja de laurel antes de servir.",fam:"Sala la olla después de separar la ración del bebé.",cons:"Nevera, 3 días. Se congelan muy bien.",q:"lentejas para bebés BLW"},
+{id:"arroz-pollo",n:"Arroz meloso con pollo y verduras",cat:"guiso",mom:["comida"],m:6,min:40,rac:"4 raciones",fe:1,al:[],
+ ing:[["arroz","150 g de arroz"],["pollo","2 muslos de pollo deshuesados"],["guisantes","Un puñado de guisantes"],["pimiento","½ pimiento"],[null,"½ cebolla"],["tomate","1 tomate rallado"],["aceite","Aceite de oliva"]],
+ pasos:["Dora el pollo en trozos con aceite y resérvalo.","Sofríe la cebolla, el pimiento y el tomate.","Añade el arroz, el pollo y el doble de agua que de arroz.","Cuece 18–20 minutos, con los guisantes a mitad, hasta que quede meloso y muy tierno.","Separa la ración del bebé antes de salar."],
+ edad:["En bolitas de arroz apretadas con las manos; el pollo, desmigado en tiras.","Con cuchara o con los dedos; el pollo, desmigado.","Como la familia."],
+ seg:"Enfría el arroz que sobre enseguida y guárdalo en la nevera.",fam:"Sala la olla después de separar su parte.",cons:"Nevera, 1 día como máximo: el arroz cocido no aguanta más.",q:"arroz con pollo para bebés BLW"},
+{id:"merluza-salsa-verde",n:"Merluza en salsa verde con guisantes",cat:"guiso",mom:["comida","cena"],m:6,min:25,rac:"3–4 raciones",al:["pescado","gluten"],
+ ing:[["pescadob","4 lomos de merluza sin espinas"],["guisantes","Un puñado de guisantes"],[null,"1 diente de ajo y perejil picado"],[null,"1 cucharada de harina de trigo"],["aceite","Aceite de oliva"],["agua","200 ml de agua o caldo casero sin sal"]],
+ pasos:["Dora el ajo picado en aceite a fuego suave, sin que se queme.","Añade la harina, remueve 1 minuto y agrega el agua poco a poco.","Incorpora el perejil, los guisantes y la merluza.","Cocina 5–6 minutos moviendo la cazuela para que espese la salsa.","Separa la parte del bebé y revisa las espinas."],
+ edad:["En lascas grandes; los guisantes, aplastados.","Desmigada con la salsa.","Como la familia."],
+ seg:"Revisa las espinas al servir.",fam:"Sala la cazuela después de separar la ración del bebé.",cons:"Nevera, 1 día.",q:"merluza en salsa verde para niños"},
+{id:"pasta-bolonesa",n:"Pasta con boloñesa casera",cat:"guiso",mom:["comida"],m:6,min:40,rac:"4 raciones",frz:1,fe:1,al:["gluten"],
+ ing:[["pasta","250 g de pasta corta y grande (fusilli o macarrones)"],["ternera","250 g de carne picada de ternera"],["zanahoria","1 zanahoria rallada"],[null,"½ cebolla"],["tomate","400 g de tomate triturado"],["aceite","Aceite de oliva"],[null,"Orégano"]],
+ pasos:["Sofríe la cebolla y la zanahoria con aceite hasta que estén blandas.","Añade la carne y cocínala hasta que no quede rosa.","Incorpora el tomate y el orégano y cuece 20 minutos a fuego lento.","Cuece la pasta un poco más de lo habitual, para que quede blanda.","Mézclalo todo y separa la ración del bebé antes de salar."],
+ edad:["Pasta grande con la salsa espesa pegada, para cogerla con la mano.","Pasta corta o en trocitos.","Como la familia."],
+ seg:"Deja la salsa espesa: si es muy líquida, se le escurre de las manos.",fam:"Sala la salsa de los adultos y añade queso rallado al gusto.",cons:"La salsa, 3 días en la nevera o congelada.",q:"pasta boloñesa para bebés BLW"},
+{id:"pollo-horno-patatas",n:"Muslos de pollo al horno con patatas",cat:"guiso",mom:["comida","cena"],m:6,min:50,rac:"4 raciones",fe:1,al:[],
+ ing:[["pollo","4 muslos de pollo"],["boniato","3 patatas o boniatos"],[null,"Ajo, romero y tomillo"],[null,"Zumo de ½ limón"],["aceite","Aceite de oliva"]],
+ pasos:["Precalienta el horno a 190 °C.","Pon las patatas en gajos en la bandeja y los muslos encima, con las hierbas, el limón y el aceite.","Hornea 40–45 minutos, regando con el jugo a mitad.","Comprueba que el jugo del muslo sale transparente.","Para el bebé, quita la piel, los cartílagos y los huesecillos."],
+ edad:["El muslo deshuesado en tiras grandes; las patatas, en gajos.","Desmigado.","En trocitos."],
+ seg:"Quita la piel, los cartílagos y los huesos pequeños.",fam:"Sala las raciones de los adultos al servir.",cons:"Nevera, 2 días.",q:"muslos de pollo al horno con patatas para niños"},
+{id:"magdalenas-platano",n:"Magdalenas de plátano sin azúcar",cat:"merienda",mom:["desayuno","merienda"],m:6,min:30,rac:"10–12 magdalenas",frz:1,al:["huevo","gluten"],
+ ing:[["platano","2 plátanos muy maduros"],["huevo","2 huevos"],[null,"150 g de harina integral de trigo"],["aceite","50 ml de aceite de oliva suave"],[null,"1 cucharadita de levadura química"],[null,"Canela"]],
+ pasos:["Precalienta el horno a 180 °C.","Aplasta los plátanos y bátelos con los huevos y el aceite.","Añade la harina, la levadura y la canela y mezcla sin batir de más.","Llena los moldes hasta dos tercios.","Hornea 18–20 minutos, hasta que al pincharlas salga limpio."],
+ edad:["En tiras o en cuartos.","En trocitos.","Enteras."],
+ seg:"Sin azúcar ni miel: el plátano maduro ya endulza.",fam:"Igual para todos.",cons:"3 días en un recipiente cerrado. Se congelan.",q:"magdalenas de plátano sin azúcar para bebés"},
+{id:"galletas-avena-manzana",n:"Galletas blandas de avena y manzana",cat:"merienda",mom:["merienda"],m:6,min:30,rac:"12 galletas",frz:1,al:["gluten"],
+ ing:[["avena","100 g de copos de avena finos"],["manzana","1 manzana asada o en compota sin azúcar (unos 120 g)"],["aceite","1 cucharada de aceite de oliva"],[null,"Canela"]],
+ pasos:["Precalienta el horno a 180 °C.","Mezcla la manzana aplastada con la avena, el aceite y la canela.","Deja reposar 10 minutos.","Forma galletas gruesas y alargadas sobre papel de horno.","Hornea 15 minutos: tienen que quedar blandas, no crujientes."],
+ edad:["Alargadas, como bastones.","En trocitos o enteras.","Enteras."],
+ seg:"Que queden blandas: las galletas duras se rompen en trozos.",fam:"Merienda para todos.",cons:"3 días en un recipiente cerrado. Se congelan.",q:"galletas de avena y manzana para bebés"},
+{id:"polos-yogur-fruta",n:"Polos de yogur y fruta",cat:"merienda",mom:["merienda"],m:6,min:10,rac:"6 polos pequeños",frz:1,al:["leche"],
+ ing:[["yogur","2 yogures naturales enteros sin azúcar"],["fresa","Un puñado de fresas u otra fruta madura"],["platano","½ plátano"]],
+ pasos:["Tritura la fruta con el yogur.","Reparte en moldes de polo pequeños.","Congela al menos 4 horas.","Pasa el molde por agua tibia para desmoldar."],
+ edad:["Para chupar, sentado y vigilado: alivian las encías.","Igual.","Igual."],
+ seg:"Vigílale mientras lo come: si se desprende un trozo grande, retíralo.",fam:"Merienda para todos.",cons:"Congelador, 1 mes.",q:"polos de yogur y fruta para bebés"},
+{id:"pera-asada",n:"Pera asada con canela",cat:"merienda",mom:["merienda","cena"],m:6,min:35,rac:"4 raciones",al:[],
+ ing:[["pera","2 peras"],[null,"Canela"],["agua","Un chorrito de agua"]],
+ pasos:["Precalienta el horno a 180 °C.","Corta las peras por la mitad y quítales el corazón.","Ponlas en una fuente con un poco de agua y canela.","Hornea 25–30 minutos, hasta que estén muy blandas."],
+ edad:["En gajos gruesos sin piel.","En trocitos.","Enteras o en trozos, con yogur."],
+ seg:"Deja que se enfríe: la fruta asada quema por dentro.",fam:"Con yogur, de postre para todos.",cons:"Nevera, 3 días.",q:"pera asada para bebés"},
+{id:"primer-huevo",n:"Primer huevo: tortilla francesa en tiras",cat:"bocado",mom:["desayuno","comida","cena"],m:6,min:10,rac:"1 ración",fe:1,al:["huevo"],intro:"huevo",
+ ing:[["huevo","1 huevo"],["aceite","Unas gotas de aceite de oliva"]],
+ pasos:["Bate el huevo.","Cuájalo en una sartén pequeña con unas gotas de aceite, fino y por los dos lados.","Comprueba que está completamente hecho.","Córtalo en tiras."],
+ edad:["Tiras del tamaño de un dedo.","Trocitos.","Como quiera."],
+ seg:"La primera vez, ofrécelo por la mañana, en casa y cuando esté bien. Apúntalo en el registro de alergenos.",fam:"Una cena rápida para todos.",cons:"Al momento.",q:"tortilla francesa en tiras para bebés BLW"},
+{id:"primer-pescado",n:"Primer pescado: merluza al vapor en lascas",cat:"bocado",mom:["comida","cena"],m:6,min:15,rac:"1–2 raciones",al:["pescado"],intro:"pescado",
+ ing:[["pescadob","1 lomo de merluza o bacalao fresco sin espinas"],["aceite","Un chorrito de aceite de oliva"],["boniato","Patata o boniato cocido, para acompañar"]],
+ pasos:["Cocina el pescado al vapor 6–8 minutos, hasta que se separe en lascas.","Revisa con los dedos que no quede ninguna espina.","Riégalo con un chorrito de aceite."],
+ edad:["En lascas grandes.","Desmigado.","Desmigado o en trozos."],
+ seg:"La primera vez: por la mañana o al mediodía, en poca cantidad y en casa.",fam:"Sala la parte de los adultos en el plato.",cons:"Al momento.",q:"merluza al vapor para bebés"},
+{id:"yogur-almendra",n:"Yogur con almendra molida y fruta",cat:"merienda",mom:["desayuno","merienda"],m:6,min:5,rac:"1 ración",al:["leche","frutoscascara"],intro:"frutoscascara",
+ ing:[["yogur","1 yogur natural entero sin azúcar"],["frutossecos","1 cucharadita de almendra molida muy fina"],["pera","Fruta madura aplastada"]],
+ pasos:["Muele la almendra muy fina, hasta que parezca harina.","Mézclala con el yogur y la fruta.","Ofrécelo con una cuchara precargada."],
+ edad:["Con cuchara precargada.","Con cuchara.","Con su cuchara."],
+ seg:"Siempre molida, nunca en trozos. Introduce cada fruto seco por separado.",fam:"Los adultos pueden añadir frutos secos picados.",cons:"Al momento.",q:"yogur con almendra molida para bebés"},
+{id:"tortitas-mejillon",n:"Tortitas de mejillón",cat:"bocado",mom:["comida","cena"],m:6,min:20,rac:"6 tortitas",frz:1,fe:1,al:["moluscos","huevo","gluten"],
+ ing:[["mejillon","200 g de mejillones cocidos sin concha"],["huevo","1 huevo"],[null,"2 cucharadas de harina"],[null,"Perejil picado"],["aceite","Unas gotas de aceite de oliva"]],
+ pasos:["Abre los mejillones al vapor y sácalos de la concha.","Pícalos muy finos.","Mézclalos con el huevo, la harina y el perejil.","Cocina cucharadas de masa en la sartén, 2–3 minutos por lado, hasta que estén hechas."],
+ edad:["En tiras.","En trocitos.","Enteras."],
+ seg:"Desecha los mejillones que no se abran al cocerlos.",fam:"Para los adultos, con un poco de sal y limón.",cons:"Nevera, 1 día. Se congelan.",q:"tortitas de mejillón para niños"},
+{id:"tofu-horno",n:"Bastones de tofu al horno",cat:"bocado",mom:["comida","cena"],m:6,min:30,rac:"3 raciones",fe:1,al:["soja"],
+ ing:[["tofu","200 g de tofu firme"],["aceite","1 cucharada de aceite de oliva"],[null,"Pimentón dulce, cúrcuma o ajo en polvo"],[null,"2 cucharadas de maicena (opcional, para que se doren)"]],
+ pasos:["Escurre el tofu: envuélvelo en un paño con algo de peso encima durante 15 minutos.","Córtalo en bastones gruesos.","Mézclalos con el aceite, las especias y la maicena.","Hornea a 200 °C unos 20 minutos, girándolos a mitad."],
+ edad:["En bastones.","En dados.","En dados o bastones."],
+ seg:"Si es la primera vez que toma soja, ofrécelo por la mañana y apúntalo en el registro.",fam:"Los adultos pueden mojarlos en salsa de soja; para el bebé, no, por la sal.",cons:"Nevera, 2 días.",q:"tofu al horno para bebés BLW"}
+];
+var REC_BY_ID={}, REC_BY_FOOD={};
+REC.forEach(function(r){ REC_BY_ID[r.id]=r; r.ing.forEach(function(i){ if(!i[0]) return; var l=REC_BY_FOOD[i[0]]=REC_BY_FOOD[i[0]]||[]; if(l.indexOf(r)<0) l.push(r); }); });
+
 var PRINC=[
  {t:"Calidez y límites",p:"Mucho afecto y normas claras, pocas y siempre iguales. Respetar al niño no significa decir que sí a todo.",ev:"El estilo democrático se asocia a menos problemas de conducta; el permisivo, a más (Pinquart 2017)."},
  {t:"Responder no malcría",p:"Cogerlo en brazos y responder a sus señales le da seguridad para explorar.",ev:"CDC/AAP: no malcrías a un bebé por cogerlo o responderle. Harvard: las interacciones de servir y devolver construyen la arquitectura del cerebro."},
@@ -1862,13 +2135,16 @@ function closeDrawer(){ if(!side.classList.contains("open")) return; side.classL
 
 var curView=null, pendingFlash=null;
 function route(){
-  var h=location.hash.slice(1); var v=VIEW_IDS.indexOf(h)>=0?h:"inicio";
+  var h=location.hash.slice(1), rid=null;
+  if(h.indexOf("receta/")===0){ try{ rid=decodeURIComponent(h.slice(7)); }catch(e){ rid=h.slice(7); } h="recetas"; }
+  var v=VIEW_IDS.indexOf(h)>=0?h:"inicio";
   var changed=v!==curView; curView=v;
   $$("main > section.view").forEach(function(s){ s.hidden=s.getAttribute("data-view")!==v; });
   $$("#side a[data-v]").forEach(function(a){ if(a.getAttribute("data-v")===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   $$("#tabbar a").forEach(function(a){ a.classList.toggle("on",a.getAttribute("data-k")===v); });
   closeDrawer();
   if(v==="etapas"){ renderRuler(); scrollChips(); }
+  if(rid) openRecipe(rid); else closeRecipeUI();
   if(pendingFlash){ var t=pendingFlash; pendingFlash=null; setTimeout(function(){flash(t);},40); }
   else if(changed){ window.scrollTo(0,0); }
 }
@@ -1930,6 +2206,8 @@ function forNow(){
   if(pre.length) out.push({v:"blw",i:"blw",h:"Se acerca su primera comida",d:pre.map(function(k){return esc(k.name);}).join(" y ")+" empezará a comer hacia los 6 meses. Señales de que está preparado, seguridad y cómo empezar."});
   var eat=KIDS.filter(function(k){return k.months>=6&&k.months<12;});
   if(eat.length) out.push({v:"blw",i:"blw",h:"Comer con las manos",d:"Cómo cortar cada alimento para "+eat.map(function(k){return esc(k.name);}).join(" y ")+", hierro en cada comida y registro de alergenos.",t:"#foodPanel"});
+  var rkids=KIDS.filter(function(k){return k.months>=6&&k.months<36;});
+  if(rkids.length) out.push({v:"recetas",i:"recetas",h:"Recetas para "+rkids.map(function(k){return esc(k.name);}).join(" y "),d:"Sin sal ni azúcar, adaptadas a su edad y a los alergenos que ya toma, con modo cocina."});
   var tant=KIDS.filter(function(k){return k.months>=18&&k.months<48;});
   if(tant.length) out.push({v:"emociones",i:"emociones",h:"Edad de más rabietas",d:tant.map(function(k){return esc(k.name);}).join(" y ")+" está en la franja de 18 a 48 meses. Qué hacer antes, durante y después."});
   var babies=KIDS.filter(function(k){return k.months<12;});
@@ -2275,7 +2553,7 @@ function renderFoods(){
   $("#foods").innerHTML=L.length?L.map(function(f){
     var tags=(f.fe?"<span class='ftag fe'>Rico en hierro</span>":"")+(f.al?"<span class='ftag al'>Alergeno: "+f.al+"</span>":"")+(f.rk===2?"<span class='ftag rk'>Riesgo de atragantamiento</span>":(f.rk===1?"<span class='ftag'>Con cuidado</span>":""));
     var rows=[["6","6–8 m",f.a],["9","9–11 m",f.b],["12","12 m +",f.c]].map(function(r){var c=r[0]===age?" class='cur'":""; return "<dt"+c+">"+r[1]+"</dt><dd"+c+">"+r[2]+"</dd>";}).join("");
-    return "<article class='food' id='food-"+f.id+"'><p class='fg'>"+gl[f.g]+"</p><h4>"+f.n+"</h4>"+(tags?"<div class='ftags'>"+tags+"</div>":"")+"<dl>"+rows+"</dl>"+(f.x?"<p class='fnote'>"+f.x+"</p>":"")+"</article>";
+    return "<article class='food' id='food-"+f.id+"'><p class='fg'>"+gl[f.g]+"</p><h4>"+f.n+"</h4>"+(tags?"<div class='ftags'>"+tags+"</div>":"")+"<dl>"+rows+"</dl>"+(f.x?"<p class='fnote'>"+f.x+"</p>":"")+(REC_BY_FOOD[f.id]?"<p class='frec'><b>Recetas:</b> "+REC_BY_FOOD[f.id].map(function(r){return "<a href='#receta/"+r.id+"'>"+r.n+"</a>";}).join(", ")+"</p>":"")+"</article>";
   }).join(""):"<p class='emptymsg'>No hay alimentos con estos filtros.</p>";
 }
 
@@ -2322,13 +2600,232 @@ function bindBlw(){
     tr.className=r.st?"st-"+r.st:"";
     store(KEY_ALG,JSON.stringify(algData)); algProgress();
   });
-  $("#blwPrintBtn").addEventListener("click",function(){
-    document.body.classList.add("print-blw");
-    var done=function(){ document.body.classList.remove("print-blw"); window.removeEventListener("afterprint",done); };
-    window.addEventListener("afterprint",done);
-    try{ window.print(); }catch(e){}
-    setTimeout(function(){ if(!window.matchMedia||!window.matchMedia("print").matches) done(); },1000);
+  $("#blwPrintBtn").addEventListener("click",function(){ printSheet($("#blwPrint")); });
+}
+
+/* ===================== RECETAS ===================== */
+function printSheet(el){
+  $$(".print-sheet").forEach(function(x){ x.classList.toggle("print-on",x===el); });
+  document.body.classList.add("printing");
+  var done=function(){ document.body.classList.remove("printing"); window.removeEventListener("afterprint",done); };
+  window.addEventListener("afterprint",done);
+  try{ window.print(); }catch(e){}
+  setTimeout(function(){ if(!window.matchMedia||!window.matchMedia("print").matches) done(); },1000);
+}
+function goFood(id){ fq=""; $("#fq").value=""; fGroup="todos"; fFl={fe:false,al:false,rk:false}; renderFoodCtl(); renderFoods(); go("blw","#food-"+id); }
+function algName(id){ var a=ALG.filter(function(x){return x.id===id;})[0]; return a?a.n:id; }
+function algState(kid,a){ var d=algData[kid]||{}; return (d[a]&&d[a].st)||""; }
+function catName(c){ var x=RCATS.filter(function(r){return r[0]===c;})[0]; return x?x[1]:""; }
+
+var KEY_RFAV="crecer_recetas_fav", KEY_RPH="crecer_recetas_fotos", recFav=[], recPhotos={};
+function loadRec(){
+  try{ recFav=JSON.parse(load(KEY_RFAV)||"[]"); if(!Array.isArray(recFav)) recFav=[]; }catch(e){ recFav=[]; }
+  try{ recPhotos=JSON.parse(load(KEY_RPH)||"{}")||{}; }catch(e){ recPhotos={}; }
+}
+function isFav(id){ return recFav.indexOf(id)>=0; }
+function toggleFav(id){ if(isFav(id)) recFav=recFav.filter(function(x){return x!==id;}); else recFav.push(id); store(KEY_RFAV,JSON.stringify(recFav)); }
+
+var rq="", rCat="todas", rMom=null, rSin={}, rFl={fe:false,frz:false,fav:false,intro:false}, rKid=null, rHideNew=false;
+function recKids(){ return KIDS.filter(function(k){return k.months<36;}); }
+function recKid(){
+  if(rKid==="todos") return null;
+  var ks=recKids(); if(!ks.length) return null;
+  if(rKid){ var f=ks.filter(function(k){return k.id===rKid;})[0]; if(f) return f; }
+  return ks[ks.length-1];
+}
+function untried(k,r){ return r.al.filter(function(a){ var st=algState(k.id,a); return st!=="ok"&&st!=="rx"; }); }
+function reacted(k,r){ return r.al.filter(function(a){ return algState(k.id,a)==="rx"; }); }
+function recList(){
+  var k=recKid(), q=norm(rq.trim());
+  return REC.filter(function(r){
+    if(rCat!=="todas"&&r.cat!==rCat) return false;
+    if(rMom&&r.mom.indexOf(rMom)<0) return false;
+    for(var i=0;i<RSINS.length;i++){ if(rSin[RSINS[i][0]]&&r.al.some(function(a){return RSINS[i][2].indexOf(a)>=0;})) return false; }
+    if(rFl.fe&&!r.fe) return false;
+    if(rFl.frz&&!r.frz) return false;
+    if(rFl.fav&&!isFav(r.id)) return false;
+    if(rFl.intro&&!r.intro) return false;
+    if(k){
+      if(r.m>Math.max(6,k.months+0.5)) return false;
+      if(reacted(k,r).length) return false;
+      if(rHideNew&&untried(k,r).length) return false;
+    }
+    if(q&&norm(r.n+" "+catName(r.cat)+" "+r.ing.map(function(i){return i[1];}).join(" ")).indexOf(q)<0) return false;
+    return true;
   });
+}
+function recMeta(r){ return "Desde los "+r.m+" meses · "+r.min+" min · "+r.rac; }
+function recTags(r){
+  return (r.fe?"<span class='ftag fe'>Rica en hierro</span>":"")+(r.frz?"<span class='ftag'>Se congela</span>":"")+(r.intro?"<span class='ftag al'>Para introducir: "+algName(r.intro).toLowerCase()+"</span>":"")+
+    (r.al.length?"<span class='ftag al'>Lleva: "+r.al.map(function(a){return algName(a).toLowerCase();}).join(", ")+"</span>":"<span class='ftag'>Sin alergenos principales</span>");
+}
+function recImg(r){
+  var ph="<div class='rph'>"+icon("recetas")+"</div>", u=recPhotos[r.id];
+  if(u) return ph+"<img src='"+u+"' alt=''>";
+  return ph+"<img src='fotos/recetas/"+r.id+".jpg' alt='' loading='lazy' onerror='this.remove()'>";
+}
+function favBtn(r,cls){ var f=isFav(r.id); return "<button type='button' class='"+(cls||"fav")+"' data-fav='"+r.id+"' aria-pressed='"+f+"' aria-label='"+(f?"Quitar de favoritas":"Guardar en favoritas")+": "+r.n+"'>"+icon("corazon")+(cls?(f?" Favorita":" Guardar"):"")+"</button>"; }
+function renderRecCtl(){
+  var ks=recKids(), k=recKid();
+  $("#rKids").innerHTML=ks.length?"<span class='small' style='font-weight:700'>Para:</span><div class='agesel' role='group' aria-label='Para quién'><button type='button' data-rk='todos' aria-pressed='"+(!k)+"'>Todas las edades</button>"+ks.map(function(x){return "<button type='button' data-rk='"+x.id+"' aria-pressed='"+(k&&k.id===x.id)+"'>"+esc(x.name)+" · "+shortAge(x.months)+"</button>";}).join("")+"</div>":"";
+  $("#rCats").innerHTML=RCATS.map(function(c){return "<button type='button' data-rc='"+c[0]+"' aria-pressed='"+(c[0]===rCat)+"'>"+c[1]+"</button>";}).join("");
+  $("#rMoms").innerHTML=RMOMS.map(function(m){return "<button type='button' data-rm='"+m[0]+"' aria-pressed='"+(m[0]===rMom)+"'>"+m[1]+"</button>";}).join("");
+  $("#rSins").innerHTML=RSINS.map(function(x){return "<button type='button' data-rs='"+x[0]+"' aria-pressed='"+!!rSin[x[0]]+"'>"+x[1]+"</button>";}).join("");
+  var fl=[["fe","Ricas en hierro"],["frz","Se congelan"],["intro","Para introducir alergenos"],["fav","Mis favoritas"]];
+  $("#rFlags").innerHTML=fl.map(function(f){return "<button type='button' data-rf='"+f[0]+"' aria-pressed='"+rFl[f[0]]+"'>"+f[1]+"</button>";}).join("")+
+    (k?"<button type='button' data-rh='1' aria-pressed='"+rHideNew+"'>Solo con alergenos que "+esc(k.name)+" ya toma</button>":"");
+}
+function recCard(r,k){
+  var un=(k&&k.months<24)?untried(k,r):[];
+  return "<article class='rcard' style='--rc:"+RCOL[r.cat]+"'><a class='rlink' href='#receta/"+r.id+"'><div class='rimg'>"+recImg(r)+"</div><div class='rbody'><p class='rcat'>"+catName(r.cat)+"</p><h3>"+r.n+"</h3><p class='rmeta'>"+recMeta(r)+"</p><div class='ftags'>"+recTags(r)+"</div>"+
+    (un.length?"<p class='rwarn'>"+esc(k.name)+" aún no ha probado: "+un.map(function(a){return algName(a).toLowerCase();}).join(", ")+"</p>":"")+"</div></a>"+favBtn(r)+"</article>";
+}
+function renderRecs(){
+  var L=recList(), k=recKid();
+  $("#recCount").innerHTML=(L.length===1?"1 receta":L.length+" recetas")+(k?" para "+badge(k,shortAge(k.months)):"");
+  $("#recGrid").innerHTML=L.length?L.map(function(r){return recCard(r,k);}).join(""):"<div class='emptymsg'>No hay recetas con estos filtros. <button type='button' class='btn-link' data-rreset='1'>Quitar los filtros</button></div>";
+}
+
+var curRec=null;
+function recLinks(r){
+  var q=encodeURIComponent(r.q||("receta "+r.n+" para bebés"));
+  return "<a class='btn' href='https://www.youtube.com/results?search_query="+q+"' target='_blank' rel='noopener'>"+icon("play")+"Ver cómo se prepara</a>"+
+    "<a class='btn' href='https://www.google.com/search?tbm=isch&q="+q+"' target='_blank' rel='noopener'>"+icon("imagen")+"Ver cómo queda</a>"+
+    (r.links||[]).map(function(l){return "<a class='btn' href='"+esc(l[1])+"' target='_blank' rel='noopener'>"+esc(l[0])+"</a>";}).join("");
+}
+function renderRecDetail(r,msg,err){
+  var ks=recKids(), k=recKid()||(ks.length?ks[ks.length-1]:null);
+  var ageIdx=k?(k.months<9?0:(k.months<12?1:2)):-1;
+  var warn=ks.map(function(x){
+    var rx=reacted(x,r), un=untried(x,r), t=[];
+    if(rx.length) t.push("tuvo una reacción con "+rx.map(function(a){return algName(a).toLowerCase();}).join(", ")+": consulta con pediatría antes de ofrecérsela");
+    if(un.length&&x.months<24) t.push("aún no ha probado "+un.map(function(a){return algName(a).toLowerCase();}).join(", ")+": "+(un.length>1?"introdúcelos":"introdúcelo")+" antes por separado, en una preparación sencilla");
+    if(x.months<6) t.push("aún no ha empezado a comer: esta receta es a partir de los "+r.m+" meses");
+    return t.length?"<li>"+badge(x,shortAge(x.months))+" "+t.join("; ")+".</li>":"";
+  }).join("");
+  var has=!!recPhotos[r.id];
+  $("#rpanel").innerHTML="<div class='rbar'><button type='button' class='sclose' data-rclose='1'>Cerrar</button></div>"+
+    "<div class='rhero' style='--rc:"+RCOL[r.cat]+"'>"+recImg(r)+"<div class='phact'>"+(msg?"<span class='phmsg"+(err?" err":"")+"' role='status'>"+msg+"</span>":"")+
+      "<label class='btn'>"+icon("camara")+(has?"Cambiar mi foto":"Añadir mi foto")+"<input type='file' accept='image/*' data-photo='1' hidden></label>"+
+      (has?"<button type='button' class='btn danger' data-delphoto='1'>Quitar mi foto</button>":"")+"</div></div>"+
+    "<div class='rdet' style='--rc:"+RCOL[r.cat]+"'>"+
+      "<div style='display:grid;gap:8px'><p class='rcat'>"+catName(r.cat)+"</p><h2 class='rt' id='rTitle' tabindex='-1'>"+r.n+"</h2><p class='rmeta'>"+recMeta(r)+"</p><div class='ftags'>"+recTags(r)+"</div></div>"+
+      (warn?"<div class='famnote'><div class='fh'>"+icon("familia")+"En vuestra familia</div><ul>"+warn+"</ul></div>":"")+
+      "<div class='btns'><button type='button' class='btn primary' data-cook='1'>"+icon("cocina")+"Modo cocina</button>"+recLinks(r)+"<button type='button' class='btn' data-rprint='1'>"+icon("imprimir")+"Imprimir</button>"+favBtn(r,"btn")+"</div>"+
+      "<div class='grid2'><div class='sec'><h3 class='h3'>Ingredientes</h3><ul class='ingl'>"+r.ing.map(function(i){return "<li>"+(i[0]?"<button type='button' class='ingb' data-food='"+i[0]+"'>"+i[1]+"</button>":i[1])+"</li>";}).join("")+"</ul><p class='small'>Toca un ingrediente subrayado para ver cómo ofrecerlo a cada edad.</p></div>"+
+      "<div class='sec'><h3 class='h3'>Cómo servirla</h3><dl class='rage'>"+[["6–8 m",r.edad[0]],["9–11 m",r.edad[1]],["12 m o más",r.edad[2]]].map(function(a,i){var c=i===ageIdx?" class='cur'":""; return "<dt"+c+">"+a[0]+"</dt><dd"+c+">"+a[1]+"</dd>";}).join("")+"</dl>"+(k&&ageIdx>=0?"<p class='small'>Resaltada la edad de "+esc(k.name)+".</p>":"")+"</div></div>"+
+      "<div class='sec'><h3 class='h3'>Preparación</h3><ol class='rsteps'>"+r.pasos.map(function(x){return "<li><span>"+x+"</span></li>";}).join("")+"</ol></div>"+
+      (r.seg?"<p class='rseg'><b>Seguridad:</b> "+r.seg+"</p>":"")+
+      "<div class='grid2'><div class='panel sec'><h3>Para toda la familia</h3><p>"+r.fam+"</p></div><div class='panel sec'><h3>Conservación</h3><p>"+r.cons+"</p></div></div>"+
+      "<p class='small'>Los vídeos y fotos de los botones son de otras personas: si ves sal, miel, azúcar o cortes peligrosos, sigue las indicaciones de esta receta. Tu foto se guarda solo en este navegador.</p>"+
+    "</div>";
+}
+function openRecipe(id){
+  var r=REC_BY_ID[id]; if(!r){ location.hash="recetas"; return; }
+  var wasOpen=!$("#rov").hidden && curRec && curRec.id===id;
+  curRec=r; renderRecDetail(r);
+  if(!wasOpen){ $("#rov").hidden=false; $("#rov").scrollTop=0; document.documentElement.style.overflow="hidden"; var t=$("#rTitle"); if(t) try{ t.focus({preventScroll:true}); }catch(e){ t.focus(); } }
+}
+function closeRecipeUI(){
+  closeCook();
+  if($("#rov").hidden) return;
+  $("#rov").hidden=true; document.documentElement.style.overflow=""; curRec=null;
+}
+function savePhoto(r,file){
+  if(!file) return;
+  var url=URL.createObjectURL(file), img=new Image();
+  img.onload=function(){
+    var max=900, w=img.naturalWidth, h=img.naturalHeight, sc=Math.min(1,max/Math.max(w,h));
+    var c=document.createElement("canvas"); c.width=Math.round(w*sc); c.height=Math.round(h*sc);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+    var data, prev=recPhotos[r.id];
+    try{ data=c.toDataURL("image/jpeg",0.78); }catch(e){ renderRecDetail(r,"No se ha podido procesar la imagen.",1); return; }
+    recPhotos[r.id]=data;
+    try{ localStorage.setItem(KEY_RPH,JSON.stringify(recPhotos)); }
+    catch(e){ if(prev) recPhotos[r.id]=prev; else delete recPhotos[r.id]; renderRecDetail(r,"No queda espacio en este navegador: quita la foto de otra receta y vuelve a probar.",1); return; }
+    renderRecDetail(r,"Foto guardada en este navegador."); renderRecs();
+  };
+  img.onerror=function(){ URL.revokeObjectURL(url); renderRecDetail(r,"No se ha podido leer la imagen.",1); };
+  img.src=url;
+}
+function delPhoto(r){ delete recPhotos[r.id]; try{ localStorage.setItem(KEY_RPH,JSON.stringify(recPhotos)); }catch(e){} renderRecDetail(r,"Foto quitada."); renderRecs(); }
+
+var cookR=null, cookI=0, wakeLock=null, wakeOk=false;
+function wakeOn(){
+  if(!navigator.wakeLock||!navigator.wakeLock.request){ wakeOk=false; return; }
+  navigator.wakeLock.request("screen").then(function(l){ wakeLock=l; wakeOk=true; var n=$("#ckWl"); if(n) n.textContent="La pantalla se mantendrá encendida mientras cocinas."; l.addEventListener("release",function(){ wakeLock=null; }); }).catch(function(){ wakeOk=false; });
+}
+function wakeOff(){ if(wakeLock){ try{ wakeLock.release(); }catch(e){} wakeLock=null; } wakeOk=false; }
+function renderCook(){
+  var r=cookR, n=r.pasos.length, i=cookI, last=i===n-1;
+  $("#cook").innerHTML="<div class='ck-top'><div><p class='eyebrow'>Modo cocina</p><h2>"+r.n+"</h2></div><button type='button' class='sclose' data-ck='close'>Salir</button></div>"+
+    "<details class='ck-ing'><summary>Ingredientes ("+r.ing.length+")</summary><ul>"+r.ing.map(function(x){return "<li>"+x[1]+"</li>";}).join("")+"</ul></details>"+
+    "<div class='ck-step' aria-live='polite'><p class='ck-n'>Paso "+(i+1)+" de "+n+"</p><p class='ck-t'>"+r.pasos[i]+"</p>"+(last&&r.seg?"<p class='ck-seg'><b>Seguridad:</b> "+r.seg+"</p>":"")+(last?"<p class='ck-seg'><b>Para servir:</b> "+r.edad[0]+"</p>":"")+"</div>"+
+    "<div class='ck-nav'><button type='button' class='btn' data-ck='prev'"+(i===0?" disabled":"")+">← Anterior</button><span class='ck-dots' aria-hidden='true'>"+r.pasos.map(function(_,j){return "<i"+(j===i?" class='on'":"")+"></i>";}).join("")+"</span><button type='button' class='btn primary' data-ck='next'>"+(last?"Terminar":"Siguiente →")+"</button></div>"+
+    "<p class='small ck-wl' id='ckWl'>"+(wakeOk?"La pantalla se mantendrá encendida mientras cocinas.":"")+"</p>";
+}
+function openCook(r){ cookR=r; cookI=0; renderCook(); $("#cook").hidden=false; wakeOn(); var b=$("#cook [data-ck='next']"); if(b) b.focus(); }
+function closeCook(){ if($("#cook").hidden) return; $("#cook").hidden=true; wakeOff(); cookR=null; var b=$("#rpanel [data-cook]"); if(b) b.focus(); }
+function cookStep(d){ if(!cookR) return; var n=cookR.pasos.length; if(d>0&&cookI===n-1){ closeCook(); return; } cookI=Math.max(0,Math.min(n-1,cookI+d)); renderCook(); }
+
+function recPrintHtml(r){
+  return "<section class='prec'><h1>"+r.n+"</h1><p>Crecer con respeto · Recetas BLW · "+recMeta(r)+(r.al.length?" · Lleva: "+r.al.map(function(a){return algName(a).toLowerCase();}).join(", "):"")+"</p>"+
+    "<div class='cols'><div><h2>Ingredientes</h2><ul>"+r.ing.map(function(i){return "<li>"+i[1]+"</li>";}).join("")+"</ul></div><div><h2>Cómo servirla</h2><ul><li><b>6–8 m:</b> "+r.edad[0]+"</li><li><b>9–11 m:</b> "+r.edad[1]+"</li><li><b>12 m o más:</b> "+r.edad[2]+"</li></ul></div></div>"+
+    "<h2>Preparación</h2><ol>"+r.pasos.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ol>"+
+    (r.seg?"<div class='sos'><b>Seguridad:</b> "+r.seg+"</div>":"")+"<p><b>Para toda la familia:</b> "+r.fam+"</p><p><b>Conservación:</b> "+r.cons+"</p></section>";
+}
+function printRecipes(list){ if(!list.length) return; $("#recPrint").innerHTML=list.map(recPrintHtml).join(""); printSheet($("#recPrint")); }
+
+function bindRec(){
+  $("#rq").addEventListener("input",function(e){ rq=e.target.value; renderRecs(); });
+  $("#recCtl").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    if(b.hasAttribute("data-rk")) rKid=b.getAttribute("data-rk");
+    else if(b.hasAttribute("data-rc")) rCat=b.getAttribute("data-rc");
+    else if(b.hasAttribute("data-rm")){ var m=b.getAttribute("data-rm"); rMom=rMom===m?null:m; }
+    else if(b.hasAttribute("data-rs")){ var x=b.getAttribute("data-rs"); rSin[x]=!rSin[x]; }
+    else if(b.hasAttribute("data-rf")){ var f=b.getAttribute("data-rf"); rFl[f]=!rFl[f]; }
+    else if(b.hasAttribute("data-rh")) rHideNew=!rHideNew;
+    else return;
+    renderRecCtl(); renderRecs();
+  });
+  $("#recGrid").addEventListener("click",function(e){
+    var b=e.target.closest("[data-fav]");
+    if(b){ e.preventDefault(); toggleFav(b.getAttribute("data-fav")); renderRecs(); return; }
+    if(e.target.closest("[data-rreset]")){ rq=""; $("#rq").value=""; rCat="todas"; rMom=null; rSin={}; rFl={fe:false,frz:false,fav:false,intro:false}; rHideNew=false; renderRecCtl(); renderRecs(); }
+  });
+  $("#recPrintFav").addEventListener("click",function(){
+    var L=REC.filter(function(r){return isFav(r.id);});
+    if(!L.length){ rFl.fav=true; renderRecCtl(); renderRecs(); $("#recCount").textContent="Aún no tienes favoritas: pulsa el corazón de una receta para guardarla."; return; }
+    printRecipes(L);
+  });
+  var rov=$("#rov");
+  rov.addEventListener("click",function(e){
+    if(e.target===rov||e.target.closest("[data-rclose]")){ location.hash="recetas"; return; }
+    var r=curRec; if(!r) return;
+    var t;
+    if((t=e.target.closest("[data-fav]"))){ toggleFav(r.id); renderRecDetail(r); renderRecs(); }
+    else if(e.target.closest("[data-cook]")) openCook(r);
+    else if(e.target.closest("[data-rprint]")) printRecipes([r]);
+    else if(e.target.closest("[data-delphoto]")) delPhoto(r);
+    else if((t=e.target.closest("[data-food]"))) goFood(t.getAttribute("data-food"));
+  });
+  rov.addEventListener("change",function(e){ if(e.target.matches("[data-photo]")&&curRec) savePhoto(curRec,e.target.files&&e.target.files[0]); });
+  $("#cook").addEventListener("click",function(e){
+    var b=e.target.closest("[data-ck]"); if(!b) return;
+    var a=b.getAttribute("data-ck");
+    if(a==="close") closeCook(); else if(a==="prev") cookStep(-1); else if(a==="next") cookStep(1);
+  });
+  document.addEventListener("keydown",function(e){
+    if(!$("#cook").hidden){
+      if(e.key==="Escape"){ e.stopPropagation(); closeCook(); }
+      else if(e.key==="ArrowRight") cookStep(1);
+      else if(e.key==="ArrowLeft") cookStep(-1);
+      return;
+    }
+    if(e.key==="Escape"&&!$("#rov").hidden) location.hash="recetas";
+  });
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible"&&!$("#cook").hidden&&!wakeLock) wakeOn(); });
 }
 
 /* ===================== OTRAS SECCIONES ===================== */
@@ -2343,6 +2840,7 @@ function renderFamily(){
   renderFamMini(); renderHome(); renderChips(); renderRuler(); renderStage(); renderGantt(); renderWin(); renderWho(); renderSleep();
   renderEmoFam(); renderSib(); renderAlertFam(); renderSitFilters(); renderSits();
   renderBlwFam(); renderBlwSits(); renderFoodCtl(); renderFoods(); renderAlg();
+  renderRecCtl(); renderRecs(); if(curRec&&!$("#rov").hidden) renderRecDetail(curRec);
   buildIndex();
 }
 
@@ -2363,6 +2861,7 @@ function buildIndex(){
     INDEX.push({p:viewTitle(v),t:n.getAttribute("data-idx"),x:n.textContent.replace(/\s+/g," "),go:function(){go(v,n);}});
   });
   FOODS.forEach(function(f){ INDEX.push({p:"Alimentos",t:f.n,x:[f.a,f.b,f.c,f.x||"",f.al?"Alergeno: "+f.al:""].join(" "),go:function(){ fq=""; $("#fq").value=""; fGroup="todos"; fFl={fe:false,al:false,rk:false}; renderFoodCtl(); renderFoods(); go("blw","#food-"+f.id); }}); });
+  REC.forEach(function(r){ INDEX.push({p:"Recetas",t:r.n,x:catName(r.cat)+" "+r.ing.map(function(i){return i[1];}).join(" ")+" "+r.pasos.join(" "),go:function(){ location.hash="receta/"+r.id; }}); });
   NAV.forEach(function(n){ if(n.d) INDEX.push({p:"Apartado",t:n.t,x:n.d,go:function(){go(n.v);}}); });
   INDEX.forEach(function(e){ e.nt=norm(e.t); e.nx=norm(e.x); });
 }
@@ -2409,7 +2908,7 @@ paintTheme();
 loadFam(); computeFam();
 var saved=parseInt(load("crecer_etapa"),10);
 if(!isNaN(saved)&&saved>=0&&saved<STAGES.length) cur=saved; else if(KIDS.length){ var si0=stageIndex(KIDS[KIDS.length-1].months); if(si0>=0) cur=si0; }
-renderStatic(); renderEditor(); bindEditor(); bindBlw(); loadAlg(); renderFamily();
+renderStatic(); renderEditor(); bindEditor(); bindBlw(); bindRec(); loadAlg(); loadRec(); renderFamily();
 document.addEventListener("click",function(e){ var t=e.target.closest("[data-go]"); if(!t) return; e.preventDefault(); go(t.getAttribute("data-go"),t.getAttribute("data-target")); });
 
 sov=$("#sov"); qIn=$("#q"); qRes=$("#qRes"); qh=$("#qh"); qhRes=$("#qhRes");
