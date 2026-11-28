@@ -1,0 +1,1822 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Crecer con respeto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Young+Serif&display=swap">
+<style>
+/* Layout: cabecera fija; menú lateral fijo con iconos en escritorio, barra inferior y cajón en móvil; una vista por apartado.
+   Detalle propio del tema: la «regla de crecer» en meses (0–72) con la edad de cada hijo marcada en la guía y en los gráficos. */
+:root{
+  --paper:#F3F5F1; --card:#FFFFFF; --ink:#1C2430; --ink2:#465161; --muted:#677080; --line:#D5DBD2; --soft:#E8ECE5;
+  --accent:#2C4A98; --accent-soft:#E2E8F6; --sun:#C9821C; --sun-soft:#FAEEDB;
+  --motor:#2E7760; --cog:#3456A6; --lang:#764DA0; --emo:#B83D63; --sleep:#4A4298; --food:#9C5A16;
+  --alert:#AE2A20; --alert-soft:#FAE8E5; --on:#FFFFFF;
+  --k1:#C23D6A; --k2:#13807F; --k3:#6A4CC0; --k4:#B0740A; --k5:#2F64C8;
+  --shadow:0 1px 2px rgba(28,36,48,.06),0 8px 24px rgba(28,36,48,.08);
+  --display:"Young Serif", Georgia, "Times New Roman", serif;
+  --body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r:10px; --top:58px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#111519; --card:#191E24; --ink:#E6E9EE; --ink2:#B4BCC7; --muted:#8E97A3; --line:#2D343C; --soft:#20262D;
+  --accent:#93AAF0; --accent-soft:#1F2840; --sun:#EDB45A; --sun-soft:#2E2617;
+  --motor:#6EC4A7; --cog:#93AAF0; --lang:#C3A2E8; --emo:#EF8FAE; --sleep:#ABA4F2; --food:#E2A462;
+  --alert:#F28B82; --alert-soft:#33201F; --on:#0F1318;
+  --k1:#F08CAE; --k2:#5CCBC9; --k3:#B9A2F2; --k4:#EDBB57; --k5:#8EB0F2;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#111519; --card:#191E24; --ink:#E6E9EE; --ink2:#B4BCC7; --muted:#8E97A3; --line:#2D343C; --soft:#20262D;
+  --accent:#93AAF0; --accent-soft:#1F2840; --sun:#EDB45A; --sun-soft:#2E2617;
+  --motor:#6EC4A7; --cog:#93AAF0; --lang:#C3A2E8; --emo:#EF8FAE; --sleep:#ABA4F2; --food:#E2A462;
+  --alert:#F28B82; --alert-soft:#33201F; --on:#0F1318;
+  --k1:#F08CAE; --k2:#5CCBC9; --k3:#B9A2F2; --k4:#EDBB57; --k5:#8EB0F2;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+svg.i,.ic svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.small{font-size:.86rem;color:var(--muted)}
+.cite{font-size:.8rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:.95rem;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent);background:transparent;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent-soft)}
+.btn.primary{background:var(--accent);color:var(--paper)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn-link{font:inherit;font-size:.9rem;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0}
+.btn-link.danger{color:var(--alert)}
+
+/* Cabecera */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:16px;min-height:var(--top);max-width:1400px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.15rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand .mk{width:26px;height:26px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:var(--paper)}
+.brand .mk svg{width:16px;height:16px}
+.q-trigger{flex:1;max-width:460px;margin-left:auto;display:flex;align-items:center;gap:10px;height:40px;padding:0 10px 0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font:inherit;font-size:.95rem;cursor:pointer;text-align:left}
+.q-trigger:hover{border-color:var(--accent)}
+.q-trigger span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-trigger svg{width:18px;height:18px;flex:none}
+.q-trigger kbd{font:inherit;font-size:.78rem;border:1px solid var(--line);border-radius:6px;padding:0 7px}
+.theme-btn{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.theme-btn svg{width:20px;height:20px}
+
+/* Estructura */
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1400px;margin:0 auto}
+.side{position:sticky;top:calc(var(--top) + env(safe-area-inset-top,0px));align-self:start;max-height:calc(100vh - var(--top) - env(safe-area-inset-top,0px));overflow-y:auto;padding:20px 14px 32px max(16px,env(safe-area-inset-left,0px));border-right:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.side-g{display:grid;gap:2px}
+.side-h{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:0 10px 4px}
+.side a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:.97rem;line-height:1.25}
+.side a svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.side a:hover{background:var(--soft)}
+.side a[aria-current="page"]{background:var(--accent-soft);font-weight:700}
+.side a[aria-current="page"] svg{color:var(--accent)}
+.side .fam-mini{margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);display:grid;gap:6px;font-size:.85rem}
+.side .fam-mini b{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.scrim{position:fixed;inset:0;z-index:45;background:rgba(10,14,20,.45)}
+.tabbar{display:none}
+main{min-width:0}
+.view{display:grid;gap:30px;align-content:start;max-width:1120px;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:1000px){.view{padding-left:max(36px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+@media (max-width:999px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;inset:0 auto 0 0;z-index:50;width:min(320px,86vw);max-height:none;background:var(--paper);padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-105%);transition:transform .22s ease;box-shadow:var(--shadow)}
+  .side.open{transform:none}
+  .q-trigger{display:none}
+  .theme-btn{margin-left:auto}
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+  .tabbar a,.tabbar button{appearance:none;border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:10px;color:var(--muted);text-decoration:none;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer}
+  .tabbar svg{width:23px;height:23px}
+  .tabbar .on{color:var(--accent)}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){.side{transition:none}*{animation:none!important;transition:none!important}}
+
+/* Cabeceras de vista */
+.vh{display:grid;gap:8px;max-width:72ch}
+.vh h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+.vh p{color:var(--ink2)}
+.sec{display:grid;gap:14px}
+.sec>h3,.h3{font-size:1.35rem}
+.prose{max-width:68ch;display:grid;gap:10px}
+ul.list{margin:0;padding-left:1.15em;display:grid;gap:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.srcline{font-size:.82rem;color:var(--muted)}
+.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,35%{box-shadow:0 0 0 4px var(--sun)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* Niños: insignias y avisos */
+.kb{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;padding:2px 9px 2px 7px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.4}
+.kb::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--k,var(--muted));flex:none}
+.kbs{display:flex;flex-wrap:wrap;gap:6px}
+.famnote{background:var(--accent-soft);border-radius:var(--r);padding:14px 18px;display:grid;gap:8px}
+.famnote .fh{display:flex;align-items:center;gap:8px;font-weight:700}
+.famnote .fh svg{width:20px;height:20px;color:var(--accent)}
+.famnote ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+.legend-k{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.84rem;color:var(--ink2)}
+
+/* Inicio */
+.hero{display:grid;gap:10px;padding-top:8px}
+.hero h1{font-size:clamp(2.3rem,5.5vw,3.6rem);letter-spacing:-.01em}
+.hero h1 .amp{color:var(--sun)}
+.lede{max-width:60ch;color:var(--ink2);font-size:1.06rem}
+.hsearch{margin-top:10px;display:grid;gap:6px;max-width:560px;position:relative}
+.hsearch label{font-weight:700;font-size:.9rem}
+.hs-field{display:flex;align-items:center;gap:10px;height:50px;padding:0 16px;border:2px solid var(--accent);border-radius:14px;background:var(--card);color:var(--muted)}
+.hs-field:focus-within{box-shadow:0 0 0 4px var(--accent-soft)}
+.hs-field svg{width:18px;height:18px;flex:none}
+.hs-field input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.02rem;outline:none}
+.hsearch .res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--shadow)}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.kid{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:12px;align-content:start;position:relative}
+.kid-h{display:flex;align-items:center;gap:12px}
+.kid-av{width:42px;height:42px;border-radius:50%;background:var(--k);color:var(--on);display:grid;place-items:center;font-family:var(--display);font-size:1.25rem;flex:none}
+.kid-h h3{font-size:1.35rem}
+.kid-h p{font-size:.92rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+.kid dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;font-size:.93rem}
+.kid dt{font-weight:700;color:var(--muted);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.kid dd{margin:0}
+.kid .acts{display:flex;flex-wrap:wrap;gap:8px}
+.kid .acts .btn{font-size:.88rem;padding:6px 12px}
+.stagebtn{font:inherit;text-align:left;background:var(--sun-soft);border:0;border-radius:8px;padding:6px 10px;color:var(--ink);cursor:pointer;font-weight:700}
+.stagebtn span{font-weight:400;color:var(--ink2)}
+.keychips{display:flex;flex-wrap:wrap;gap:6px}
+.keychips span{background:var(--soft);border-radius:999px;padding:2px 10px;font-size:.84rem}
+.empty-fam{background:var(--card);border:1.5px dashed var(--line);border-radius:var(--r);padding:22px;display:grid;gap:12px;max-width:760px}
+.empty-fam ul{margin:0;padding-left:1.1em;display:grid;gap:4px;color:var(--ink2)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.todo-now{display:grid;gap:8px}
+.todo-now a{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);text-decoration:none}
+.todo-now a:hover{border-color:var(--accent)}
+.todo-now a svg{width:22px;height:22px;flex:none;color:var(--accent);margin-top:1px}
+.todo-now b{display:block}
+.todo-now span.d{font-size:.9rem;color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.tile{display:grid;gap:6px;align-content:start;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);text-decoration:none}
+.tile:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.tile svg{width:26px;height:26px;color:var(--accent)}
+.tile b{font-family:var(--display);font-weight:400;font-size:1.15rem}
+.tile span{font-size:.9rem;color:var(--ink2)}
+.exbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--sun-soft);border-radius:var(--r);padding:10px 14px;font-size:.93rem}
+
+/* Editor de familia */
+.ed{display:grid;gap:18px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.field input,.kid-ed input[type="text"],.kid-ed input[type="date"]{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.kids-ed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.kid-ed{border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:12px;background:var(--paper);align-content:start}
+.kid-ed-h{display:flex;align-items:center;gap:10px}
+.kid-ed-h .kid-av{width:32px;height:32px;font-size:1rem}
+.kid-ed-h b{flex:1}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:10px;padding:4px}
+.seg button{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:7px;padding:7px 8px;background:transparent;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.kid-ed label{display:grid;gap:4px;font-size:.9rem;font-weight:700}
+.kid-ed .chk{display:flex;gap:8px;align-items:center;font-weight:400}
+.kid-ed .chk input{width:18px;height:18px}
+.kid-ed .out{font-size:.88rem;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.ed-actions{display:flex;flex-wrap:wrap;gap:10px}
+.ed-foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+
+/* Etapas */
+.stagebar{display:grid;gap:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:0 0 auto;font:inherit;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 11px;cursor:pointer;display:grid;gap:2px}
+.chip b{font-size:.95rem;font-variant-numeric:tabular-nums}
+.chip span{font-size:.78rem;color:var(--muted)}
+.chip .kbs{gap:4px}
+.chip .kb{font-size:.72rem;padding:0 7px 0 5px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip[aria-pressed="true"] span{color:var(--paper);opacity:.8}
+.chip[aria-pressed="true"] .kb{background:var(--paper);color:var(--ink)}
+.ruler{position:relative;height:84px}
+.ruler-track{position:absolute;left:0;right:0;top:36px;height:22px;border-radius:4px;background-color:var(--card);border:1px solid var(--line);
+  background-image:linear-gradient(to right,var(--ink2) 1.5px,transparent 1.5px),linear-gradient(to right,var(--line) 1px,transparent 1px);
+  background-size:calc(100%/6) 100%,calc(100%/72) 45%;background-repeat:repeat-x}
+.ruler-sel{position:absolute;top:36px;height:22px;background:var(--sun);opacity:.5;border-radius:3px;transition:left .25s,width .25s}
+.ruler-mark{position:absolute;width:2px;background:var(--k);bottom:26px}
+.ruler-mark span{position:absolute;top:0;left:5px;font-size:.74rem;font-weight:700;color:var(--k);white-space:nowrap}
+.ruler-mark.right span{left:auto;right:5px}
+.ruler-lab{position:absolute;top:62px;font-size:.78rem;color:var(--muted);transform:translateX(-50%);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ruler-lab.first{transform:none}
+.ruler-lab.end{transform:translateX(-100%)}
+.stage-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.stage-head h2{font-size:clamp(2rem,5vw,3rem)}
+.stage-head .nick{font-family:var(--display);font-size:1.25rem;color:var(--sun);margin-top:4px}
+.stage-sum{max-width:66ch;margin-top:10px;font-size:1.06rem}
+.pn{display:flex;gap:8px}
+.pn button{font:inherit;font-weight:700;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+.pn button:disabled{opacity:.4;cursor:default}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.key{background:var(--sun-soft);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:700}
+.here-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:.92rem;color:var(--ink2)}
+.note75{font-size:.85rem;color:var(--muted)}
+.stage-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.col{display:grid;gap:18px}
+.blk{display:grid;gap:8px}
+.blk h3{font-family:var(--body);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;display:flex;gap:8px;align-items:center;color:var(--ink2)}
+.blk h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--muted));flex:0 0 auto}
+.blk ul{margin:0;padding-left:1.1em;display:grid;gap:5px}
+.blk ul li::marker{color:var(--c,var(--muted))}
+.fites,.cura{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:18px}
+.acomp{background:var(--accent-soft);border-radius:var(--r);padding:18px 20px;display:grid;gap:10px}
+.acomp h3{font-size:1.35rem}
+.acomp ul{columns:2;column-gap:28px;margin:0;padding-left:1.1em}
+.acomp li{break-inside:avoid;margin-bottom:7px}
+.consulta{border:1.5px solid var(--alert);border-radius:var(--r);padding:16px 20px;display:grid;gap:8px;background:var(--card)}
+.consulta h3{font-family:var(--body);font-weight:700;font-size:1rem;color:var(--alert)}
+.consulta ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+.consulta li::marker{color:var(--alert)}
+
+/* Gráficos de rangos */
+.rc{display:grid;gap:4px;min-width:0}
+.rc-row,.rc-axis,.rc-group{display:grid;grid-template-columns:var(--lab,210px) minmax(0,1fr);gap:12px;align-items:center}
+.rc-row{font:inherit;color:inherit;text-align:left;background:none;border:0;border-radius:8px;padding:5px 6px;width:100%}
+button.rc-row{cursor:pointer}
+button.rc-row:hover{background:var(--soft)}
+button.rc-row[aria-pressed="true"]{background:var(--accent-soft)}
+.rc-lab{font-size:.92rem;font-weight:700;line-height:1.25}
+.rc-lab small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.rc-lab .kbs{margin-top:4px;gap:4px}
+.rc-lab .kb{font-size:.72rem}
+.rc-group{padding:12px 6px 2px}
+.rc-group .g{grid-column:1/-1;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.rc-track{position:relative;height:24px;border-radius:4px;background-color:var(--soft);background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100% / var(--n,6)) 100%}
+.rc-seg{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--c,var(--accent));display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rc-seg.light{opacity:.35}
+.rc-seg.cont{border-top-right-radius:0;border-bottom-right-radius:0}
+.rc-seg.cont::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);border-left:7px solid var(--paper);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.rc-seg em{font-style:normal;font-size:.76rem;font-weight:700;color:var(--on);white-space:nowrap;font-variant-numeric:tabular-nums;padding:0 4px}
+.rc-mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--k);z-index:2}
+.rc-ticks{position:relative;height:20px}
+.rc-ticks span{position:absolute;transform:translateX(-50%);font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc-ticks span.first{transform:none}
+.rc-ticks span.last{transform:translateX(-100%)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.84rem;color:var(--ink2)}
+.legend i{display:inline-block;width:22px;height:10px;border-radius:3px;background:var(--accent);vertical-align:middle;margin-right:6px}
+.legend i.l{opacity:.35}
+.detail{display:grid;gap:10px}
+.detail h3{font-size:1.5rem}
+.detail .tag{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:10px;align-items:center}
+.bar .t{height:22px;background:var(--soft);border-radius:4px;position:relative}
+.bar .f{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.bar .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+
+/* Secuencias, frases, tablas */
+.seq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px;align-content:start;position:relative}
+.step h3{font-size:1.3rem;display:flex;align-items:baseline;gap:10px}
+.step h3::before{counter-increment:s;content:counter(s);font-family:var(--body);font-weight:700;font-size:.85rem;background:var(--ink);color:var(--paper);border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;flex:0 0 auto;transform:translateY(-2px)}
+.step ul{margin:0;padding-left:1.1em;display:grid;gap:7px}
+.step.now{border:2px solid var(--accent)}
+.step .nowtag{justify-self:start;background:var(--accent);color:var(--paper);font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 10px}
+.thesis{font-family:var(--display);font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.2;max-width:28ch}
+.stat b{display:block;font-family:var(--display);font-size:2rem;font-weight:400;color:var(--emo);font-variant-numeric:tabular-nums}
+.stat span{font-size:.88rem;color:var(--ink2)}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:1.02rem}
+.quote::before{content:"«";color:var(--sun);font-family:var(--display);margin-right:2px}
+.quote::after{content:"»";color:var(--sun);font-family:var(--display);margin-left:2px}
+.avoid li::marker{content:"✕  ";color:var(--alert)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+tr.hl td{background:var(--sun-soft)}
+td .kbs{margin-top:6px}
+.princ{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:8px;align-content:start}
+.pr h3{font-size:1.2rem}
+.pr .ev{font-size:.86rem;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px}
+.myths{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.myth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);border-bottom:1px solid var(--line)}
+.myth:last-child{border-bottom:0}
+.myth>div{padding:12px 14px}
+.myth .m{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--alert);text-decoration-thickness:1.5px}
+
+/* Situaciones */
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{font:inherit;font-size:.9rem;font-weight:700;background:var(--card);border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:6px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.sit{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px;min-width:0}
+.sit h3{font-size:1.25rem}
+.sit .age{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.sit .why{color:var(--ink2)}
+.sit ul{margin:0;padding-left:1.1em;display:grid;gap:5px}
+.sit .say{background:var(--sun-soft);border-radius:8px;padding:9px 12px;font-size:.97rem}
+.sit .say b{display:block;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.emptymsg{padding:22px;border:1.5px dashed var(--line);border-radius:var(--r);color:var(--muted)}
+
+/* Alerta */
+.alertgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.al{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px}
+.al.urgent{border:1.5px solid var(--alert);background:var(--alert-soft)}
+.al h3{font-size:1.2rem}
+.al ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.al dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
+.al dt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.al dd{margin:0}
+.al .hl{background:var(--sun-soft);border-radius:6px;padding:2px 6px;margin:-2px -6px}
+
+/* Fuentes y paginación */
+.srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.srcs h3{font-size:1.15rem;margin-bottom:8px}
+.srcs ul{margin:0;padding-left:1.1em;display:grid;gap:7px;font-size:.93rem}
+.srcs a{overflow-wrap:anywhere}
+.pager{display:flex;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.pg{display:grid;gap:2px;max-width:48%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
+.pg:hover{border-color:var(--accent)}
+.pg small{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.pg b{font-family:var(--display);font-weight:400}
+.pg.next{margin-left:auto;text-align:right}
+footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--muted);font-size:.86rem}
+
+/* Búsqueda */
+.res{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.res:empty{display:none}
+.res button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px;color:var(--ink);border:0;background:none;font:inherit;cursor:pointer}
+.res button:hover,.res button:focus-visible{background:var(--soft)}
+.res .rp{display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.res .rt{display:block;font-weight:700}
+.res .rs{display:block;font-size:.88rem;color:var(--ink2)}
+.res mark{background:var(--sun-soft);color:inherit;border-radius:3px;padding:0 1px}
+.res .none{padding:10px 12px;color:var(--muted)}
+.sov{position:fixed;inset:0;z-index:70;background:rgba(10,14,20,.5);display:grid;justify-items:center;align-items:start;padding:calc(8vh + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.sov-panel{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--paper);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.sbox{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--muted)}
+.sbox svg{width:18px;height:18px;flex:none}
+.sbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.1rem;outline:none}
+.sclose{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;font-size:.88rem;cursor:pointer}
+.sres-wrap{overflow-y:auto;padding:8px}
+@media (max-width:600px){.sov{padding:0}.sov-panel{width:100%;height:100%;max-height:none;border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}
+
+@media (max-width:860px){
+  .stage-grid,.grid2,.seq,.cards,.alertgrid,.srcs,.quotes{grid-template-columns:1fr}
+  .acomp ul{columns:1}
+}
+@media (max-width:640px){
+  .rc-row,.rc-axis,.rc-group{grid-template-columns:minmax(0,1fr);gap:4px}
+  .rc-axis .rc-lab{display:none}
+  .stage-head{grid-template-columns:1fr}
+  .myth{grid-template-columns:1fr}
+  .bar{grid-template-columns:86px minmax(0,1fr) 44px}
+}
+</style>
+<script>try{var _t=localStorage.getItem("crecer_tema");if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#inicio"><span class="mk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11"/><path d="M12 13c-4.5 0-6.5-3-6.5-7 4.5 0 6.5 3 6.5 7z"/><path d="M12 11c0-4 2-6.5 6.5-6.5 0 4-2 6.5-6.5 6.5z"/></svg></span>Crecer con respeto</a>
+    <button type="button" class="q-trigger" id="qTrigger" aria-label="Buscar en la guía"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Buscar: muerde, siesta, pañal, celos…</span><kbd>/</kbd></button>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Cambiar al tema oscuro"></button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="shell">
+<aside class="side" id="side" aria-label="Apartados"></aside>
+<main id="main">
+
+<!-- INICIO -->
+<section class="view" id="v-inicio" data-view="inicio">
+  <div class="hero">
+    <p class="eyebrow">Guía de 0 a 6 años · crianza respetuosa · basada en evidencia</p>
+    <h1>Crecer <span class="amp">con</span> respeto</h1>
+    <p class="lede">Qué hacen, qué necesitan y cómo acompañarlos en cada etapa, adaptado a vuestra familia. Con fuentes como la OMS, la AEP, la AAP, los CDC y el Center on the Developing Child de Harvard.</p>
+    <div class="hsearch">
+      <label for="qh">Buscar en la guía</label>
+      <div class="hs-field"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="qh" type="search" placeholder="Por ejemplo: muerde, siesta, pañal, celos" autocomplete="off"></div>
+      <ul class="res" id="qhRes" aria-live="polite"></ul>
+    </div>
+  </div>
+  <div id="homeFamily" class="sec"></div>
+  <div class="sec">
+    <h2 class="h3">¿Qué quieres consultar?</h2>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<!-- MI FAMILIA -->
+<section class="view" id="v-familia" data-view="familia" hidden>
+  <div class="vh">
+    <p class="eyebrow">Mi familia</p>
+    <h2>El perfil de vuestra familia</h2>
+    <p>Añade a tus hijos e hijas y, si esperáis un bebé, añádelo como «En camino». La guía marcará sus edades en las etapas y los gráficos, te recordará los cribados y adaptará apartados como Nuevo hermano, Emociones o Situaciones.</p>
+    <p class="small">Los datos solo se guardan en este navegador. No se envían a ningún sitio.</p>
+  </div>
+  <div class="exbar" id="edExample" hidden><span>Estás viendo una <b>familia de ejemplo</b>. Cambia los datos por los vuestros o quítala.</span><button type="button" class="btn-link" id="edExampleOff">Quitar el ejemplo</button></div>
+  <div class="panel ed">
+    <div class="field"><label for="famNombre">Nombre de la familia (opcional)</label><input id="famNombre" type="text" placeholder="Por ejemplo: Familia García" autocomplete="off"></div>
+    <div class="kids-ed" id="kidsEd"></div>
+    <div class="ed-actions">
+      <button type="button" class="btn" id="addKid">+ Añadir hijo o hija</button>
+      <button type="button" class="btn" id="addBaby">+ Añadir bebé en camino</button>
+      <button type="button" class="btn-link" id="loadEx" hidden>Probar con una familia de ejemplo</button>
+    </div>
+    <div class="ed-foot"><span class="small" id="saveState" aria-live="polite">Se guarda automáticamente.</span><button type="button" class="btn-link danger" id="resetFam">Borrar el perfil</button></div>
+  </div>
+  <div class="btns"><a class="btn primary" href="#inicio">Ver el resumen de la familia</a></div>
+</section>
+
+<!-- ETAPAS -->
+<section class="view" id="v-etapas" data-view="etapas" hidden>
+  <div class="stagebar">
+    <div class="chips" id="chips" role="group" aria-label="Etapas"></div>
+    <div class="ruler" id="ruler" aria-hidden="true"><div class="ruler-track"></div><div class="ruler-sel" id="rulerSel"></div></div>
+  </div>
+  <article id="stage" style="display:grid;gap:22px"></article>
+</section>
+
+<!-- PERIODOS SENSIBLES -->
+<section class="view" id="v-ventanas" data-view="ventanas" hidden>
+  <div class="vh">
+    <p class="eyebrow">Periodos sensibles</p>
+    <h2>Cuándo el cerebro está especialmente preparado</h2>
+    <p>Un periodo sensible es una etapa en la que la experiencia deja más huella. Solo en algunos casos la ventana «se cierra» (la visión binocular, los sonidos del idioma); en la mayoría, el aprendizaje continúa después, pero cuesta más. Toca una fila para ver qué significa y qué puedes hacer.</p>
+  </div>
+  <div class="panel sec">
+    <div class="legend"><span><i></i>Periodo de máxima sensibilidad</span><span><i class="l"></i>Continúa, con menos intensidad</span></div>
+    <div class="legend-k" id="kLegendG"></div>
+    <div id="gantt" style="overflow-x:auto"></div>
+  </div>
+  <div class="panel detail" id="fdetail"></div>
+  <div class="panel sec" data-idx="Ventanas motoras de la OMS (sentarse, gatear, caminar)">
+    <h3>Ventanas de los hitos motores (OMS)</h3>
+    <p class="prose" style="color:var(--ink2)">La OMS siguió a 816 niños sanos de Ghana, la India, Noruega, Omán y EE. UU. Cada barra va del percentil 1 al 99: todo ese intervalo es variación normal. Gatear no es obligatorio: un 4,3 % de los niños no gateó nunca y caminaron igualmente. <span class="cite">OMS, Martorell et al. 2006</span></p>
+    <div class="legend-k" id="kLegendW"></div>
+    <div id="who" style="overflow-x:auto"></div>
+  </div>
+</section>
+
+<!-- SUEÑO -->
+<section class="view" id="v-sueno" data-view="sueno" hidden>
+  <div class="vh">
+    <p class="eyebrow">Sueño</p>
+    <h2>Cuánto duermen, dónde y cómo acompañarlos</h2>
+    <p>Horas en 24 h, siestas incluidas. Son intervalos recomendados: dentro del intervalo, cada niño tiene sus necesidades.</p>
+  </div>
+  <div class="panel sec" data-idx="Horas de sueño recomendadas por edad">
+    <h3>Horas de sueño recomendadas</h3>
+    <div id="sleepChart" style="overflow-x:auto"></div>
+    <p class="srcline">OMS 2019 (0–4 años) y Academia Americana de Medicina del Sueño 2016, avalada por la AAP (4 meses–6 años). Hacer siesta es biológicamente normal hasta los 7 años.</p>
+  </div>
+  <div class="grid2">
+    <div class="panel sec" data-idx="Sueño seguro del bebé (AAP 2022)">
+      <h3>Sueño seguro el primer año</h3>
+      <ul class="list">
+        <li>Siempre <b>boca arriba</b>, en la siesta y por la noche.</li>
+        <li>Superficie <b>firme y plana</b>; las inclinadas más de 10° no son seguras.</li>
+        <li>Cuna despejada: sin almohadas, mantas sueltas, protectores, peluches ni colchones blandos encima.</li>
+        <li>En <b>vuestra habitación, pero en su propia cuna</b>, idealmente al menos los primeros 6 meses.</li>
+        <li>No lo dejes dormir habitualmente en la silla del coche, el carrito, el balancín o el fular, sobre todo antes de los 4 meses.</li>
+        <li>Deja de envolverlo cuando intente girarse (a menudo a los 3–4 meses).</li>
+        <li>Sin sobrecalentamiento ni gorro dentro de casa; saco de dormir en vez de manta.</li>
+        <li>Entorno sin humo, alcohol ni drogas. La leche materna reduce el riesgo.</li>
+      </ul>
+      <p class="srcline">AAP 2022, Sleep-Related Infant Deaths</p>
+    </div>
+    <div class="panel sec" data-idx="Colecho o compartir cama con el bebé">
+      <h3>Colecho (compartir cama)</h3>
+      <p>Las instituciones no coinciden del todo. La <b>AEP</b> dice que el lugar más seguro para un bebé de menos de 6 meses es su cuna, boca arriba, junto a la cama de los padres (reduce el riesgo de muerte súbita más de un 50 %). Reconoce que el colecho favorece la lactancia, pero <b>no lo recomienda</b> en estos casos:</p>
+      <ul class="list">
+        <li>Bebés de menos de 3 meses.</li>
+        <li>Prematuridad o bajo peso al nacer.</li>
+        <li>Padres que fuman o toman alcohol, drogas o fármacos sedantes.</li>
+        <li>Cansancio extremo, como el posparto inmediato.</li>
+        <li>Sofá, sillón, colchón de agua o superficies blandas.</li>
+        <li>Compartir cama con otros niños o con varias personas.</li>
+      </ul>
+      <p>La <b>AAP</b> no recomienda compartir cama en ninguna circunstancia; si le das el pecho en la cama, devuélvelo a su espacio al terminar.</p>
+      <p class="srcline">AEP, Comité de Lactancia y Grupo de Muerte Súbita (2014) · AAP 2022</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel sec" data-idx="Despertares nocturnos normales, dormir toda la noche">
+      <h3>Despertarse es normal</h3>
+      <p>En un estudio con 388 bebés, muchos no dormían «toda la noche» y no había ninguna diferencia en su desarrollo mental o motor a los 6, 12 ni 36 meses:</p>
+      <div class="bars" id="nightBars"></div>
+      <p class="small">% que <b>no</b> dormía seguidas las horas indicadas, según sus madres. Los que tomaban pecho se despertaban más a menudo. <span class="cite">Pennestri et al., Pediatrics 2018</span></p>
+    </div>
+    <div class="panel sec" data-idx="Llanto del bebé, curva del llanto, llanto PURPLE">
+      <h3>El llanto de los primeros meses</h3>
+      <p>El llanto aumenta desde las 2–3 semanas, tiene su <b>pico a las 6–8 semanas</b> y baja hacia los 3–4 meses. A menudo cuesta calmarlo y es más intenso por la tarde-noche. Es una fase normal, no un error vuestro.</p>
+      <ul class="list">
+        <li>Revisa hambre, pañal, calor o frío, cansancio.</li>
+        <li>Contacto, balanceo, paseo, sonido suave y constante.</li>
+        <li>Haced turnos. Si te desborda, déjalo en un lugar seguro y sal unos minutos.</li>
+        <li><b>No lo sacudas nunca.</b></li>
+      </ul>
+      <p class="srcline">Barr, periodo de llanto PURPLE; NHS Highland; CDC</p>
+    </div>
+  </div>
+  <div class="sec" data-idx="Métodos para dormir: acompañamiento, retrasar la hora, extinción gradual">
+    <h3>Formas de ayudarle a dormir</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Enfoque</th><th>En qué consiste</th><th>Qué dice la investigación</th><th>Encaje con la crianza respetuosa</th></tr></thead>
+      <tbody>
+        <tr><td>Acompañamiento respetuoso</td><td>Responder a los despertares y ayudarle a dormirse (pecho, brazos, presencia).</td><td>Los despertares son normales el primer año y no se asocian a peor desarrollo.</td><td>Pleno. El coste es el cansancio de la familia: hay que repartir las noches.</td></tr>
+        <tr><td>Ajustar la hora de dormir</td><td>Acostarlo cuando tiene sueño de verdad y adelantar la hora poco a poco.</td><td>Ensayo con 43 bebés de 6–16 meses: se dormían mucho antes, sin llanto programado.</td><td>Alto. La clínica que hizo el estudio lo recomienda como primera opción.</td></tr>
+        <tr><td>Extinción gradual</td><td>Dejarlo en la cuna y entrar a consolarlo a intervalos cada vez más largos.</td><td>Menos despertares; sin diferencias en cortisol, vínculo ni conducta al cabo de 1 año ni a los 6 años.</td><td>Discutido: muchos enfoques respetuosos lo descartan porque implica llanto sin respuesta inmediata.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="srcline">Gradisar et al., Pediatrics 2016 · Price et al., Pediatrics 2012 · Pennestri et al. 2018</p>
+  </div>
+  <div class="grid2">
+    <div class="panel sec" data-idx="Terrores nocturnos y pesadillas">
+      <h3>¿Terrores nocturnos o pesadillas?</h3>
+      <div class="tbl" style="border:0"><table style="min-width:0">
+        <thead><tr><th></th><th>Terror nocturno</th><th>Pesadilla</th></tr></thead>
+        <tbody>
+          <tr><td>Cuándo</td><td>Primer tercio de la noche (1–3 h después de dormirse)</td><td>Segunda mitad de la noche</td></tr>
+          <tr><td>Sueño</td><td>Sueño profundo (no REM)</td><td>Sueño REM (soñando)</td></tr>
+          <tr><td>Cómo está</td><td>Grita, ojos abiertos, no te reconoce</td><td>Se despierta asustado y busca consuelo</td></tr>
+          <tr><td>Al día siguiente</td><td>No lo recuerda</td><td>Lo recuerda</td></tr>
+          <tr><td>Edad</td><td>De 4 a 12 años, pico a los 5–7 (también en más pequeños)</td><td>Desde los 3 años, pico a los 6–10</td></tr>
+          <tr><td>Qué hacer</td><td>No lo despiertes ni lo sujetes; vigila que no se haga daño y espera</td><td>Consuélalo, calma y luz tenue; hablad de ello de día</td></tr>
+        </tbody>
+      </table></div>
+      <p class="srcline">Leung et al. 2021 (revisión); Michigan Medicine. Dormir poco aumenta el riesgo.</p>
+    </div>
+    <div class="panel sec" data-idx="Rutina para ir a dormir">
+      <h3>Rutina para ir a dormir</h3>
+      <ul class="list">
+        <li>El mismo orden cada noche: cena, baño o aseo, pijama, dientes, 1 o 2 cuentos, luz baja.</li>
+        <li>Horarios regulares para acostarse y levantarse, también el fin de semana.</li>
+        <li>Ninguna pantalla 1–2 horas antes de dormir y ninguna en la habitación.</li>
+        <li>Mucho movimiento y luz natural durante el día.</li>
+        <li>Por la noche, intervenciones cortas y «aburridas»: poca luz, pocas palabras.</li>
+      </ul>
+      <p class="srcline">CDC Learn the Signs. Act Early (consejos por edades); OMS 2019</p>
+    </div>
+  </div>
+</section>
+
+<!-- EMOCIONES -->
+<section class="view" id="v-emociones" data-view="emociones" hidden>
+  <div class="vh">
+    <p class="eyebrow">Emociones y rabietas</p>
+    <p class="thesis">Una rabieta no es un desafío a tu autoridad. Es un cerebro que todavía no puede frenar.</p>
+  </div>
+  <div id="emoFam"></div>
+  <div class="grid2">
+    <div class="prose" data-idx="Por qué pasan las rabietas, cerebro, corteza prefrontal">
+      <p>Las zonas del cerebro que detectan la amenaza y disparan la emoción funcionan desde el nacimiento. La corteza prefrontal, que frena los impulsos, planifica y cambia de plan, es de las últimas en madurar: las funciones ejecutivas crecen de forma espectacular entre los <b>3 y los 5 años</b> y siguen hasta la edad adulta. <span class="cite">Harvard, Center on the Developing Child</span></p>
+      <p>Por eso, entre el año y medio y los cuatro años, cuando el niño quiere decidirlo todo pero aún no tiene palabras ni freno, choca a menudo con los límites. Es una etapa, no un defecto de carácter ni de crianza.</p>
+      <p>El cansancio, el hambre, el exceso de estímulos o un cambio de rutina las hacen más probables.</p>
+    </div>
+    <div class="panel sec" data-idx="Cuántos niños tienen rabietas por edad">
+      <h3>Niños que tienen rabietas</h3>
+      <div class="bars" id="tantrumBars"></div>
+      <div class="stat"><b>3 min</b><span>duración mediana; 3 de cada 4 duran entre 1,5 y 5 min</span></div>
+      <p class="small">Potegal y Davidson 2003. Con la edad son menos frecuentes pero algo más largas (van den Akker et al. 2022, 861 niños).</p>
+    </div>
+  </div>
+  <div class="prose" data-idx="Cómo es una rabieta por dentro: rabia y tristeza">
+    <p>La rabia sube de golpe al principio y después baja; la tristeza la acompaña durante toda la rabieta. Hacer preguntas o razonar en el momento de máxima rabia puede alargarla, porque el niño ya está desbordado. Después, muchos niños buscan el contacto del adulto. <span class="cite">Potegal, Green y Davidson</span></p>
+  </div>
+  <div class="seq" data-idx="Antes, durante y después de una rabieta">
+    <div class="step"><h3>Antes</h3><ul>
+      <li>Cubre lo básico: comida, sueño, movimiento. Evita encadenar recados cuando está cansado.</li>
+      <li>Anticipa las transiciones: «Dos bajadas más por el tobogán y nos vamos».</li>
+      <li>Ofrece opciones reales entre dos cosas aceptables.</li>
+      <li>Pocos límites, claros y siempre iguales: así son previsibles.</li>
+      <li>Tiempo de conexión cada día, sin pantallas, haciendo lo que él elige.</li>
+    </ul></div>
+    <div class="step"><h3>Durante</h3><ul>
+      <li>Primero la seguridad: que no se haga daño ni lo haga. Aparta objetos.</li>
+      <li>Cálmate tú primero: respira, agáchate a su altura.</li>
+      <li>Pocas palabras. En el pico, no expliques ni preguntes.</li>
+      <li>Pon nombre a la emoción en una frase: «Estás muy enfadado».</li>
+      <li>Mantén el límite sin sermón: el no sigue siendo no.</li>
+      <li>Quédate disponible. Si quiere espacio, respétalo cerca.</li>
+      <li>Es válido dejar que pase sin hacer nada más, si es seguro.</li>
+    </ul></div>
+    <div class="step"><h3>Después</h3><ul>
+      <li>Reconecta: abrazo, mirada, «ya ha pasado».</li>
+      <li>Explica lo que ha pasado en dos o tres frases sencillas.</li>
+      <li>Practicad alternativas para la próxima vez: respirar hondo, abrazar el peluche, ir al rincón tranquilo.</li>
+      <li>Repara si hace falta (recoger, consolar al otro), sin forzar un «perdón» vacío.</li>
+      <li>Si tú has gritado, repara también: «He gritado. No estaba bien. Lo siento».</li>
+    </ul></div>
+  </div>
+  <div class="grid2">
+    <div class="sec" data-idx="Frases útiles durante una rabieta">
+      <h3>Frases que ayudan</h3>
+      <div class="quotes">
+        <p class="quote">Estás muy enfadado porque querías quedarte. Nos vamos igualmente. Te acompaño.</p>
+        <p class="quote">No te dejo pegar. Puedes patear el suelo o apretar el cojín.</p>
+        <p class="quote">Llora todo lo que necesites. Estoy aquí.</p>
+        <p class="quote">¿Quieres un abrazo o prefieres que espere a tu lado?</p>
+        <p class="quote">Cuando estés más tranquilo, lo arreglamos juntos.</p>
+        <p class="quote">Era muy difícil, ¿verdad? Lo has conseguido.</p>
+      </div>
+    </div>
+    <div class="panel sec" data-idx="Qué evitar en una rabieta">
+      <h3>Qué evitar</h3>
+      <ul class="list avoid">
+        <li>Pegar, tirar del brazo o sacudir. Aumenta la agresividad y no enseña autocontrol <span class="cite">(AAP 2018)</span>.</li>
+        <li>Gritar, humillar o ridiculizar («Pareces un bebé»): eleva las hormonas del estrés.</li>
+        <li>Amenazas que no cumplirás («Me voy sin ti»).</li>
+        <li>El sermón en pleno pico.</li>
+        <li>Tener que comprar la calma con premios cada vez.</li>
+        <li>Retirar el afecto o dejarlo solo cuando te necesita. Ignorar la conducta no es lo mismo que ignorar al niño.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="consulta" data-idx="Cuándo consultar por las rabietas">
+    <h3>Consulta con pediatría si las rabietas…</h3>
+    <ul>
+      <li>incluyen <b>autolesiones</b> (golpes en la cabeza, morderse, arañarse hasta sangrar), aunque sean pocas;</li>
+      <li>tienen <b>agresividad</b> hacia personas u objetos la mayoría de las veces;</li>
+      <li>duran a menudo <b>más de 25 minutos</b>;</li>
+      <li>ocurren <b>más de 5 veces al día</b> varios días seguidos;</li>
+      <li>no puede calmarse ni solo ni con ayuda, o solo con premios.</li>
+    </ul>
+    <p class="srcline">Belden, Thomson y Luby, Journal of Pediatrics 2008 (279 niños de 3–6 años)</p>
+  </div>
+</section>
+
+<!-- SITUACIONES -->
+<section class="view" id="v-situaciones" data-view="situaciones" hidden>
+  <div class="vh">
+    <p class="eyebrow">Situaciones del día a día</p>
+    <h2>Qué pasa y qué puedes hacer</h2>
+    <p>Por qué pasa, qué probar y una frase para decir. Con el perfil de familia, «Para mi familia» muestra solo lo que encaja con vuestras edades.</p>
+  </div>
+  <div class="filters" id="sitFilters" role="group" aria-label="Filtrar"></div>
+  <div class="cards" id="sits"></div>
+</section>
+
+<!-- CRIANZA RESPETUOSA -->
+<section class="view" id="v-respeto" data-view="respeto" hidden>
+  <div class="vh">
+    <p class="eyebrow">Crianza respetuosa</p>
+    <h2>Calidez y límites, a la vez</h2>
+    <p>La investigación llama «democrático» o «autoritativo» al estilo que combina mucha calidez con límites claros. Es el que más se asocia a buenos resultados. El permisivo (mucho afecto, pocos límites) y el autoritario (muchos límites, poca calidez) se asocian a peores resultados. Un metaanálisis de 1.435 estudios lo confirma <span class="cite">(Pinquart 2017)</span>. Crianza respetuosa no significa crianza sin límites.</p>
+  </div>
+  <div class="princ" id="princ"></div>
+  <div class="sec" data-idx="Mitos sobre la crianza">
+    <h3>Mitos habituales</h3>
+    <div class="myths" id="myths"></div>
+  </div>
+  <div class="grid2">
+    <div class="panel sec" data-idx="Pantallas: recomendaciones de la AEP y la OMS por edades">
+      <h3>Pantallas</h3>
+      <div class="tbl" style="border:0"><table style="min-width:0">
+        <thead><tr><th>Edad</th><th>AEP 2024</th><th>OMS 2019</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0–1 año</td><td>Ninguna pantalla</td><td>No recomendadas</td></tr>
+          <tr><td class="num">1 año</td><td>Ninguna pantalla</td><td>No recomendadas</td></tr>
+          <tr><td class="num">2–4 años</td><td>Ninguna pantalla</td><td>Máximo 1 h; cuanto menos, mejor</td></tr>
+          <tr><td class="num">5–6 años</td><td>Ninguna pantalla</td><td>—</td></tr>
+          <tr><td class="num">7–12 años</td><td>Máximo 1 h al día</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <p>La AEP dice que antes de los 6 años no hay un tiempo seguro. Excepción: una videollamada, un cuento o una canción, siempre con un adulto. Usar el móvil para calmar o premiar a niños de 1 a 4 años hace que acaben necesitándolo para calmarse.</p>
+      <p class="srcline">AEP, Plan Digital Familiar (diciembre de 2024) · OMS 2019 · Kuhl et al. 2003</p>
+    </div>
+    <div class="panel sec" data-idx="Movimiento y actividad física por edades (OMS)">
+      <h3>Movimiento cada día</h3>
+      <dl style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0">
+        <dt class="num" style="font-weight:700">0–1 año</dt><dd style="margin:0">Juego en el suelo varias veces al día. Si aún no se desplaza, al menos 30 min boca abajo repartidos, despierto y vigilado.</dd>
+        <dt class="num" style="font-weight:700">1–2 años</dt><dd style="margin:0">Al menos 180 min de actividad de cualquier intensidad.</dd>
+        <dt class="num" style="font-weight:700">3–4 años</dt><dd style="margin:0">Al menos 180 min, de los cuales 60 de juego intenso (que le haga resoplar).</dd>
+        <dt style="font-weight:700">Todas</dt><dd style="margin:0">No más de 1 hora seguida sujeto (carrito, trona, sillita). Cuando esté quieto, mejor leer y contar cuentos juntos.</dd>
+      </dl>
+      <p>El enfoque Pikler va más allá: no poner nunca al bebé en una postura que no puede alcanzar solo y dejarle moverse libremente en un espacio seguro. Coincide con la OMS en lo que más importa: mucho suelo y poco tiempo sujeto.</p>
+      <p class="srcline">OMS 2019 · Pikler (WAIMH Perspectives)</p>
+    </div>
+  </div>
+</section>
+
+<!-- NUEVO HERMANO -->
+<section class="view" id="v-hermano" data-view="hermano" hidden>
+  <div class="vh">
+    <p class="eyebrow">Nuevo hermano</p>
+    <h2>Cuando llega un hermano</h2>
+    <p>Para el hijo mayor es uno de los cambios más grandes de su vida: de golpe, comparte a las personas que más quiere. La investigación no encuentra una crisis universal. Hay niños que apenas cambian y otros que lo pasan mal una temporada. Los celos son tan habituales que, según la AEP, lo que podría sorprender es que no aparecieran. <span class="cite">Volling 2012 · AEP</span></p>
+  </div>
+  <div id="sibFam"></div>
+  <div class="sec" data-idx="Qué puede pasar cuando llega un hermano: celos, regresión, apego, preferencia por un progenitor">
+    <h3>Qué puede pasar</h3>
+    <div class="princ">
+      <div class="pr"><h3>Celos hacia el bebé</h3><p>Pegar, pellizcar, empujar o morder, a menudo cuando nadie mira. El mismo día puede pasar de protegerlo a hacerle daño.</p><p class="ev">AEP (En Familia)</p></div>
+      <div class="pr"><h3>Enfado con la madre</h3><p>Desobediencia, mal humor, frases que duelen («Ya no te quiero»). Es el cambio que más se repite en los estudios: menos afecto y respuesta hacia la madre las primeras semanas.</p><p class="ev">Volling 2012, revisión de 30 estudios · AEP</p></div>
+      <div class="pr"><h3>Volver a ser bebé</h3><p>Hablar como un bebé, pedir el biberón o el chupete, querer que lo vistan o le den de comer, escapes de pipí (más frecuentes hacia los 2 años).</p><p class="ev">AAP · AEP · Stewart et al., citado en Volling 2012</p></div>
+      <div class="pr"><h3>Más apego</h3><p>No quiere separarse de la madre, la vigila, llora en las despedidas. Los más pequeños son los que más se aferran.</p><p class="ev">Dunn et al., citado en Volling 2012 · AEP</p></div>
+      <div class="pr"><h3>Preferencia por uno de los padres</h3><p>«Ahora todo lo tiene que hacer mamá», o al revés: «Solo papá». Preferir a un progenitor es típico del desarrollo y suele ser una fase. Con un bebé en casa puede hacerse más intenso.</p><p class="ev">Advocate Health Care (pediatría) · Volling 2012</p></div>
+      <div class="pr"><h3>Sueño, comida y tics</h3><p>Puede costarle más dormirse o despertarse más, comer peor o tener algún tic nervioso. La evidencia sobre el sueño es limitada.</p><p class="ev">AEP · Field y Reite, citado en Volling 2012</p></div>
+      <div class="pr"><h3>También hay cosas buenas</h3><p>Algunos estudios encuentran que muchos niños ganan autonomía para comer y vestirse. En un estudio japonés, casi la mitad (46,8 %) apenas cambió su relación con la madre.</p><p class="ev">Volling 2012 · Kojima et al. 2005</p></div>
+    </div>
+    <p class="small">La rivalidad a menudo se intensifica unos meses después del nacimiento, cuando el niño entiende que el bebé se queda <span class="cite">(HealthLinkBC)</span>. También es habitual que vuelva cuando el pequeño empieza a gatear y a cogerle sus cosas.</p>
+  </div>
+  <div class="seq" id="sibSteps" data-idx="Preparar al hijo mayor para el hermano: antes del parto, primeros días, meses siguientes">
+    <div class="step" data-ph="antes"><h3>Antes del parto</h3><ul>
+      <li>Explícaselo con calma y de forma concreta. Leed cuentos de hermanos y usad palabras como «hermana» o «hermano».</li>
+      <li>Mirad sus fotos de cuando era bebé. Un muñeco para «cuidar» ayuda a ensayar.</li>
+      <li>Sé sincera o sincero: el bebé llorará, dormirá mucho y tardará en poder jugar.</li>
+      <li>Haz los cambios grandes (pañal, cama nueva, escuela infantil) meses antes, o espera a que el bebé esté instalado.</li>
+      <li>Explícale quién le cuidará durante el parto. Mejor que se quede en casa con alguien conocido.</li>
+      <li>Nada de chantajes («Si te portas mal, el bebé…») y vigila lo que dicen familiares y amigos («Se acabó ser el rey de la casa»).</li>
+      <li>No dramatices el parto: ni dolor, ni sangre, ni operaciones.</li>
+    </ul></div>
+    <div class="step" data-ph="primeros"><h3>Los primeros días</h3><ul>
+      <li>Que visite el hospital pronto y tenga un rato a solas con la madre y el bebé.</li>
+      <li>Que pueda ver y tocar al bebé, contigo al lado.</li>
+      <li>Pide a las visitas que le saluden primero a él. Un pequeño detalle está bien; evita compensarlo con regalos constantes.</li>
+      <li>Déjale ayudar si quiere, como un juego: traer un pañal, elegir la ropa, empujar el carrito. Sin reproches si se equivoca.</li>
+      <li>Cuando alimentes al bebé, invítale a sentarse pegado a ti con un cuento.</li>
+      <li>Ningún otro cambio en su vida estos días.</li>
+    </ul></div>
+    <div class="step" data-ph="meses"><h3>Semanas y meses siguientes</h3><ul>
+      <li>Tiempo especial cada día con cada progenitor, aunque sean unos minutos, haciendo lo que él elija.</li>
+      <li>Háblale del bebé como persona: «Mira cómo te busca con los ojos. Le gustas».</li>
+      <li>Explícale que a veces el bebé necesita que lo atiendas primero, y que a veces le toca a él.</li>
+      <li>Avísale de que la gente mirará mucho al bebé y que eso no significa que le quieran menos a él.</li>
+      <li>Abuelos, tíos y el otro progenitor: salidas y ratos exclusivos con el mayor.</li>
+      <li>No los compares. Justo no significa igual: cada uno recibe lo que necesita.</li>
+    </ul></div>
+  </div>
+  <p class="srcline">AAP (HealthyChildren) · AEP (En Familia) · HealthLinkBC</p>
+  <div class="sec">
+    <h3>Si pasa…</h3>
+    <div class="cards">
+      <article class="sit" data-idx="Celos del hermano mayor: qué hacer"><p class="age">Celos y enfado</p><h3>Tiene celos del bebé</h3>
+        <p class="why">Siente que pierde la exclusividad. La emoción es legítima; lo que hay que guiar es lo que hace con ella.</p>
+        <ul><li>Acepta el sentimiento y limita la conducta.</li><li>Ponle nombre: «Estás enfadado porque el bebé me ocupa mucho».</li><li>Dale formas de expresarlo: dibujarlo, contárselo a un muñeco, golpear un cojín.</li><li>No conviertas las escenas de celos en el momento de más atención. Tu atención plena, mejor cuando está tranquilo, en el tiempo especial.</li><li>Leed cuentos sobre hermanos y celos para hablar de ello de día.</li></ul>
+        <p class="say"><b>Puedes decir</b>A veces te gustaría que el bebé no estuviera. Es normal sentirlo. Te quiero igual que antes.</p></article>
+      <article class="sit" data-idx="El hermano mayor pega o hace daño al bebé"><p class="age">Agresiones</p><h3>Hace daño al bebé</h3>
+        <p class="why">Puede ser enfado, curiosidad o que no mide la fuerza. Pasa sobre todo cuando el bebé está solo.</p>
+        <ul><li>Los primeros meses, no los dejes solos juntos.</li><li>Detén la mano con calma y atiende primero al bebé, sin humillar al mayor.</li><li>Enséñale a tocarlo: «Así, con la mano abierta, suave», y celébralo cuando lo hace.</li><li>Dale palabras para el enfado y una alternativa física.</li><li>Explícale cómo se siente el bebé: «Llora porque le ha dolido». En un estudio con 208 familias, cuando los padres explicaban los efectos en el bebé, los mayores entendían mejor a los demás.</li></ul>
+        <p class="say"><b>Puedes decir</b>No te dejo hacerle daño. Puedes estar enfadado. Ven, te enseño cómo le gusta que lo acaricien.</p></article>
+      <article class="sit" data-idx="Regresión: el mayor vuelve a ser bebé, biberón, chupete, pipí"><p class="age">Regresión</p><h3>Vuelve a hacer de bebé</h3>
+        <p class="why">Ve que el bebé recibe mucha atención y prueba si a él también le cuidarán así. Suele ser temporal.</p>
+        <ul><li>No le digas que ya es mayor ni te rías.</li><li>Jugad a que es un bebé un rato: acúnalo, cántale como al pequeño.</li><li>Destaca lo que hace de mayor sin comparar: «Me has ayudado mucho a llevar la bolsa».</li><li>Hábitos que ya había dejado (biberón, chupete): la AEP aconseja un «no» tranquilo y firme; la AAP, no reñirle. En ambos casos, sin humillar.</li><li>Escapes de pipí: sin reproches. Si aún no había terminado de dejar el pañal, mejor aplazarlo.</li></ul>
+        <p class="say"><b>Puedes decir</b>¿Quieres que hoy te acune como al bebé? Ven. Después me ayudas a hacer la cena, como hacen los mayores.</p></article>
+      <article class="sit" data-idx="Ahora todo lo tiene que hacer mamá: preferencia por un progenitor"><p class="age">Preferencia por un progenitor</p><h3>«Ahora todo lo tiene que hacer mamá»</h3>
+        <p class="why">La madre está muy ocupada con el bebé, a menudo dando el pecho, y el mayor quiere asegurarse de que sigue siendo suya. Preferir a uno de los padres es típico y suele pasar.</p>
+        <ul><li><b>Madre:</b> resérvale un momento fijo que sea solo vuestro (el cuento, el baño) y cúmplelo.</li><li><b>Madre:</b> cuando no puedas, valida y explica quién lo hará ahora y cuándo irás tú.</li><li><b>El otro progenitor:</b> no lo tomes como un rechazo personal. Ofrécete sin forzar y crea rituales propios y divertidos: un desayuno especial, el parque, una canción.</li><li><b>Los dos:</b> pasad tareas al otro progenitor poco a poco y con calma, aceptando que protestará una temporada.</li><li><b>Los dos:</b> no lo discutáis delante de él; acordad un plan.</li></ul>
+        <p class="say"><b>Puedes decir</b>Querías que te lo hiciera yo. Ahora estoy dando el pecho al bebé. Papá te pone el pijama y yo voy a darte el beso de buenas noches.</p></article>
+      <article class="sit" data-idx="No quiero a mamá: el mayor rechaza a la madre"><p class="age">Preferencia por un progenitor</p><h3>«No quiero a mamá»</h3>
+        <p class="why">También es habitual: puede estar enfadado con la madre por la nueva situación. En los estudios, los mayores muestran menos afecto a la madre y hablan más con el otro progenitor las primeras semanas.</p>
+        <ul><li>No lo fuerces ni te muestres herida delante de él.</li><li>Sigue ofreciéndote, sin insistir: «Cuando quieras, aquí estoy».</li><li>Busca ratos a solas con él mientras el otro progenitor cuida al bebé.</li><li>Pon palabras al enfado: «Quizá estás enfadado porque ahora estoy mucho con el bebé».</li></ul>
+        <p class="say"><b>Puedes decir</b>De acuerdo, hoy te baña papá. Cuando quieras un abrazo mío, lo tienes.</p></article>
+      <article class="sit" data-idx="Frases que duelen: devuélvelo al hospital, no lo quiero"><p class="age">Palabras duras</p><h3>«Devuélvelo al hospital»</h3>
+        <p class="why">Es su forma de decir que la situación le cuesta. No significa que no vaya a querer a su hermano.</p>
+        <ul><li>No le riñas ni le obligues a decir que lo quiere.</li><li>Pon palabras a lo que hay detrás: cansancio, enfado, añoranza de cómo era antes.</li><li>Comparte tu lado difícil, con medida: «A mí también me cansa cuando llora tanto por la noche».</li></ul>
+        <p class="say"><b>Puedes decir</b>Hay momentos en que te gustaría que volviera al hospital. Lo entiendo. El bebé se queda, y tú y yo seguimos teniendo nuestros ratos.</p></article>
+      <article class="sit" data-idx="Cuando el hermano pequeño crece y coge los juguetes del mayor"><p class="age">Cuando el pequeño se mueve</p><h3>Le coge y le estropea el juego</h3>
+        <p class="why">Cuando el pequeño empieza a gatear lo toca todo, y el mayor necesita proteger lo que hace.</p>
+        <ul><li>Un espacio o una estantería alta para los juguetes y construcciones del mayor.</li><li>Normas claras para los dos: no pegar, no romper el juego del otro.</li><li>Haz de entrenador, no de juez: separa si hace falta, escucha a todos y ayúdales a buscar soluciones.</li><li>Enseña habilidades concretas: invitar a jugar, decir que no con amabilidad, entender qué siente el otro, calmarse y negociar. Un programa que las enseña a hermanos de 4 a 8 años consiguió más cariño y menos rivalidad.</li></ul>
+        <p class="say"><b>Puedes decir</b>La torre es tuya y tu hermano todavía no lo entiende. Construyámosla aquí arriba, donde no llega.</p></article>
+    </div>
+    <p class="srcline">AEP · AAP · Volling 2012 · Advocate Health Care · HealthLinkBC · Kennedy y Kramer 2008 · Volling Lab (208 familias)</p>
+  </div>
+  <div class="sec" data-idx="Nuevo hermano según la edad del mayor">
+    <h3>Según la edad del mayor</h3>
+    <div class="tbl"><table id="sibAgeTbl">
+      <thead><tr><th>Edad del mayor</th><th>Qué suele pasar</th><th>Qué ayuda</th></tr></thead>
+      <tbody>
+        <tr data-from="0" data-to="24"><td class="num">Menos de 2 años</td><td>Entiende poco qué significa. Se aferra más y se nota en las despedidas y en el sueño.</td><td>Rutinas estables, pocas palabras, mucho contacto. Abuelos y el otro progenitor muy presentes.</td></tr>
+        <tr data-from="24" data-to="36"><td class="num">2–3 años</td><td>Más rabietas y regresiones; los escapes de pipí son más frecuentes a esta edad.</td><td>No empezar a quitar el pañal ni cambiar de cama cerca del parto. Juego de hacer de bebé. Tiempo especial diario.</td></tr>
+        <tr data-from="36" data-to="200"><td class="num">3–6 años</td><td>Entiende más y puede sentirse más desplazado. Lo dice con palabras: «No lo quiero».</td><td>Hablar de los sentimientos, encargos de verdad, cuentos, proteger su espacio y su juego.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">En un estudio, los niños de más de 2 años mostraron una bajada mayor de la seguridad del vínculo que los más pequeños. Los efectos de la edad no son del todo sólidos. <span class="cite">Teti et al., citado en Volling 2012</span></p>
+  </div>
+  <div class="consulta" data-idx="Cuándo consultar por los celos del hermano">
+    <h3>Consulta con pediatría si…</h3>
+    <ul>
+      <li>la hostilidad hacia el bebé es intensa o hay riesgo real de que le haga daño;</li>
+      <li>hay cambios de carácter que no mejoran: se aísla, habla muy poco, está triste la mayor parte del tiempo;</li>
+      <li>las regresiones, los problemas de sueño o de comida, o los tics continúan al cabo de unos meses;</li>
+      <li>vosotros estáis agotados o tristes la mayor parte del día. Pedir ayuda también es cuidarle.</li>
+    </ul>
+    <p class="srcline">AEP (En Familia) · Volling 2012</p>
+  </div>
+</section>
+
+<!-- ALERTA -->
+<section class="view" id="v-alerta" data-view="alerta" hidden>
+  <div class="vh">
+    <p class="eyebrow">Señales de alerta</p>
+    <h2>Cuándo vale la pena consultar</h2>
+    <p>Los hitos de los CDC son lo que hacen 3 de cada 4 niños a cada edad: no cumplir uno no es un diagnóstico, pero es motivo para hablarlo con pediatría. Tu preocupación también cuenta, aunque cumpla la lista. Consultar pronto siempre ayuda.</p>
+  </div>
+  <div id="alertFam"></div>
+  <div class="alertgrid">
+    <div class="al urgent" data-idx="Urgencias del bebé: fiebre, llanto débil">
+      <h3>Llama o ve a urgencias</h3>
+      <ul>
+        <li>Fiebre de <b>38 °C o más</b> en un bebé de menos de 3 meses (39 °C entre los 3 y los 6 meses).</li>
+        <li>Llanto débil, agudo y continuo, o un llanto distinto del habitual.</li>
+        <li>Está flojo, sin tono, cuando lo coges.</li>
+        <li>No come o no moja el pañal como siempre.</li>
+      </ul>
+      <p class="small">Emergencias: <b class="num">112</b> · Consultas de salud en Cataluña: <b class="num">061</b> (Salut Respon). <span class="cite">NHS Highland</span></p>
+    </div>
+    <div class="al" data-idx="Señales de alerta a cualquier edad: pérdida de habilidades">
+      <h3>A cualquier edad</h3>
+      <ul>
+        <li><b>Pierde habilidades</b> que ya tenía: palabras, gestos, interés por las personas, movimientos.</li>
+        <li>No reacciona a los sonidos o no sigue las cosas con la mirada.</li>
+        <li>Un ojo se desvía, o se acerca mucho para mirar.</li>
+        <li>No alcanza varios hitos de su edad (consulta cada etapa).</li>
+      </ul>
+      <p class="small">Cribado del desarrollo recomendado a los 9, 18 y 30 meses, y de autismo a los 18 y 24 meses (AAP).</p>
+    </div>
+    <div class="al" data-idx="Señales de alerta de autismo por edades (AEP)">
+      <h3>Comunicación y relación (posibles signos de TEA)</h3>
+      <dl id="teaDl">
+        <dt data-from="10" data-to="15">12 m</dt><dd>No balbucea. No hace gestos para comunicarse (señalar, decir adiós con la mano).</dd>
+        <dt data-from="12" data-to="18">12–18 m</dt><dd>No responde a su nombre. No mira hacia donde señalas. No señala para pedir ni te enseña objetos.</dd>
+        <dt data-from="17" data-to="20">18 m</dt><dd>No dice palabras sencillas.</dd>
+        <dt data-from="18" data-to="24">18–24 m</dt><dd>No imita gestos. Juego repetitivo (alinear, abrir y cerrar puertas). No hace juego simbólico. Poco interés por otros niños.</dd>
+        <dt data-from="23" data-to="30">24 m</dt><dd>No dice frases espontáneas de dos palabras (no repetidas).</dd>
+      </dl>
+      <p class="small">Un signo aislado no significa autismo. El cuestionario M-CHAT-R se hace entre los 16 y los 30 meses. <span class="cite">AEP (En Familia), AEPap, Autismo España</span></p>
+    </div>
+    <div class="al" data-idx="Motricidad: cuándo consultar si no se sienta o no camina">
+      <h3>Movimiento</h3>
+      <ul id="motorAl">
+        <li data-from="8" data-to="12">No se sienta sin apoyo hacia los 9–10 meses (el 99 % lo hace antes de los 9,2).</li>
+        <li data-from="15" data-to="22">No camina solo a los 18 meses (el 99 % lo hace antes de los 17,6).</li>
+        <li>Usa mucho más un lado del cuerpo que el otro.</li>
+        <li>Rigidez o, al contrario, muy poco tono muscular.</li>
+      </ul>
+      <p class="small">Ventanas de la OMS 2006</p>
+    </div>
+    <div class="al" data-idx="Rabietas preocupantes">
+      <h3>Rabietas</h3>
+      <ul>
+        <li>Autolesiones, aunque sean pocas.</li>
+        <li>Agresividad en la mayoría de rabietas.</li>
+        <li>A menudo más de 25 minutos, o más de 5 al día varios días.</li>
+        <li>No se puede calmar, ni con ayuda.</li>
+      </ul>
+      <p class="small">Belden et al. 2008</p>
+    </div>
+    <div class="al" data-idx="Adónde ir: centro de salud, Créixer amb Salut, atención temprana CDIAP">
+      <h3>Adónde ir</h3>
+      <ul>
+        <li><b>Pediatría y enfermería del centro de salud (CAP)</b>: las visitas del programa Créixer amb Salut (0–14 años) incluyen el seguimiento del desarrollo. Lleva tus observaciones apuntadas.</li>
+        <li><b>Atención temprana</b> (en Cataluña, los CDIAP, de 0 a 6 años): servicio público y gratuito, normalmente a través de pediatría.</li>
+        <li><b>Escuela infantil o escuela</b>: las educadoras ven al niño con otros niños; compartid información.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FUENTES -->
+<section class="view" id="v-fuentes" data-view="fuentes" hidden>
+  <div class="vh">
+    <p class="eyebrow">Fuentes</p>
+    <h2>De dónde sale cada dato</h2>
+    <p>Organismos de salud, consensos de expertos y estudios revisados. Cuando las fuentes no coinciden (colecho, métodos de sueño, biberón en las regresiones), la guía lo dice. Información revisada en octubre de 2026.</p>
+  </div>
+  <div class="srcs" id="srcs"></div>
+</section>
+
+<footer><div class="view" style="padding-block:0">Guía divulgativa para familias. No sustituye la valoración de pediatría ni de enfermería. Las edades son orientativas: cada niño tiene su ritmo.</div></footer>
+</main>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Navegación principal"></nav>
+
+<div class="sov" id="sov" hidden>
+  <div class="sov-panel" role="dialog" aria-modal="true" aria-label="Buscar en la guía">
+    <div class="sbox"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="q" type="search" placeholder="Busca: muerde, siesta, pañal, celos, pantallas…" autocomplete="off" aria-label="Texto de la búsqueda"><button type="button" class="sclose" id="sclose">Cerrar</button></div>
+    <div class="sres-wrap"><ul class="res" id="qRes" aria-live="polite"></ul></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===================== ICONOS Y NAVEGACIÓN ===================== */
+var ICON={
+ inicio:"<path d='M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z'/>",
+ familia:"<circle cx='8' cy='7.5' r='3'/><circle cx='17' cy='9.5' r='2.3'/><path d='M2.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5'/><path d='M14 15.6c.9-.7 1.9-1 3-1 2.5 0 4.5 1.8 4.5 4.6'/>",
+ etapas:"<path d='M3 20.5h18'/><path d='M5 20.5v-5h4v5M10 20.5v-9h4v9M15 20.5v-13h4v13'/>",
+ ventanas:"<rect x='3.5' y='3.5' width='17' height='17' rx='2'/><path d='M12 3.5v17M3.5 12h17'/>",
+ sueno:"<path d='M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z'/>",
+ emociones:"<path d='M7 17.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.6a3.9 3.9 0 0 1-.5 7.9'/><path d='m12.5 12.5-2 3.5h3l-2 3.5'/>",
+ situaciones:"<path d='M4 5.5h16v10H10l-4.5 3.5v-3.5H4z'/><path d='M8 9.5h8M8 12.5h5'/>",
+ respeto:"<path d='M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z'/>",
+ hermano:"<circle cx='8' cy='6' r='2.6'/><path d='M4 21v-6.5a4 4 0 0 1 8 0V21'/><circle cx='17.5' cy='11' r='2'/><path d='M14.5 21v-3.5a3 3 0 0 1 6 0V21'/>",
+ alerta:"<path d='M12 3.5 2.5 20h19z'/><path d='M12 10v4.5M12 17.2v.1'/>",
+ fuentes:"<path d='M4.5 4.5A1.5 1.5 0 0 1 6 3h13.5v15H6a1.5 1.5 0 0 0-1.5 1.5z'/><path d='M4.5 19.5A1.5 1.5 0 0 0 6 21h13.5'/>",
+ buscar:"<circle cx='11' cy='11' r='6.5'/><path d='m20 20-4.2-4.2'/>",
+ menu:"<path d='M4 7h16M4 12h16M4 17h16'/>",
+ sol:"<circle cx='12' cy='12' r='4.2'/><path d='M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6'/>",
+ luna:"<path d='M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z'/>",
+ bebe:"<circle cx='12' cy='9' r='4.5'/><path d='M9.5 9.5h.01M14.5 9.5h.01M10.5 11.5c.9.6 2.1.6 3 0'/><path d='M6 21c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5'/>",
+ calendario:"<rect x='3.5' y='5' width='17' height='15.5' rx='2'/><path d='M3.5 10h17M8 3v4M16 3v4'/>"
+};
+function icon(k){ return "<svg class='i' viewBox='0 0 24 24' aria-hidden='true'>"+ICON[k]+"</svg>"; }
+
+var NAV=[
+ {v:"inicio",t:"Inicio",g:""},
+ {v:"familia",t:"Mi familia",g:"",d:"Hijos, edades y bebé en camino: la guía se adapta a vosotros."},
+ {v:"etapas",t:"Etapas 0–6 años",g:"Desarrollo",d:"Hitos, sueño, alimentación y cómo acompañar en diez etapas."},
+ {v:"ventanas",t:"Periodos sensibles",g:"Desarrollo",d:"Cuándo el cerebro está especialmente preparado."},
+ {v:"sueno",t:"Sueño",g:"Día a día",d:"Horas, sueño seguro, colecho, despertares y terrores."},
+ {v:"emociones",t:"Emociones y rabietas",g:"Día a día",d:"Por qué pasan y qué hacer antes, durante y después."},
+ {v:"situaciones",t:"Situaciones",g:"Día a día",d:"Muerde, dice no a todo, no come, pañal, miedos…"},
+ {v:"respeto",t:"Crianza respetuosa",g:"Crianza",d:"Calidez y límites, mitos, pantallas y movimiento."},
+ {v:"hermano",t:"Nuevo hermano",g:"Crianza",d:"Celos, regresiones y «ahora todo lo hace mamá»."},
+ {v:"alerta",t:"Señales de alerta",g:"Consulta",d:"Cuándo consultar y adónde ir."},
+ {v:"fuentes",t:"Fuentes",g:"Consulta",d:"De dónde sale cada dato."}
+];
+var VIEW_IDS=NAV.map(function(n){return n.v;});
+
+/* ===================== DATOS ===================== */
+var STAGES = [
+{ id:"s0", from:0, to:3, label:"0–3 meses", nick:"El cuarto trimestre",
+  sum:"El bebé se adapta a la vida fuera del útero. Necesita contacto, alimento y respuesta. Cogerlo en brazos y responder cuando llora no lo malcría: le da seguridad.",
+  keys:["Sueño: 14–17 h","Solo leche","Pico de llanto: 6–8 semanas"],
+  motor:["Levanta la cabeza un rato cuando está boca abajo.","Mueve los dos brazos y las dos piernas.","Abre las manos brevemente."],
+  cog:["Te sigue con la mirada cuando te mueves.","Mira un juguete unos segundos."],
+  lang:["Hace sonidos que no son llanto.","Reacciona a los ruidos fuertes."],
+  social:["Se calma cuando le hablas o lo coges.","Te mira a la cara y parece contento de verte.","Sonríe cuando le hablas o le sonríes."],
+  sleep:["14–17 h en 24 h, en tramos cortos de día y de noche.","Siempre boca arriba, en superficie firme y plana, en vuestra habitación.","El llanto aumenta desde las 2–3 semanas, tiene su pico a las 6–8 y baja hacia los 3–4 meses."],
+  food:["Solo leche materna o de fórmula, a demanda. No necesita agua ni otras bebidas.","Señales de hambre: manos a la boca, gira la cabeza hacia el pecho o el biberón.","Señales de saciedad: cierra la boca, aparta la cabeza. Puedes parar."],
+  acomp:["Mucho contacto y piel con piel. No se malcría por estar en brazos.","Responde a sus sonidos y miradas: es el «servir y devolver» que construye el cerebro.","Tiempo en el suelo despierto. La OMS propone 30 min diarios boca abajo repartidos; el enfoque Pikler prefiere dejarlo boca arriba hasta que se gire solo. Ambos: mucho suelo y poco tiempo sujeto.","Háblale, cántale, cuéntale lo que haces.","Cuídate: si el llanto te desborda, déjalo en un lugar seguro y sal unos minutos. No lo sacudas nunca.","Cero pantallas; también las tuyas cuando estás con él, en lo posible."],
+  cons:["No reacciona a los ruidos fuertes.","No sigue las cosas con la mirada.","No sonríe a las personas hacia los 2–3 meses.","Llanto débil, agudo y continuo, o está flojo: consulta enseguida.","Fiebre de 38 °C o más: urgencias."],
+  src:"CDC/AAP 2022 (hitos de 2 meses) · OMS 2019 · AAP 2022 · Barr (llanto PURPLE)" },
+{ id:"s1", from:3, to:6, label:"3–6 meses", nick:"Descubrir su cuerpo",
+  sum:"Empieza a reír, a coger cosas y a explorarlo todo con la boca. Distingue los sonidos de cualquier idioma del mundo. Despertarse por la noche sigue siendo normal.",
+  keys:["Sueño: 12–16 h","Lactancia exclusiva hasta los 6 meses","Todo a la boca"],
+  motor:["Sostiene la cabeza firme cuando lo tienes en brazos (4 m).","Se apoya en los codos y luego con los brazos estirados cuando está boca abajo.","Se gira de boca abajo a boca arriba.","Sentado con ayuda, se apoya en las manos."],
+  cog:["Se mira las manos con interés.","Lo explora todo con la boca.","Alarga la mano para coger lo que quiere.","Cierra los labios para decir que no quiere más."],
+  lang:["Hace «aaa», «ooo» (gorjeos) y te responde cuando le hablas.","Gira la cabeza hacia tu voz.","Se turna contigo haciendo sonidos, pedorretas y grititos."],
+  social:["Sonríe por iniciativa propia para llamar tu atención.","Ríe.","Reconoce a las personas conocidas.","Le gusta mirarse en el espejo."],
+  sleep:["12–16 h en 24 h, siestas incluidas.","A los 6 meses, un 38 % no duerme 6 h seguidas: es normal.","Deja de envolverlo cuando intente girarse."],
+  food:["Lactancia materna exclusiva hasta los 6 meses (OMS).","La alimentación complementaria, no antes de los 4 meses ni más tarde de los 6 (AEP).","Se acerca el momento cuando se sostiene sentado con poca ayuda y se interesa por vuestra comida."],
+  acomp:["Una manta en el suelo con objetos seguros para coger, chupar y golpear.","Déjale llevarse a la boca cosas seguras: así aprende.","Imita sus sonidos y espera su respuesta: es una conversación.","«Leed» juntos: mirad imágenes y nombradlas.","Lee su estado: si gira la cara o bosteza, necesita una pausa.","Poco tiempo en hamacas y sillitas."],
+  cons:["No intenta coger objetos.","No ríe ni hace sonidos.","No se gira hacia un sonido o una voz.","No sostiene la cabeza a los 4–5 meses.","Ha perdido alguna habilidad."],
+  src:"CDC/AAP 2022 (hitos de 4 y 6 meses) · OMS · AEP 2024 · Pennestri 2018 · Kuhl 2003" },
+{ id:"s2", from:6, to:9, label:"6–9 meses", nick:"Conocidos y desconocidos",
+  sum:"Se sienta, empieza a comer y descubre que las cosas siguen existiendo cuando no las ve. Aparece el miedo a los desconocidos: es señal de que el vínculo con vosotros es fuerte.",
+  keys:["Inicio de los alimentos","Miedo a desconocidos","Sentarse: 3,8–9,2 m (OMS)"],
+  motor:["Se sienta sin apoyo (ventana OMS: 3,8–9,2 meses).","Llega solo a la posición de sentado.","Pasa objetos de una mano a la otra.","Arrastra la comida con los dedos.","Puede empezar a gatear (ventana 5,2–13,5 m). Algunos no gatean nunca."],
+  cog:["Busca las cosas que caen fuera de su vista (permanencia del objeto).","Golpea dos cosas entre sí."],
+  lang:["Hace sílabas repetidas: «mamama», «bababa».","Levanta los brazos para que lo cojas.","Entre los 6 y los 12 meses se especializa en los sonidos de los idiomas que oye."],
+  social:["Siente vergüenza o miedo ante desconocidos.","Reacciona cuando te vas: te busca, llora.","Mira cuando lo llamas por su nombre.","Pone varias caras: contento, triste, enfadado, sorprendido.","Se ríe cuando jugáis al cucú-tras."],
+  sleep:["12–16 h en 24 h; a menudo 2–3 siestas.","La ansiedad de separación también se nota al dormirse.","Despertarse es normal; la lactancia materna se asocia a más despertares."],
+  food:["Empieza la alimentación complementaria a los 6 meses, mientras sigue la leche.","Huevo, pescado, gluten y frutos secos (triturados) sin retrasarlos, un alimento nuevo cada pocos días.","Ni sal, ni azúcar, ni miel antes de los 12 meses (botulismo).","Triturados, trozos blandos (BLW) o ambos: todo es válido.","Nunca enteros: frutos secos, uvas, tomates cherry, salchichas en rodajas, palomitas."],
+  acomp:["Despídete siempre cuando te vayas, corto y alegre, y dile que volverás. No te vayas a escondidas.","Déjale moverse libremente en el suelo; evita ponerlo en posturas que aún no alcanza solo.","Nombra lo que mira y lo que hace.","Pide lo que quieres en positivo: «Es hora de sentarse» mejor que «No te levantes».","Come con él, en la mesa, y acepta que se manchará.","Si llora ante alguien nuevo, no lo fuerces: deja que se acostumbre desde tus brazos."],
+  cons:["No se sienta sin apoyo hacia los 9–10 meses.","No hace sílabas ni balbucea.","No mira cuando lo llamas por su nombre.","No aguanta peso en las piernas cuando lo sostienes de pie.","Ha perdido alguna habilidad."],
+  src:"CDC/AAP 2022 (hitos de 9 meses) · OMS 2006 · AEP · Kuhl 2003 · Ainsworth/Bowlby" },
+{ id:"s3", from:9, to:12, label:"9–12 meses", nick:"Señalar el mundo",
+  sum:"Se pone de pie, camina agarrado a los muebles y señala lo que quiere. Entiende el «no» y las primeras palabras. La casa tiene que adaptarse para que pueda explorar sin peligro.",
+  keys:["Primeras palabras","Camina agarrado","Cribado a los 9 meses"],
+  motor:["Se pone de pie agarrándose.","Camina agarrado a los muebles.","Hace la pinza: coge trocitos con el pulgar y el índice.","Bebe de un vaso sin tapa si se lo sujetas.","Caminar solo: ventana OMS de 8,2 a 17,6 meses."],
+  cog:["Mete cosas dentro de un recipiente.","Busca lo que le escondes debajo de una manta."],
+  lang:["Dice adiós con la mano.","Dice «mamá», «papá» o un nombre especial.","Entiende el «no»: se detiene un momento.","Señala para pedir."],
+  social:["Juega a juegos como palmas palmitas.","La ansiedad de separación se intensifica: es máxima entre los 14 y los 18 meses."],
+  sleep:["12–16 h en 24 h; normalmente 2 siestas.","Un 28 % no duerme 6 h seguidas a los 12 meses."],
+  food:["Texturas cada vez más grumosas y trocitos blandos.","Come con los dedos y con la familia.","Agua o leche; no necesita zumo. Nada de bebidas azucaradas."],
+  acomp:["Casa a prueba de niños: guarda medicamentos, productos de limpieza y objetos pequeños.","Reserva el «no» para el peligro. Para lo demás, redirige: ofrece otra cosa o cámbialo de sitio.","Responde cuando señala: «¿Quieres el vaso? Aquí tienes el vaso».","Enseña lo que sí: si tira de la cola al gato, muéstrale cómo acariciarlo.","No le pegues ni le grites; tampoco hacen falta explicaciones largas.","Dale tiempo para conocer a cuidadores nuevos, con su peluche o su mantita."],
+  cons:["No señala ni dice adiós con la mano a los 12 meses.","No balbucea.","No se sostiene de pie con apoyo.","No busca las cosas que le escondes.","Ha perdido alguna habilidad."],
+  src:"CDC/AAP 2022 (hitos de 12 meses) · OMS 2006 · Pennestri 2018 · AEP (autismo)" },
+{ id:"s4", from:12, to:18, label:"12–18 meses", nick:"Primeros pasos",
+  sum:"Camina y lo quiere tocar todo. Usa al adulto como base segura: se aleja, pero mira que estés. Empiezan las primeras rabietas.",
+  keys:["Caminar solo","Base segura","Cribado a los 18 meses"],
+  motor:["Da unos pasos solo (15 m) y camina sin agarrarse (18 m).","Garabatea.","Sube y baja del sofá sin ayuda.","Come con los dedos e intenta usar la cuchara."],
+  cog:["Usa las cosas como toca: teléfono, vaso, libro.","Apila al menos dos objetos.","Imita tareas de casa, como barrer.","Juega de forma sencilla: empuja un coche."],
+  lang:["Dice 1–2 palabras además de «mamá» o «papá» (15 m) y 3 o más (18 m).","Mira el objeto que nombras.","Sigue órdenes de un paso sin gestos: «Dámelo»."],
+  social:["Se aleja, pero comprueba que estés.","Señala para enseñarte cosas interesantes.","Te enseña objetos que le gustan.","Da abrazos y besos; abraza peluches.","Imita a otros niños mientras juega."],
+  sleep:["11–14 h en 24 h, siestas incluidas.","A menudo pasa de 2 siestas a 1."],
+  food:["La misma comida que la familia, adaptada.","Vaso sin tapa y cuchara, con derrames incluidos.","Rutina de comidas: sentaos con él a la mesa."],
+  acomp:["Espera rabietas: son normales. Puedes intentar distraerlo, pero también es válido dejar que pasen.","Pon palabras a las emociones: «Estás frustrado porque no podemos salir, pero no se pega».","Déjale ayudar: traer los zapatos, poner los calcetines en el cesto.","Repite y amplía lo que dice: «¡Ba!» «¡Sí, la pelota!».","Rutina tranquila para dormir: pijama, dientes, 1 o 2 cuentos.","Cero pantallas. Deja también el móvil cuando estéis juntos."],
+  cons:["No camina solo a los 18 meses.","No dice palabras sencillas a los 18 meses.","No señala para enseñarte cosas.","No imita ni mira hacia donde señalas.","Ha dejado de decir palabras que decía."],
+  src:"CDC/AAP 2022 (hitos de 15 y 18 meses) · OMS 2006 · AAP (cribado)" },
+{ id:"s5", from:18, to:24, label:"18–24 meses", nick:"¡Yo solo!",
+  sum:"Descubre que es una persona con voluntad propia y lo quiere hacer todo solo. El vocabulario se acelera, y también las rabietas: el 87 % de los niños de esta edad las tiene.",
+  keys:["«No» a todo","Explosión del vocabulario","87 % tiene rabietas"],
+  motor:["Corre.","Chuta una pelota.","Sube algunos escalones caminando, con o sin ayuda.","Come con cuchara."],
+  cog:["Sujeta una cosa con una mano mientras usa la otra (destapar un bote).","Prueba botones, interruptores y manillas.","Juega con varios juguetes a la vez: comida de juguete en el plato."],
+  lang:["Junta al menos dos palabras: «Más leche».","Señala dibujos de un libro cuando le preguntas.","Señala al menos dos partes del cuerpo.","Hace gestos como lanzar besos o decir sí con la cabeza."],
+  social:["Se da cuenta cuando alguien está triste o llora.","Te mira a la cara para saber cómo reaccionar ante algo nuevo.","Juega al lado de otros niños, pero aún no sabe compartir."],
+  sleep:["11–14 h en 24 h; normalmente 1 siesta.","Muchas resistencias a la hora de dormir son ganas de decidir: dale opciones dentro de la rutina."],
+  food:["Come cantidades muy distintas de un día a otro: es normal.","Tú decides qué se ofrece y cuándo; él decide si come y cuánto."],
+  acomp:["Opciones entre dos cosas: «¿Camiseta roja o azul?».","Anticipa los cambios y dale tiempo para terminar.","Pocos límites, claros y siempre iguales.","Favorece el juego simbólico: dar de comer al peluche, disfrazarse con vuestra ropa.","Acompaña los conflictos con otros niños: turnos, palabras, «Ahora él, después tú».","Pañal: la mayoría no lo deja hasta los 2–3 años; empezar demasiado pronto genera estrés."],
+  cons:["No junta dos palabras a los 24 meses.","No hace juego funcional ni simbólico.","Juego repetitivo: alinear objetos, abrir y cerrar puertas.","Poco interés por otros niños.","Ha perdido palabras o habilidades sociales."],
+  src:"CDC/AAP 2022 (hitos de 2 años) · Potegal y Davidson 2003 · AEP (autismo)" },
+{ id:"s6", from:24, to:36, label:"2–3 años", nick:"La gran ola emocional",
+  sum:"Cada día habla más, imagina y lo quiere hacer todo. El freno del cerebro aún es inmaduro: las rabietas llegan al máximo (91 % entre los 30 y los 36 meses).",
+  keys:["Juego simbólico","Rabietas al máximo","Cribado a los 30 meses"],
+  motor:["Gira manillas y desenrosca tapas.","Se quita prendas sencillas: pantalones anchos, chaqueta abierta.","Salta con los dos pies.","Pasa las páginas de una en una.","A los 3 años: ensarta bolas grandes, se pone alguna prenda y usa el tenedor."],
+  cog:["Hace como si: da un bloque a la muñeca como si fuera comida.","Resuelve problemas sencillos: se sube a un taburete para alcanzar algo.","Sigue instrucciones de dos pasos.","Conoce al menos un color.","A los 3 años: dibuja un círculo si le enseñas y evita cosas calientes cuando le avisas."],
+  lang:["Unas 50 palabras y frases con un verbo: «Perro corre» (30 m).","Dice «yo», «a mí», «nosotros».","A los 3 años: conversa con al menos dos turnos y pregunta quién, qué, dónde y por qué.","Dice su nombre y se le entiende la mayor parte del tiempo."],
+  social:["Juega al lado de otros niños y, a veces, con ellos.","«¡Mírame!»: te quiere enseñar lo que sabe hacer.","Sigue rutinas sencillas cuando se las pides: «Hora de recoger».","A los 3 años se calma en unos 10 minutos después de que te vayas (escuela infantil)."],
+  sleep:["11–14 h a los 2 años; 10–13 h a los 3, siesta incluida.","Pueden empezar las pesadillas y el miedo a la oscuridad."],
+  food:["El mismo menú para todos.","Rechazar alimentos nuevos es habitual: vuelve a ofrecerlos sin presión, muchas veces.","Comidas en familia sin pantallas."],
+  acomp:["Mira el apartado Emociones y rabietas.","Pocas normas, claras: «Manos suaves cuando jugamos». Si no la cumple, muéstrale qué hacer.","Enséñale a calmarse: respirar hondo, abrazar el peluche, ir a un rincón tranquilo.","Juego libre en el que él decide y tú acompañas.","Leed haciendo preguntas: «¿Qué pasará ahora?».","Pañal cuando muestre señales (avisa, le interesa, aguanta seco): propón, no impongas."],
+  cons:["No hace frases de dos palabras o casi nadie le entiende.","No juega a hacer como si.","No muestra interés por otros niños.","Rabietas con autolesiones, de más de 25 min o más de 5 al día.","Ha perdido alguna habilidad."],
+  src:"CDC/AAP 2022 (hitos de 30 meses y 3 años) · AASM 2016 · Potegal y Davidson 2003 · Belden 2008" },
+{ id:"s7", from:36, to:48, label:"3–4 años", nick:"Imaginación y preguntas",
+  sum:"Explosión de la imaginación y de los «¿por qué?». Entre los 3 y los 5 años las funciones ejecutivas dan un salto, y hacia los 4 años entiende que los demás pueden pensar cosas distintas de las suyas.",
+  keys:["«¿Por qué?»","Juego de rol","Teoría de la mente (~4 a)"],
+  motor:["Atrapa una pelota grande casi siempre.","Se sirve comida o agua con supervisión.","Desabrocha algunos botones.","Coge el lápiz con los dedos, no con el puño."],
+  cog:["Nombra algunos colores.","Dice qué pasa después en un cuento conocido.","Dibuja una persona con tres partes del cuerpo o más.","Memoria de trabajo, autocontrol y flexibilidad crecen mucho hasta los 5 años.","Hacia los 4 años entiende que alguien puede creer algo falso (teoría de la mente)."],
+  lang:["Hace frases de cuatro palabras o más.","Dice trozos de canciones, cuentos o rimas.","Cuenta algo de su día: «He jugado a la pelota».","Responde preguntas como «¿Para qué sirve un abrigo?»."],
+  social:["Hace como si fuera otra cosa: maestra, superhéroe, perro.","Pide jugar con otros niños.","Consuela a quien está triste o se ha hecho daño.","Evita peligros, como saltar desde muy alto.","Le gusta hacer de ayudante.","Cambia su conducta según el lugar (biblioteca, parque)."],
+  sleep:["10–13 h en 24 h; muchos dejan la siesta.","Pesadillas y miedo a la oscuridad son habituales."],
+  food:["Puede ayudar a cocinar: lavar fruta, remover.","Comer juntos, mismo menú, sin pantallas."],
+  acomp:["Prepáralo para lugares y personas nuevas con cuentos o juego de rol.","Dale palabras para resolver conflictos: «¿Puedo jugar cuando acabes?».","Explica brevemente por qué no y ofrece una alternativa: «En la cama no se salta. ¿Salimos o ponemos música?».","Responde a los «por qué» o buscad la respuesta juntos. «No lo sé» también es una respuesta.","Juegos con normas sencillas: semáforo, Simón dice.","Ninguna pantalla 1–2 h antes de dormir ni en la habitación."],
+  cons:["No hace frases.","No juega a hacer como si ni con otros niños.","La gente de fuera de casa casi no le entiende.","No responde preguntas sencillas.","Ha perdido alguna habilidad."],
+  src:"CDC/AAP 2022 (hitos de 4 años) · Harvard (funciones ejecutivas) · Wellman et al. 2001" },
+{ id:"s8", from:48, to:60, label:"4–5 años", nick:"Normas y amistades",
+  sum:"Juega con normas, tiene amigos y quiere hacer cosas de mayor. Puede mantener la atención 5–10 minutos en lo que le interesa y empieza a reconocer letras y números.",
+  keys:["Juegos con normas","Atención 5–10 min","Sueño: 10–13 h"],
+  motor:["Se abrocha algunos botones.","Salta a la pata coja."],
+  cog:["Cuenta hasta 10.","Reconoce algunos números del 1 al 5.","Usa palabras de tiempo: ayer, mañana, por la mañana, noche.","Mantiene la atención 5–10 minutos en una actividad (las pantallas no cuentan).","Escribe alguna letra de su nombre y reconoce letras."],
+  lang:["Cuenta una historia con al menos dos hechos.","Responde preguntas sobre un cuento.","Mantiene una conversación de más de tres turnos.","Hace y reconoce rimas: gato, pato."],
+  social:["Sigue normas y turnos en los juegos.","Canta, baila o actúa para ti.","Hace pequeñas tareas: emparejar calcetines, recoger la mesa."],
+  sleep:["10–13 h en 24 h.","Pueden aparecer terrores nocturnos (pico a los 5–7 años)."],
+  food:["Puede servirse solo y poner la mesa.","Mucho mejor ofrecer que presionar."],
+  acomp:["Déjale hacer cosas solo aunque no queden perfectas; no las rehagas delante de él.","Juegos de mesa y de cartas: turnos, perder y ganar.","Hablad de qué sienten los personajes de los cuentos y por qué.","Un rincón de calma al que pueda ir cuando esté alterado, contigo cerca.","Juegos de memoria y atención: veo-veo, parejas.","Encargos reales en casa."],
+  cons:["No sigue instrucciones de dos o tres pasos.","No cuenta hechos ni mantiene una conversación.","No juega con otros niños.","Pérdida de habilidades o mucha diferencia respecto a sus compañeros."],
+  src:"CDC/AAP 2022 (hitos de 5 años) · AASM 2016 · Leung 2021" },
+{ id:"s9", from:60, to:72, label:"5–6 años", nick:"Hacia primaria",
+  sum:"Consolida lo aprendido: más autonomía, amistades más estables y ganas de leer y contar. Puede «contestar» para sentirse independiente. El freno del cerebro sigue madurando muchos años más.",
+  keys:["Autonomía","Letras y números","Sueño: 9–12 h a los 6 años"],
+  motor:["Coordinación cada vez más fina: correr, saltar, trepar, recortar y dibujar figuras.","Se viste casi solo."],
+  cog:["Interés creciente por las letras, los números y las normas.","Planifica juegos y construcciones más largas.","Las funciones ejecutivas siguen desarrollándose hasta la edad adulta."],
+  lang:["Conversación fluida e historias con principio, nudo y final.","Juega con las palabras: rimas, adivinanzas."],
+  social:["Amistades más estables.","Puede «contestar» para probar su independencia."],
+  sleep:["10–13 h hasta los 5 años; 9–12 h a partir de los 6.","Terrores nocturnos: pico entre los 5 y los 7 años. Pesadillas: pico entre los 6 y los 10."],
+  food:["Mismo menú y comidas en familia.","Que participe en cocinar y en comprar."],
+  acomp:["Responsabilidades reales y adecuadas a su edad.","Si contesta mal, presta poca atención a las palabras negativas y destaca cuando lo hace bien: «Has estado tranquilo cuando te he dicho que era hora de dormir».","Ofrécele ocasiones de mandar: elegir el juego, organizar el pícnic.","Plan de pantallas familiar: la AEP recomienda ninguna pantalla hasta los 6 años y un máximo de 1 hora al día de los 7 a los 12.","Hablad de los sentimientos, los suyos y los tuyos.","Mucho juego libre y al aire libre."],
+  cons:["Cuesta mucho entenderle o le cuesta mucho entender.","No juega con iguales.","Pérdida de habilidades.","Rabietas que no mejoran con la edad o que le hacen sufrir mucho."],
+  src:"CDC/AAP 2022 (hitos de 5 años) · AASM 2016 · AEP 2024 · Harvard" }
+];
+
+var DOMAINS=[{k:"motor",t:"Motor",c:"var(--motor)"},{k:"cog",t:"Cognitivo",c:"var(--cog)"},{k:"lang",t:"Lenguaje",c:"var(--lang)"},{k:"social",t:"Socioemocional",c:"var(--emo)"}];
+
+var WINDOWS=[
+ {g:"Neurociencia y desarrollo"},
+ {id:"vision",name:"Visión binocular",sub:"vulnerable 0–18 m, sensible hasta los 7 años",segs:[[0,18,"s"],[18,84,"l"]],c:"var(--cog)",
+  text:"El cerebro aprende a ver con los dos ojos a partir de lo que recibe. Si un ojo ve borroso o se desvía, el cerebro puede «desconectarlo» (ambliopía u ojo vago). Las conexiones binoculares son muy vulnerables durante los primeros 18 meses y siguen siendo sensibles al menos hasta los 7 años. Cuanto antes se trata, mejor resultado.",
+  todo:["No te saltes las revisiones de la vista del programa de salud.","Consulta si un ojo se desvía, si se acerca mucho para mirar o si se tapa un ojo para ver."],src:"Hubel y Wiesel; revisión sobre ambliopía (Hess et al., PMC2674474)"},
+ {id:"fonetica",name:"Sonidos del idioma",sub:"especialización 6–12 m",segs:[[0,6,"l"],[6,12,"s"],[12,84,"l"]],c:"var(--lang)",
+  text:"Hasta los 6 meses, los bebés distinguen los sonidos de todos los idiomas. Entre los 6 y los 12 meses se especializan en los que oyen a su alrededor y pierden sensibilidad para los demás. En un experimento, bebés de 9 meses aprendieron sonidos del chino con una persona real, pero no con un vídeo ni un audio con el mismo contenido.",
+  todo:["Háblale mucho, cara a cara, en el idioma en que te sientas más natural.","Cantad, jugad con sonidos, responde a sus balbuceos.","Si queréis más idiomas, que sea a través de personas, no de pantallas."],src:"Kuhl, Tsao y Liu, PNAS 2003"},
+ {id:"apego",name:"Vínculo de apego",sub:"vínculos claros 6–24 m",segs:[[0,6,"l"],[6,24,"s"],[24,36,"l"]],c:"var(--emo)",
+  text:"Hacia los 6–7 meses se forman los primeros vínculos claros y el niño usa al adulto como base segura para explorar. El miedo a los desconocidos aparece entre los 8 y los 10 meses y la ansiedad de separación es máxima entre los 14 y los 18 meses. Hacia los 2–3 años entiende que el adulto se va y vuelve, y la ansiedad baja.",
+  todo:["Responde de forma previsible: el vínculo seguro se construye con miles de pequeñas respuestas.","Despedidas cortas y sinceras; no te vayas a escondidas.","En la escuela infantil, una educadora de referencia estable ayuda mucho."],src:"Bowlby; Ainsworth; resúmenes de desarrollo socioemocional"},
+ {id:"motor",name:"Grandes hitos motores",sub:"ventanas OMS 4–18 m",segs:[[0,4,"l"],[4,18,"s"],[18,48,"l"]],c:"var(--motor)",
+  text:"Entre los 4 y los 18 meses aparecen los grandes hitos: sentarse, gatear, ponerse de pie y caminar. Las ventanas normales son amplias: caminar solo va de 8,2 a 17,6 meses. No hace falta enseñarles a moverse: necesitan espacio, tiempo y seguridad.",
+  todo:["Mucho tiempo en el suelo, en un espacio seguro y libre.","No lo pongas en posturas que todavía no alcanza solo (Pikler).","No más de 1 hora seguida sujeto en sillitas, carritos o tronas (OMS)."],src:"OMS, Motor Development Study 2006; Pikler"},
+ {id:"vocabulario",name:"Explosión del vocabulario",sub:"se acelera entre 18 y 36 m",segs:[[9,18,"l"],[18,36,"s"],[36,84,"l"]],c:"var(--lang)",
+  text:"Primeras palabras hacia los 12–15 meses, tres o más a los 18, frases de dos palabras a los 24 y unas 50 palabras a los 30 meses (lo que hacen 3 de cada 4 niños). Entre los 18 y los 36 meses el vocabulario se acelera. Los niños bilingües siguen el mismo calendario si se cuentan las palabras de los dos idiomas.",
+  todo:["Conversaciones de ida y vuelta: espera su respuesta.","Repite y amplía: «¡Perro!» «Sí, un perro grande que corre».","Leed juntos cada día haciendo preguntas."],src:"CDC/AAP 2022; De Houwer (bilingüismo)"},
+ {id:"regulacion",name:"Rabietas y regulación",sub:"pico entre 18 y 48 m",segs:[[12,18,"l"],[18,48,"s"],[48,72,"l"]],c:"var(--emo)",
+  text:"Las rabietas aparecen en el 87 % de los niños de 18–24 meses y en el 91 % de los de 30–36, y bajan al 59 % a los 42–48 meses. Aprender a regularse pasa por ser regulado: primero la calma del adulto, después la propia.",
+  todo:["Mira el apartado Emociones y rabietas.","Pon nombre a las emociones y muestra formas de calmarse."],src:"Potegal y Davidson 2003"},
+ {id:"ejecutivas",name:"Funciones ejecutivas",sub:"salto entre 3 y 5 años",segs:[[12,36,"l"],[36,60,"s"],[60,84,"l"]],c:"var(--cog)",
+  text:"Memoria de trabajo, control de los impulsos y flexibilidad. Empiezan a aparecer poco después del nacimiento; entre los 3 y los 5 años hay una ventana de crecimiento espectacular, y siguen desarrollándose hasta la edad adulta. Los adultos ayudan dando apoyo, haciendo de modelo y ofreciendo actividades que las ejerciten.",
+  todo:["Juegos con normas: semáforo, Simón dice, estatuas.","Juego simbólico y de rol, en el que hay que recordar el papel y seguirlo.","Rutinas previsibles y dejarle planificar pequeñas cosas."],src:"Center on the Developing Child, Harvard"},
+ {id:"mente",name:"Teoría de la mente",sub:"cambio hacia los 4 años",segs:[[24,36,"l"],[36,60,"s"],[60,84,"l"]],c:"var(--cog)",
+  text:"Hacia los 4 años la mayoría de los niños entiende que otra persona puede creer algo falso: un cambio conceptual que se repite en distintos países (metaanálisis de 178 estudios). De ahí salen una empatía más fina, los secretos, las bromas y también las primeras mentiras.",
+  todo:["Hablad de lo que piensan y sienten los personajes de los cuentos.","Juegos de esconder y de sorpresas.","Ante las primeras mentiras, haz que decir la verdad sea seguro."],src:"Wellman, Cross y Watson, Child Development 2001"},
+ {id:"esfinteres",name:"Dejar el pañal",sub:"preparación 18–36 m",segs:[[18,24,"l"],[24,36,"s"],[36,48,"l"]],c:"var(--food)",
+  text:"Hacia los 18 meses madura el control reflejo de los esfínteres, un proceso que no se puede acelerar. La mayoría no consigue dejar el pañal hasta los 2–3 años, y empezar demasiado pronto genera estrés y retrocesos.",
+  todo:["Busca señales: avisa, se interesa por el orinal, aguanta seco ratos largos, se baja la ropa.","Propón, no impongas; sin castigos ni vergüenza.","Mira la situación «Dejar el pañal»."],src:"CDC; Paediatrics & Child Health 2000; AAFP 2019"},
+ {g:"Marco pedagógico Montessori (observación, no medición)"},
+ {id:"m-movimiento",name:"Movimiento",sub:"Montessori",segs:[[0,48,"s"]],c:"var(--sun)",mont:true,
+  text:"Atracción intensa por moverse: trepar, transportar cosas pesadas, empujar, subir escaleras.",
+  todo:["Espacio para moverse y obstáculos seguros.","Objetos para empujar y transportar.","Déjale hacer las cosas por su cuenta, aunque tarde."]},
+ {id:"m-lenguaje",name:"Lenguaje",sub:"Montessori",segs:[[0,72,"s"]],c:"var(--sun)",mont:true,
+  text:"Absorción de palabras y sonidos desde el nacimiento y, hacia los 3–5 años, interés por las letras.",
+  todo:["Vocabulario rico y preciso: «cernícalo», no solo «pájaro».","Cuentos, canciones, conversaciones."]},
+ {id:"m-orden",name:"Orden",sub:"Montessori · pico en el segundo año",segs:[[6,12,"l"],[12,48,"s"]],c:"var(--sun)",mont:true,
+  text:"Necesidad de que las cosas estén en su sitio y de que las rutinas se repitan. Un cambio pequeño para el adulto (otra taza, otro camino) puede provocar un gran disgusto. Muchas «rabietas por nada» tienen que ver con esto.",
+  todo:["Rutinas estables y cada cosa en su sitio, a su altura.","Avisa de los cambios antes de que pasen."]},
+ {id:"m-objetos",name:"Objetos pequeños",sub:"Montessori",segs:[[12,36,"s"]],c:"var(--sun)",mont:true,
+  text:"Fascinación por los detalles y las cosas diminutas: una hormiga, una miga, una piedrecita.",
+  todo:["Tiempo para observar en los paseos, sin prisas.","Actividades de pinza, siempre con supervisión por el riesgo de atragantamiento."]},
+ {id:"m-sentidos",name:"Refinamiento de los sentidos",sub:"Montessori",segs:[[0,30,"l"],[30,72,"s"]],c:"var(--sun)",mont:true,
+  text:"Explorar y clasificar por texturas, colores, tamaños, olores y sonidos.",
+  todo:["Materiales naturales, cocina, música.","Juegos de clasificar, emparejar y veo-veo."]},
+ {id:"m-social",name:"Vida social y cortesía",sub:"Montessori",segs:[[30,72,"s"]],c:"var(--sun)",mont:true,
+  text:"Interés por las normas de convivencia, la amistad y las formas de cortesía.",
+  todo:["Modelo de buen trato en casa.","Juegos de turnos y pequeñas responsabilidades compartidas."]}
+];
+var MONT_TEXT="María Montessori observó etapas en las que el niño se siente atraído intensamente por un tipo de actividad. No son ventanas que se cierran ni se han medido como las de la neurociencia: son una guía para ofrecer el entorno adecuado. Las edades varían según la fuente.";
+var MONT_SRC="American Montessori Society; Montessori Academy; AMI";
+
+var WHO=[{name:"Sentarse sin apoyo",a:3.8,b:9.2},{name:"De pie con ayuda",a:4.8,b:11.4},{name:"Gatear",a:5.2,b:13.5},{name:"Caminar con ayuda",a:5.9,b:13.7},{name:"De pie sin ayuda",a:6.9,b:16.9},{name:"Caminar solo",a:8.2,b:17.6}];
+var SLEEP=[{name:"0–3 meses",a:14,b:17,s:"OMS",m:[0,4]},{name:"4–11 meses",a:12,b:16,s:"OMS · AASM",m:[4,12]},{name:"1–2 años",a:11,b:14,s:"OMS · AASM",m:[12,36]},{name:"3–5 años",a:10,b:13,s:"OMS · AASM",m:[36,72]},{name:"6 años",a:9,b:12,s:"AASM",m:[72,84]}];
+var SCREENS=[{m:9,t:"cribado del desarrollo"},{m:18,t:"cribado del desarrollo y de autismo"},{m:24,t:"cribado de autismo"},{m:30,t:"cribado del desarrollo"}];
+
+var SITS=[
+{id:"super",t:"Rabieta en el súper o en el parque",age:"18 m – 4 años",r:[18,48],
+ why:"Cansancio, hambre, demasiados estímulos y un deseo que choca con un límite. La parte del cerebro que frena los impulsos aún está en obras.",
+ todo:["Anticipa antes de entrar: «Compraremos fruta y pan. Hoy no compramos galletas».","Si estalla, que esté seguro; agáchate y usa pocas palabras.","Mantén el límite sin sermón. No hace falta convencerlo.","No te preocupes por la gente: tu calma es lo que cuenta.","Después, reconecta y, si procede, hablad de ello en dos frases."],
+ say:"Estás muy enfadado. Querías las galletas. Hoy no compramos. Estoy aquí."},
+{id:"pega",t:"Pega, empuja o muerde",age:"1–3 años",r:[12,36],
+ why:"Siente la frustración antes de tener palabras para expresarla. Es frecuente en esta etapa y va desapareciendo a medida que habla y se regula.",
+ todo:["Detén la mano con calma y firmeza.","Atiende primero a quien ha recibido, delante de él.","Dale palabras y una alternativa: patear el suelo, apretar un cojín, gritar «¡Basta!».","Enséñale a pedir turno.","No le pegues ni le muerdas «para que vea lo que se siente»: el castigo físico aumenta la agresividad."],
+ say:"No te dejo pegar. Estás enfadado porque te ha quitado la pala. Digámosle: «¡Es mía!»"},
+{id:"no",t:"Dice «no» a todo",age:"18 m – 3 años",r:[18,36],
+ why:"Está descubriendo que es una persona separada, con voluntad propia. El «no» es una forma de comprobarlo.",
+ todo:["Ofrece dos opciones aceptables.","No preguntes cuando no hay opción: «Es hora de ponerse el abrigo. ¿Te lo pones tú o te ayudo?».","Conviértelo en juego.","Guarda la firmeza para lo que de verdad importa."],
+ say:"¿Vamos al baño saltando como una rana o caminando como un elefante?"},
+{id:"separacion",t:"Llora cuando lo dejamos",age:"8 m – 3 años",r:[8,36],
+ why:"La ansiedad de separación aparece hacia los 6–8 meses y es máxima entre los 14 y los 18 meses. Es señal de vínculo, no de problema. A los 3 años la mayoría se calma en unos 10 minutos.",
+ todo:["Despídete siempre, corto y alegre. No te vayas a escondidas.","Usa el mismo ritual de despedida cada día.","Un objeto de casa (peluche, pañuelo) ayuda.","Adaptación progresiva a la escuela infantil.","Cuando vuelvas, díselo: «¡Ya estoy aquí!»."],
+ say:"Ahora me voy a trabajar. Después de la comida y la siesta vengo a buscarte."},
+{id:"despertares",t:"Se despierta mucho por la noche",age:"0–3 años",r:[0,36],
+ why:"Despertarse es normal. A los 12 meses, un 28 % de los niños no duerme 6 h seguidas y un 43 % no duerme 8, sin ninguna diferencia en su desarrollo.",
+ todo:["Revisa las horas totales y mantén horarios regulares.","Rutina previsible cada noche.","Acuéstalo cuando tenga sueño de verdad y adelanta la hora poco a poco.","Por la noche, respuestas tranquilas y «aburridas»: poca luz, pocas palabras.","Si la familia está agotada, hablad con pediatría: hay opciones graduales."],
+ say:"Es de noche y todo duerme. Estoy aquí. A dormir."},
+{id:"miedo",t:"Tiene miedo a la oscuridad o a los monstruos",age:"3–5 años",r:[36,60],
+ why:"La imaginación se dispara antes que la capacidad de separar del todo fantasía y realidad. Las pesadillas empiezan hacia los 3 años.",
+ todo:["Tómate el miedo en serio sin confirmarlo.","Luz tenue y ritual tranquilo.","Cuentos sobre el miedo; hablad de ello de día.","Evita películas y pantallas que lo inquieten.","Después de una pesadilla, consuélalo y quédate hasta que se calme."],
+ say:"Entiendo que tienes miedo. Estoy en la habitación de al lado. Dejamos la lucecita encendida."},
+{id:"terrores",t:"Grita por la noche y no me reconoce",age:"1–12 años",r:[12,72],
+ why:"Es un terror nocturno: un despertar parcial del sueño profundo, en el primer tercio de la noche. El niño no sufre como parece y al día siguiente no lo recuerda.",
+ todo:["No lo despiertes ni lo sujetes.","Vigila que no se haga daño y espera a que pase.","Comprueba que duerme lo suficiente: la falta de sueño aumenta el riesgo.","Si son frecuentes, despertarlo 15–30 min antes de la hora habitual durante 2–4 semanas puede ayudar.","Consulta si son muy frecuentes o diferentes."],
+ say:"(No hace falta decir nada. Presencia tranquila a su lado.)"},
+{id:"hermano",t:"Llega un hermano",age:"1,5–6 años",r:[18,72],sib:true,
+ why:"Es un cambio enorme. Volver atrás una temporada (hablar como un bebé, querer pañal o pecho) es habitual y pasa.",
+ todo:["Tiempo exclusivo cada día, aunque sean 10 minutos.","Que pueda ayudar, si quiere, pero sin obligarle.","Acepta los sentimientos ambivalentes.","Evita grandes cambios a la vez (habitación, pañal, escuela).","No lo conviertas en «el mayor» a la fuerza.","Más detalles en el apartado <a href='#hermano'>Nuevo hermano</a>: celos, regresiones, «ahora todo lo tiene que hacer mamá»."],
+ say:"A veces te gustaría que el bebé no estuviera. Es normal sentirlo. Te quiero igual."},
+{id:"comer",t:"Come poco o no quiere probar nada",age:"1–6 años",r:[12,72],
+ why:"El apetito de los niños cambia mucho de un día a otro, y rechazar alimentos nuevos es habitual a estas edades.",
+ todo:["Tú decides qué se ofrece y cuándo; él decide si come y cuánto.","Comer juntos, mismo menú, sin pantallas.","Vuelve a ofrecer los alimentos rechazados sin presión, muchas veces.","No premies con el postre ni castigues con la comida.","Consulta si pierde peso o lo ves cansado o enfermo."],
+ say:"No hace falta que te lo comas. Si quieres, puedes probarlo o tocarlo."},
+{id:"panal",t:"Dejar el pañal",age:"18 m – 3,5 años",r:[18,42],
+ why:"El control requiere una maduración que no se puede acelerar. La mayoría no lo consigue hasta los 2–3 años, y empezar demasiado pronto genera estrés y retrocesos.",
+ todo:["Señales: camina hasta el orinal y se sienta estable, avisa, aguanta seco ratos largos, se baja la ropa, muestra interés.","Orinal a mano y ropa fácil de quitar.","Celebra los logros sin exagerar.","Los escapes, sin reproches ni castigos.","Las noches llegan más tarde; no tengas prisa."],
+ say:"Parece que ahora haces pipí. ¿Vamos al orinal?"},
+{id:"pantallas",t:"Pide el móvil o la tableta",age:"0–6 años",r:[0,72],
+ why:"La AEP recomienda ninguna pantalla hasta los 6 años. Usarlas para calmar o premiar hace que el niño acabe necesitándolas para calmarse.",
+ todo:["Guárdalas fuera de la vista.","Alternativas a mano: cuentos, música, construcciones, plastilina.","Tu uso cuenta: comidas y dormitorios sin pantallas para todos.","Excepción razonable: una videollamada con los abuelos, acompañado."],
+ say:"El móvil no es para jugar. ¿Miramos un cuento o hacemos una torre?"},
+{id:"mentiras",t:"Dice mentiras",age:"3–6 años",r:[36,72],
+ why:"Mentir requiere entender que el otro no sabe lo que tú sabes (teoría de la mente, hacia los 4 años). Es un hito cognitivo, no un defecto moral.",
+ todo:["Evita las preguntas trampa cuando ya sabes la respuesta.","Haz que decir la verdad sea seguro: sin castigos duros.","Valora la sinceridad cuando aparece.","Distingue fantasía de mentira."],
+ say:"Veo que la pared está pintada. Vamos a limpiarla juntos."},
+{id:"idiomas",t:"En casa hablamos dos idiomas",age:"0–6 años",r:[0,72],
+ why:"Los niños bilingües (por ejemplo, catalán y castellano) alcanzan los hitos al mismo tiempo. Si se cuentan las palabras de los dos idiomas, el vocabulario es equivalente. Mezclar idiomas sigue reglas: no es confusión.",
+ todo:["Háblale en el idioma en que te sientas más natural.","No hace falta seguir de forma estricta «una persona, un idioma».","Mucha interacción real en los dos.","Si hay dudas de retraso, que lo valoren teniendo en cuenta los dos idiomas."],
+ say:"(Cada adulto en su idioma, sin agobios.)"},
+{id:"compartir",t:"No quiere compartir",age:"2–4 años",r:[24,48],
+ why:"A los 2 años juegan uno al lado del otro pero aún no saben compartir. Esperar turno es una habilidad que se aprende.",
+ todo:["Turnos claros: contando hasta 10 o con un reloj de arena.","No le obligues a dejar lo que está usando: «Cuando acabes, le toca a él».","Dale las palabras: «¿Me lo dejas cuando acabes?».","Antes de las visitas, guardad los juguetes más especiales."],
+ say:"Ahora lo usas tú. Cuando acabes, le toca a Martina."},
+{id:"contesta",t:"Contesta y se hace el mayor",age:"4–6 años",r:[48,72],
+ why:"Prueba su independencia y el poder de las palabras.",
+ todo:["Presta poca atención a las palabras negativas.","Destaca cuando se expresa bien.","Ofrécele ocasiones reales de decidir y de mandar.","Mantén los límites con tono tranquilo."],
+ say:"Veo que no estás de acuerdo. Dímelo con otra voz y te escucho."},
+{id:"llanto",t:"El bebé llora y no hay manera",age:"0–4 meses",r:[0,4],
+ why:"El llanto aumenta desde las 2–3 semanas, tiene su pico a las 6–8 y baja a los 3–4 meses. A menudo cuesta calmarlo y es más intenso por la tarde-noche. Es una fase normal.",
+ todo:["Revisa hambre, pañal, temperatura y cansancio.","Contacto, balanceo, paseo, sonido suave y constante.","Haced turnos y pedid ayuda.","Si te desborda, déjalo en un lugar seguro y sal unos minutos.","Consulta si el llanto es débil y agudo, si está flojo, tiene fiebre o no come."],
+ say:"(Respira. Esta etapa se acaba. No lo sacudas nunca.)"}
+];
+
+var PRINC=[
+ {t:"Calidez y límites",p:"Mucho afecto y normas claras, pocas y siempre iguales. Respetar al niño no significa decir que sí a todo.",ev:"El estilo democrático se asocia a menos problemas de conducta; el permisivo, a más (Pinquart 2017)."},
+ {t:"Responder no malcría",p:"Cogerlo en brazos y responder a sus señales le da seguridad para explorar.",ev:"CDC/AAP: no malcrías a un bebé por cogerlo o responderle. Harvard: las interacciones de servir y devolver construyen la arquitectura del cerebro."},
+ {t:"Validar la emoción, guiar la conducta",p:"Todas las emociones son válidas; no todas las conductas. «Puedes estar enfadado. No te dejo pegar».",ev:"Poner nombre a una emoción reduce la actividad de la amígdala (Lieberman et al. 2007). De ahí el «nómbralo para calmarlo» de Siegel y Bryson."},
+ {t:"Sin golpes ni humillaciones",p:"Ni bofetadas, ni gritos para humillar, ni amenazas. Las consecuencias, lógicas y proporcionadas.",ev:"AAP 2018: el castigo físico aumenta la agresividad y no enseña autocontrol; gritar o avergonzar eleva las hormonas del estrés."},
+ {t:"Autonomía y movimiento libre",p:"Déjale moverse, probar y hacer solo, aunque tarde y no quede perfecto. Ofrece opciones reales.",ev:"Pikler: los niños llegan a caminar sin que se les coloque en posturas. OMS: no más de 1 h seguida sujeto."},
+ {t:"Ser el modelo",p:"Aprenden lo que ven: cómo hablas, cómo te enfadas, cuánto miras el móvil.",ev:"AEP 2024: el tiempo de pantalla de los padres se asocia con el de los hijos, sobre todo en las comidas y en la habitación."},
+ {t:"Reparar",p:"Todos nos equivocamos. Después de un conflicto, reconectar y pedir perdón enseña más que no fallar nunca.",ev:"Después de una rabieta, muchos niños buscan el contacto del adulto: es el momento de reconectar (Potegal y Davidson 1997)."}
+];
+var MYTHS=[
+ ["Si lo coges tanto en brazos, se acostumbrará.","Responder al bebé no lo malcría; le da seguridad. (CDC/AAP)"],
+ ["Crianza respetuosa significa no poner límites.","Calidez con límites es lo que mejor funciona. Sin límites, los resultados empeoran. (Pinquart 2017)"],
+ ["Un cachete a tiempo…","El castigo físico aumenta la agresividad y no enseña autocontrol. (AAP 2018)"],
+ ["A los 6 meses ya debería dormir toda la noche.","A los 6 meses, un 57 % no duerme 8 h seguidas, sin ningún efecto en su desarrollo. (Pennestri 2018)"],
+ ["Dos idiomas lo confundirán y hablará tarde.","Los bilingües alcanzan los hitos al mismo tiempo. (De Houwer)"],
+ ["Si no gatea, tendrá problemas.","Un 4,3 % de los niños sanos no gatea nunca. (OMS 2006)"],
+ ["Los vídeos educativos le ayudan a hablar.","Los bebés aprenden los sonidos de un idioma con personas, no con vídeos. (Kuhl 2003; AEP 2024)"]
+];
+var SOURCES=[
+ {g:"Desarrollo e hitos",items:[
+  ["CDC/AAP — Learn the Signs. Act Early (hitos de 2 meses a 5 años, 2022)","https://www.cdc.gov/ncbddd/actearly/milestones/"],
+  ["CDC — Milestone Moments (cuaderno completo con consejos)","https://cdc.gov/act-early/media/pdfs/2025/05/Milestone-Moments-Booklet21_Eng_Sng_FNL-508-1.pdf"],
+  ["Kennedy Krieger — Revisión de los hitos al 75 % (Pediatrics, 2022)","https://www.kennedykrieger.org/stories/news-and-updates/general-news-releases/new-pediatric-checklist-uses-data-and-clinician-experience-better-define-developmental-milestones"],
+  ["OMS — Motor development milestones (ventanas de logro)","https://www.who.int/tools/child-growth-standards/standards/motor-development-milestones"],
+  ["Martorell et al. — WHO Motor Development Study (2006)","https://www.rti.org/publication/who-motor-development-study"],
+  ["Harvard Center on the Developing Child — Funciones ejecutivas","https://developingchild.harvard.edu/wp-content/uploads/2024/10/InBrief-Executive-Function-Skills-for-Life-and-Learning-2.pdf"],
+  ["Wellman, Cross y Watson — Teoría de la mente (2001)","https://home.cs.colorado.edu/~mozer/Teaching/syllabi/3702/readings/WellmanCrossWatson2001.pdf"]]},
+ {g:"Periodos sensibles",items:[
+  ["Kuhl, Tsao y Liu — Experiencia con un idioma extranjero en bebés (PNAS 2003)","https://pmc.ncbi.nlm.nih.gov/articles/PMC166444"],
+  ["Hess et al. — Periodo sensible y ambliopía","https://pmc.ncbi.nlm.nih.gov/articles/PMC2674474"],
+  ["Pikler — Principios (WAIMH Perspectives)","https://perspectives.waimh.org/wp-content/uploads/sites/9/2017/05/Introducing-the-Piklerian-developmental-approach-History-and-principles.pdf"],
+  ["American Montessori Society — Características de 2½ a 6 años","https://amshq.org/-/media/Files/AMSHQ/Families/Montessori-at-Home/Early-Childhood-Characteristics.ashx?la=en"],
+  ["Montessori Academy — Periodos sensibles","https://montessoriacademy.com.au/how-to-recognise-and-support-sensitive-periods-in-your-childs-devel"]]},
+ {g:"Sueño",items:[
+  ["AASM — Consenso de horas de sueño pediátrico (2016)","https://pmc.ncbi.nlm.nih.gov/articles/PMC5078711/"],
+  ["OMS — Actividad física, sedentarismo y sueño en menores de 5 años (2019)","https://www.who.int/publications/i/item/9789241550536"],
+  ["AAP — Sueño seguro, recomendaciones 2022","https://healthychildren.org/English/news/Pages/safe-sleep-back-is-best-avoid-soft-bedding-inclined-surfaces-and-bedsharing.aspx"],
+  ["AEP — Colecho, muerte súbita y lactancia (resumen Preevid)","https://www.murciasalud.es/preevid/24918"],
+  ["Pennestri et al. — Sueño ininterrumpido y desarrollo (2018)","https://healthenews.mcgill.ca/parents-shouldnt-worry-if-their-infant-doesnt-sleep-through-the-night-by-6-12-months-of-age/"],
+  ["Gradisar et al. — Intervenciones de sueño, ensayo (Pediatrics 2016)","https://pubmed.ncbi.nlm.nih.gov/27221288/"],
+  ["Leung et al. — Terrores nocturnos, revisión (2021)","https://pmc.ncbi.nlm.nih.gov/articles/PMC8193803/"],
+  ["NHS Highland — El llanto del bebé (curva de Barr)","https://www.nhshighland.scot.nhs.uk/your-services/all-services-a-z/maternity-and-neonatal/after-you-ve-had-your-baby/crying-and-your-baby/"]]},
+ {g:"Emociones y rabietas",items:[
+  ["van den Akker et al. — Rabietas en niños de 1 a 5 años (2022)","https://pmc.ncbi.nlm.nih.gov/articles/PMC9462137/"],
+  ["Belden et al. — Rabietas y problemas clínicos (2008)","https://source.washu.edu/2007/12/excessive-tantrums-in-preschoolers-may-indicate-serious-mental-health-problems/"],
+  ["Potegal y Davidson — Composición y duración de las rabietas (2003)","https://sites.edb.utexas.edu/wp-content/uploads/sites/179/2022/08/developmental-pathways-from-preschool-temper-tantrums-to-later-psychopathology-1.pdf"],
+  ["Lieberman et al. — Poner nombre a las emociones (2007)","https://sites.lifesci.ucla.edu/psych-sanlab/wp-content/uploads/sites/31/2016/03/Lieberman_2007_PsychScience.pdf"]]},
+ {g:"Crianza, disciplina y pantallas",items:[
+  ["AAP — Effective Discipline to Raise Healthy Children (2018)","https://aap.org/en/news-room/news-releases/aap/2018/aap-says-spanking-harms-children"],
+  ["Pinquart — Metaanálisis sobre estilos parentales (2017)","https://pubmed.ncbi.nlm.nih.gov/28459276/"],
+  ["AEP — Actualización del Plan Digital Familiar (2024)","https://aeped.es/sites/default/files/20241205_ndp_aep_actualizacion_plan_digital_familiar_def.pdf"],
+  ["AEP En Familia — Nuevas recomendaciones sobre pantallas","https://enfamilia.aeped.es/printpdf/noticias/nuevas-recomendaciones-sobre-pantallas-en-infancia-adolescencia"]]},
+ {g:"Nuevo hermano",items:[
+  ["AAP (HealthyChildren) — Preparar a la familia para un nuevo bebé","https://healthychildren.org/English/ages-stages/prenatal/Pages/Preparing-Your-Family-for-a-New-Baby.aspx"],
+  ["AEP En Familia — Celos en niños (casi) normales","https://enfamilia.aeped.es/printpdf/vida-sana/celos-en-ninoscasi-normales"],
+  ["Volling — Transiciones familiares tras el nacimiento de un hermano (Psychological Bulletin 2012)","https://sites.lsa.umich.edu/volling-lab/wp-content/uploads/sites/362/2019/02/Volling-2012-Family-transitions-after-birth-of-sibling-Psych-Bull.pdf"],
+  ["HealthLinkBC — Rivalidad entre hermanos","https://www.healthlinkbc.ca/node/5867"],
+  ["Advocate Health Care — Cuando el niño prefiere a uno de los padres","https://www.ahchealthenews.com/?p=109737"],
+  ["Kennedy y Kramer — Programa More Fun With Sisters and Brothers (2008)","https://bpb-us-e1.wpmucdn.com/sites.northeastern.edu/dist/d/3128/files/2023/02/Kennedy-Kramer-2008.pdf"],
+  ["Volling Lab — Teoría de la mente y relación entre hermanos (208 familias)","https://deepblue.lib.umich.edu/items/73ea04ca-bcaf-49e1-9c95-c7a13b53dd94/full"],
+  ["Universidad Ben-Gurion — Cómo influyen las madres en la relación entre hermanos","https://www.bgu.ac.il/en/news-and-articles/how-mothers-shape-sibling-harmony/"]]},
+ {g:"Alimentación, salud y alerta",items:[
+  ["AEP — Posicionamiento sobre la guía de lactancia de la OMS (2024)","https://aeped.es/sites/default/files/20240723_ndp_aep_lactancia_oms_def.pdf"],
+  ["AEPap — Hoja de recomendaciones BLW modificado (BLISS)","https://www.aepap.org/sites/default/files/pagina/archivos-adjuntos/bliss.pdf"],
+  ["AAFP — Control de esfínteres: preguntas frecuentes (2019)","https://www.aafp.org/afp/2019/1015/p468"],
+  ["AEP En Familia — Señales de alerta de autismo","https://enfamilia.aeped.es/printpdf/temas-salud/senales-alerta-para-deteccion-autismo"],
+  ["De Houwer — Los niños bilingües no hablan más tarde","https://www.habilnet.org/bilingual-children-do-not-start-speaking-later-than-monolingual-ones/"],
+  ["ASPCAT — Protocolo Créixer amb Salut","https://core.ac.uk/outputs/652007498"]]}
+];
+
+/* ===================== UTILIDADES ===================== */
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function store(k,v){try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v);}catch(e){}}
+function load(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function norm(s){return Array.from(String(s)).map(function(c){var n=c.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(); return n.length===1?n:c.toLowerCase().slice(0,1);}).join("");}
+function strip(html){var d=document.createElement("div"); d.innerHTML=html; return d.textContent||"";}
+function list(items){return "<ul>"+items.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>";}
+function parseDate(v){ if(!v) return null; var d=new Date(v+"T12:00:00"); return isNaN(d)?null:d; }
+function monthsBetween(a,b){ return (b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+(b.getDate()-a.getDate())/30.44; }
+function isoOffset(days){ var d=new Date(); d.setDate(d.getDate()+days); return d.toISOString().slice(0,10); }
+function fmtDate(d){ try{ return d.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"}); }catch(e){ return d.toISOString().slice(0,10); } }
+function ageText(m){
+  if(m==null||m<0) return "";
+  if(m<1){var w=Math.max(0,Math.floor(m*30.44/7)); return w+(w===1?" semana":" semanas");}
+  if(m<24){var mm=Math.floor(m); return mm+(mm===1?" mes":" meses");}
+  var y=Math.floor(m/12), r=Math.floor(m-y*12);
+  return y+" años"+(r?" y "+r+(r===1?" mes":" meses"):"");
+}
+function shortAge(m){ if(m<24) return Math.floor(m)+" m"; var y=Math.floor(m/12), r=Math.floor(m-y*12); return y+" a"+(r?" "+r+" m":""); }
+function inMonths(n){ n=Math.round(n); if(n<=0) return "ya"; if(n===1) return "dentro de 1 mes"; return "dentro de "+n+" meses"; }
+
+/* ===================== FAMILIA ===================== */
+var KEY_FAM="crecer_familia";
+var fam={nombre:"",hijos:[],ejemplo:false};
+function uid(){ return "k"+Math.random().toString(36).slice(2,8); }
+function loadFam(){
+  var raw=load(KEY_FAM);
+  if(raw){ try{ var f=JSON.parse(raw); if(f&&Array.isArray(f.hijos)){ fam={nombre:f.nombre||"",hijos:f.hijos.filter(function(h){return h&&h.id;}),ejemplo:!!f.ejemplo}; return; } }catch(e){} }
+  var old=load("cr_dob"); if(old){ fam={nombre:"",hijos:[{id:uid(),nombre:"",estado:"nacido",fecha:old,prematuro:false,fpp:""}],ejemplo:false}; saveFam(); }
+}
+function saveFam(){ store(KEY_FAM,JSON.stringify(fam)); var s=$("#saveState"); if(s){ s.textContent="Guardado en este navegador."; } }
+function kidColor(i){ return "var(--k"+((i%5)+1)+")"; }
+function kidName(h,i){ return (h.nombre&&h.nombre.trim())?h.nombre.trim():(h.estado==="encamino"?"Bebé":"Hijo o hija "+(i+1)); }
+function autoStage(){ if(load("crecer_etapa")==null && KIDS.length){ var s=stageIndex(KIDS[KIDS.length-1].months); if(s>=0) cur=s; } }
+var KIDS=[], BABIES=[];
+function computeFam(){
+  var now=new Date(); KIDS=[]; BABIES=[];
+  fam.hijos.forEach(function(h,i){
+    var o={id:h.id,i:i,name:kidName(h,i),color:kidColor(i),raw:h};
+    var d=parseDate(h.fecha);
+    if(h.estado==="encamino"){
+      if(!d) return;
+      o.due=d; o.days=(d-now)/86400000; o.weeks=Math.ceil(o.days/7); BABIES.push(o);
+    } else {
+      if(!d) return;
+      o.birth=d; o.chrono=monthsBetween(d,now);
+      if(o.chrono<0) return;
+      var f=h.prematuro?parseDate(h.fpp):null;
+      if(f && o.chrono<24){ o.corr=Math.max(0,monthsBetween(f,now)); o.months=o.corr; } else { o.months=o.chrono; }
+      KIDS.push(o);
+    }
+  });
+  KIDS.sort(function(a,b){return b.months-a.months;});
+}
+function hasFam(){ return KIDS.length>0||BABIES.length>0; }
+function badge(k,extra){ return "<span class='kb' style='--k:"+k.color+"'>"+esc(k.name)+(extra?" · "+extra:"")+"</span>"; }
+function stageIndex(m){ for(var i=0;i<STAGES.length;i++){ if(m>=STAGES[i].from && m<STAGES[i].to) return i; } return -1; }
+function sleepFor(m){ for(var i=0;i<SLEEP.length;i++){ if(m>=SLEEP[i].m[0]&&m<SLEEP[i].m[1]) return SLEEP[i]; } return null; }
+function nextScreen(m){ for(var i=0;i<SCREENS.length;i++){ if(SCREENS[i].m>=m-1) return SCREENS[i]; } return null; }
+function sibScenario(){
+  // Devuelve {type:"espera"|"reciente", baby, olders:[{k,ageAt}]} o null
+  if(BABIES.length && KIDS.length){
+    var b=BABIES.slice().sort(function(a,c){return a.due-c.due;})[0];
+    return {type:"espera",baby:b,olders:KIDS.map(function(k){return {k:k,ageAt:monthsBetween(k.birth,b.due)};})};
+  }
+  if(KIDS.length>1){
+    var youngest=KIDS[KIDS.length-1];
+    if(youngest.chrono<12){
+      return {type:"reciente",baby:youngest,olders:KIDS.slice(0,-1).map(function(k){return {k:k,ageAt:monthsBetween(k.birth,youngest.birth)};})};
+    }
+  }
+  return null;
+}
+
+/* ===================== NAVEGACIÓN ===================== */
+function renderNav(){
+  var side=$("#side"), h="", lastG=null;
+  NAV.forEach(function(n){
+    if(n.g!==lastG){ if(lastG!==null) h+="</div>"; h+="<div class='side-g'>"+(n.g?"<div class='side-h'>"+n.g+"</div>":""); lastG=n.g; }
+    h+="<a href='#"+n.v+"' data-v='"+n.v+"'>"+icon(n.v)+"<span>"+n.t+"</span></a>";
+  });
+  h+="</div><div class='fam-mini' id='famMini'></div>";
+  side.innerHTML=h;
+  var tb=[["inicio","Inicio"],["etapas","Etapas"],["emociones","Rabietas"]];
+  $("#tabbar").innerHTML=tb.map(function(t){return "<a href='#"+t[0]+"' data-k='"+t[0]+"'>"+icon(t[0])+"<span>"+t[1]+"</span></a>";}).join("")+
+    "<button type='button' id='tbSearch'>"+icon("buscar")+"<span>Buscar</span></button><button type='button' id='tbMenu' aria-controls='side' aria-expanded='false'>"+icon("menu")+"<span>Menú</span></button>";
+  $("#tiles").innerHTML=NAV.filter(function(n){return n.v!=="inicio";}).map(function(n){return "<a class='tile' href='#"+n.v+"'>"+icon(n.v)+"<b>"+n.t+"</b><span>"+n.d+"</span></a>";}).join("");
+  $$("main > section.view").forEach(function(sec){
+    var v=sec.getAttribute("data-view"); var i=VIEW_IDS.indexOf(v); if(i<0||v==="inicio") return;
+    var pg=document.createElement("nav"); pg.className="pager"; pg.setAttribute("aria-label","Paginación");
+    var p=NAV[i-1], n=NAV[i+1], hh="";
+    if(p) hh+="<a class='pg' href='#"+p.v+"'><small>Anterior</small><b>"+p.t+"</b></a>";
+    if(n) hh+="<a class='pg next' href='#"+n.v+"'><small>Siguiente</small><b>"+n.t+"</b></a>";
+    pg.innerHTML=hh; sec.appendChild(pg);
+  });
+}
+function renderFamMini(){
+  var m=$("#famMini"); if(!m) return;
+  if(!hasFam()){ m.innerHTML="<b>Mi familia</b><span class='small'>Sin perfil todavía.</span><a href='#familia' class='btn-link' style='padding:0'>Crear perfil</a>"; return; }
+  m.innerHTML="<b>"+esc(fam.nombre||"Mi familia")+"</b><div class='kbs'>"+KIDS.map(function(k){return badge(k,shortAge(k.months));}).join("")+BABIES.map(function(b){return badge(b,"en camino");}).join("")+"</div>";
+}
+
+var side, scrim, menuBtn, mqDrawer;
+function syncSide(){ side.inert=!!mqDrawer.matches && !side.classList.contains("open"); }
+function openDrawer(){ side.classList.add("open"); scrim.hidden=false; menuBtn.setAttribute("aria-expanded","true"); syncSide(); var a=side.querySelector("a"); if(a) a.focus(); }
+function closeDrawer(){ if(!side.classList.contains("open")) return; side.classList.remove("open"); scrim.hidden=true; menuBtn.setAttribute("aria-expanded","false"); syncSide(); }
+
+var curView=null, pendingFlash=null;
+function route(){
+  var h=location.hash.slice(1); var v=VIEW_IDS.indexOf(h)>=0?h:"inicio";
+  var changed=v!==curView; curView=v;
+  $$("main > section.view").forEach(function(s){ s.hidden=s.getAttribute("data-view")!==v; });
+  $$("#side a[data-v]").forEach(function(a){ if(a.getAttribute("data-v")===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  $$("#tabbar a").forEach(function(a){ a.classList.toggle("on",a.getAttribute("data-k")===v); });
+  closeDrawer();
+  if(pendingFlash){ var t=pendingFlash; pendingFlash=null; setTimeout(function(){flash(t);},40); }
+  else if(changed){ window.scrollTo(0,0); }
+}
+function go(v,target){ pendingFlash=target||null; if(location.hash==="#"+v) route(); else location.hash=v; }
+function flash(target){
+  var n=typeof target==="string"?$(target):target; if(!n) return;
+  try{ n.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){ n.scrollIntoView(); }
+  n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash");
+}
+
+/* ===================== INICIO ===================== */
+function renderHome(){
+  var box=$("#homeFamily");
+  if(!hasFam()){
+    box.innerHTML="<div class='empty-fam'><h2 class='h3'>Crea el perfil de vuestra familia</h2><p>Añade a tus hijos e hijas y al bebé que esperáis, si es el caso. La guía se adaptará a vosotros:</p><ul><li>marcará la edad de cada uno en las etapas y en los gráficos;</li><li>te avisará de los próximos cribados recomendados;</li><li>adaptará Nuevo hermano, Emociones y Situaciones a vuestras edades.</li></ul><div class='btns'><a class='btn primary' href='#familia'>"+icon("familia")+"Crear el perfil</a><button type='button' class='btn' id='homeEx'>Ver con una familia de ejemplo</button></div></div>";
+    $("#homeEx").addEventListener("click",loadExample);
+    return;
+  }
+  var h="";
+  if(fam.ejemplo) h+="<div class='exbar'><span>Es una <b>familia de ejemplo</b>. Cámbiala por la vuestra en Mi familia.</span><span class='btns'><a class='btn-link' href='#familia'>Editar</a><button type='button' class='btn-link danger' id='homeExOff'>Quitar el ejemplo</button></span></div>";
+  h+="<div style='display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between'><h2 class='h3'>"+esc(fam.nombre||"Vuestra familia")+"</h2><a class='btn-link' href='#familia'>Editar la familia</a></div>";
+  h+="<div class='kids'>";
+  KIDS.forEach(function(k){
+    var si=stageIndex(k.months), st=si>=0?STAGES[si]:null, sl=sleepFor(k.months), sc=k.months<31?nextScreen(k.months):null;
+    h+="<article class='kid' style='--k:"+k.color+"'><div class='kid-h'><span class='kid-av'>"+esc(k.name.charAt(0).toUpperCase())+"</span><div><h3>"+esc(k.name)+"</h3><p>"+ageText(k.chrono)+(k.corr!=null?" · "+ageText(k.corr)+" corregidos":"")+"</p></div></div>";
+    if(st){
+      h+="<button type='button' class='stagebtn' data-stage='"+si+"'>"+st.label+" <span>· "+st.nick+"</span></button><dl>";
+      h+="<dt>Ahora</dt><dd><div class='keychips'>"+st.keys.map(function(x){return "<span>"+x+"</span>";}).join("")+"</div></dd>";
+      if(sl) h+="<dt>Sueño</dt><dd class='num'>"+sl.a+"–"+sl.b+" h en 24 h</dd>";
+      if(sc){ var dm=sc.m-k.months; h+="<dt>Cribado</dt><dd>"+(Math.abs(dm)<=1?"Le toca ahora: ":"A los "+sc.m+" meses: ")+sc.t+(Math.abs(dm)>1?" ("+inMonths(dm)+")":"")+". <span class='small'>Recomendación AAP; coméntalo en la revisión.</span></dd>"; }
+      if(si<STAGES.length-1) h+="<dt>Después</dt><dd>"+STAGES[si+1].label+" · "+STAGES[si+1].nick+", "+inMonths(STAGES[si+1].from-k.months)+"</dd>";
+      h+="</dl><div class='acts'><button type='button' class='btn' data-stage='"+si+"'>Ver su etapa</button></div>";
+    } else {
+      h+="<p class='small'>Tiene más de 6 años: esta guía llega hasta los 6.</p>";
+    }
+    h+="</article>";
+  });
+  BABIES.forEach(function(b){
+    h+="<article class='kid' style='--k:"+b.color+"'><div class='kid-h'><span class='kid-av'>"+icon("bebe")+"</span><div><h3>"+esc(b.name)+"</h3><p>En camino</p></div></div><dl>";
+    if(b.days>=0) h+="<dt>Fecha</dt><dd>"+fmtDate(b.due)+" · "+(b.weeks<=1?"esta semana":"dentro de "+b.weeks+" semanas")+"</dd>";
+    else h+="<dt>Fecha</dt><dd>La fecha prevista ya ha pasado. Cuando nazca, cambia «En camino» por «Ya ha nacido» en Mi familia.</dd>";
+    if(KIDS.length) h+="<dt>Hermanos</dt><dd>"+KIDS.map(function(k){return esc(k.name)+" tendrá "+ageText(monthsBetween(k.birth,b.due));}).join("; ")+".</dd>";
+    h+="</dl><div class='acts'>"+(KIDS.length?"<a class='btn' href='#hermano'>Preparar a "+esc(KIDS.map(function(k){return k.name;}).join(" y "))+"</a>":"<a class='btn' href='#etapas'>Ver los primeros meses</a>")+"</div></article>";
+  });
+  h+="</div>";
+  var items=forNow();
+  if(items.length){ h+="<h2 class='h3' style='margin-top:6px'>Para vosotros ahora</h2><div class='todo-now'>"+items.map(function(it){return "<a href='#"+it.v+"'"+(it.t?" data-target='"+esc(it.t)+"'":"")+">"+icon(it.i)+"<span><b>"+it.h+"</b><span class='d'>"+it.d+"</span></span></a>";}).join("")+"</div>"; }
+  box.innerHTML=h;
+  $$("[data-stage]",box).forEach(function(b){ b.addEventListener("click",function(){ selectStage(parseInt(b.getAttribute("data-stage"),10)); go("etapas"); }); });
+  $$(".todo-now a[data-target]",box).forEach(function(a){ a.addEventListener("click",function(e){ e.preventDefault(); go(a.getAttribute("href").slice(1),a.getAttribute("data-target")); }); });
+  var off=$("#homeExOff"); if(off) off.addEventListener("click",clearFam);
+}
+function forNow(){
+  var out=[], sc=sibScenario();
+  if(sc && sc.type==="espera") out.push({v:"hermano",i:"hermano",h:"Llega un hermano",d:"Cómo preparar a "+sc.olders.map(function(o){return o.k.name;}).join(" y ")+" antes del parto, y qué puede pasar después."});
+  if(sc && sc.type==="reciente") out.push({v:"hermano",i:"hermano",h:"Hermano reciente",d:"Celos, regresiones y preferencia por uno de los padres: qué es normal y qué ayuda."});
+  var tant=KIDS.filter(function(k){return k.months>=18&&k.months<48;});
+  if(tant.length) out.push({v:"emociones",i:"emociones",h:"Edad de más rabietas",d:tant.map(function(k){return k.name;}).join(" y ")+" está en la franja de 18 a 48 meses. Qué hacer antes, durante y después."});
+  var babies=KIDS.filter(function(k){return k.months<12;});
+  if(babies.length || BABIES.some(function(b){return b.weeks<=16;})) out.push({v:"sueno",i:"sueno",h:"Sueño seguro el primer año",d:"Boca arriba, cuna despejada, en vuestra habitación; y qué dicen la AEP y la AAP sobre el colecho.",t:"[data-idx='Sueño seguro del bebé (AAP 2022)']"});
+  var sep=KIDS.filter(function(k){return k.months>=6&&k.months<24;});
+  if(sep.length) out.push({v:"situaciones",i:"situaciones",h:"Ansiedad de separación",d:"Es máxima entre los 14 y los 18 meses. Cómo despedirse.",t:"#sit-separacion"});
+  var pot=KIDS.filter(function(k){return k.months>=18&&k.months<42;});
+  if(pot.length) out.push({v:"situaciones",i:"situaciones",h:"Dejar el pañal",d:"Señales de que está preparado y por qué no conviene empezar demasiado pronto.",t:"#sit-panal"});
+  var fear=KIDS.filter(function(k){return k.months>=36&&k.months<72;});
+  if(fear.length) out.push({v:"sueno",i:"sueno",h:"Pesadillas y terrores nocturnos",d:"Cómo distinguirlos y qué hacer en cada caso.",t:"[data-idx='Terrores nocturnos y pesadillas']"});
+  return out.slice(0,5);
+}
+
+/* ===================== EDITOR DE FAMILIA ===================== */
+function renderEditor(){
+  $("#famNombre").value=fam.nombre||"";
+  $("#edExample").hidden=!fam.ejemplo;
+  $("#loadEx").hidden=fam.hijos.length>0;
+  var box=$("#kidsEd");
+  if(!fam.hijos.length){ box.innerHTML="<p class='emptymsg'>Todavía no hay nadie. Empieza añadiendo a tu hijo o hija, o al bebé que esperáis.</p>"; return; }
+  box.innerHTML=fam.hijos.map(function(h,i){
+    var id=h.id, born=h.estado!=="encamino";
+    return "<div class='kid-ed' data-id='"+id+"' style='--k:"+kidColor(i)+"'>"+
+      "<div class='kid-ed-h'><span class='kid-av'>"+(born?esc((h.nombre||"?").charAt(0).toUpperCase()||"?"):icon("bebe"))+"</span><b>"+esc(kidName(h,i))+"</b><button type='button' class='btn-link danger' data-act='del'>Quitar</button></div>"+
+      "<div class='seg' role='group' aria-label='Situación'><button type='button' data-estado='nacido' aria-pressed='"+born+"'>Ya ha nacido</button><button type='button' data-estado='encamino' aria-pressed='"+(!born)+"'>En camino</button></div>"+
+      "<label for='"+id+"-nombre'>Nombre o apodo<input type='text' id='"+id+"-nombre' data-f='nombre' value='"+esc(h.nombre||"")+"' placeholder='"+(born?"Por ejemplo: Leo":"Por ejemplo: Bebé")+"' autocomplete='off'></label>"+
+      "<label for='"+id+"-fecha'>"+(born?"Fecha de nacimiento":"Fecha prevista de parto")+"<input type='date' id='"+id+"-fecha' data-f='fecha' value='"+esc(h.fecha||"")+"'"+(born?" max='"+isoOffset(0)+"'":" min='"+isoOffset(-60)+"'")+"></label>"+
+      (born?"<label class='chk' for='"+id+"-prem'><input type='checkbox' id='"+id+"-prem' data-f='prematuro'"+(h.prematuro?" checked":"")+">Nació prematuro (antes de la semana 37)</label>":"")+
+      (born&&h.prematuro?"<label for='"+id+"-fpp'>Fecha prevista de parto que tenía<input type='date' id='"+id+"-fpp' data-f='fpp' value='"+esc(h.fpp||"")+"'></label><p class='small'>Hasta los 2 años, la guía usará su edad corregida.</p>":"")+
+      "<p class='out' data-out></p></div>";
+  }).join("");
+  updateEdOuts();
+}
+function updateEdOuts(){
+  $$("#kidsEd .kid-ed").forEach(function(row){
+    var id=row.getAttribute("data-id"), out=row.querySelector("[data-out]");
+    var k=KIDS.filter(function(x){return x.id===id;})[0], b=BABIES.filter(function(x){return x.id===id;})[0];
+    if(k){ var si=stageIndex(k.months); out.textContent=ageText(k.chrono)+(k.corr!=null?" ("+ageText(k.corr)+" corregidos)":"")+(si>=0?" · etapa "+STAGES[si].label:" · más de 6 años"); }
+    else if(b){ out.textContent=b.days>=0?"Nace "+(b.weeks<=1?"esta semana":"dentro de "+b.weeks+" semanas"):"La fecha prevista ya ha pasado"; }
+    else { var h=fam.hijos.filter(function(x){return x.id===id;})[0]; out.textContent=(h&&h.fecha)?"Revisa la fecha.":"Falta la fecha."; }
+    var hb=row.querySelector(".kid-ed-h b"), hh=fam.hijos.filter(function(x){return x.id===id;})[0];
+    if(hb&&hh) hb.textContent=kidName(hh,fam.hijos.indexOf(hh));
+  });
+}
+function famChanged(rebuildEditor){
+  saveFam(); computeFam(); autoStage();
+  if(rebuildEditor) renderEditor(); else updateEdOuts();
+  renderFamily();
+}
+function bindEditor(){
+  $("#famNombre").addEventListener("input",function(e){ fam.nombre=e.target.value; fam.ejemplo=false; $("#edExample").hidden=true; famChanged(false); });
+  var box=$("#kidsEd");
+  box.addEventListener("input",function(e){
+    var row=e.target.closest(".kid-ed"); if(!row) return; var h=fam.hijos.filter(function(x){return x.id===row.getAttribute("data-id");})[0]; if(!h) return;
+    var f=e.target.getAttribute("data-f"); if(!f||f==="prematuro") return;
+    h[f]=e.target.value; fam.ejemplo=false; $("#edExample").hidden=true; famChanged(false);
+  });
+  box.addEventListener("change",function(e){
+    var row=e.target.closest(".kid-ed"); if(!row) return; var h=fam.hijos.filter(function(x){return x.id===row.getAttribute("data-id");})[0]; if(!h) return;
+    if(e.target.getAttribute("data-f")==="prematuro"){ h.prematuro=e.target.checked; fam.ejemplo=false; famChanged(true); var n=document.getElementById(h.id+(h.prematuro?"-fpp":"-prem")); if(n) n.focus(); }
+  });
+  box.addEventListener("click",function(e){
+    var btn=e.target.closest("button"); if(!btn) return; var row=btn.closest(".kid-ed"); if(!row) return;
+    var id=row.getAttribute("data-id"); var h=fam.hijos.filter(function(x){return x.id===id;})[0]; if(!h) return;
+    if(btn.getAttribute("data-act")==="del"){
+      if(btn.getAttribute("data-confirm")==="1"){ fam.hijos=fam.hijos.filter(function(x){return x.id!==id;}); fam.ejemplo=false; famChanged(true); }
+      else { btn.setAttribute("data-confirm","1"); btn.textContent="¿Seguro? Pulsa otra vez"; setTimeout(function(){ if(btn.isConnected){ btn.removeAttribute("data-confirm"); btn.textContent="Quitar"; } },4000); }
+      return;
+    }
+    var est=btn.getAttribute("data-estado");
+    if(est && h.estado!==est){ h.estado=est; h.fecha=""; h.prematuro=false; h.fpp=""; fam.ejemplo=false; famChanged(true); var n=document.getElementById(id+"-fecha"); if(n) n.focus(); }
+  });
+  $("#addKid").addEventListener("click",function(){ var h={id:uid(),nombre:"",estado:"nacido",fecha:"",prematuro:false,fpp:""}; fam.hijos.push(h); fam.ejemplo=false; famChanged(true); var n=document.getElementById(h.id+"-nombre"); if(n) n.focus(); });
+  $("#addBaby").addEventListener("click",function(){ var h={id:uid(),nombre:"",estado:"encamino",fecha:"",prematuro:false,fpp:""}; fam.hijos.push(h); fam.ejemplo=false; famChanged(true); var n=document.getElementById(h.id+"-nombre"); if(n) n.focus(); });
+  $("#loadEx").addEventListener("click",loadExample);
+  $("#edExampleOff").addEventListener("click",clearFam);
+  var rb=$("#resetFam");
+  rb.addEventListener("click",function(){
+    if(rb.getAttribute("data-confirm")==="1"){ clearFam(); rb.removeAttribute("data-confirm"); rb.textContent="Borrar el perfil"; return; }
+    rb.setAttribute("data-confirm","1"); rb.textContent="¿Seguro? Pulsa otra vez para borrarlo todo";
+    setTimeout(function(){ rb.removeAttribute("data-confirm"); rb.textContent="Borrar el perfil"; },4000);
+  });
+}
+function loadExample(){
+  var b=new Date(); b.setMonth(b.getMonth()-19); b.setDate(b.getDate()-5);
+  fam={nombre:"Familia de ejemplo",ejemplo:true,hijos:[
+    {id:uid(),nombre:"Leo",estado:"nacido",fecha:b.toISOString().slice(0,10),prematuro:false,fpp:""},
+    {id:uid(),nombre:"Bebé",estado:"encamino",fecha:isoOffset(70),prematuro:false,fpp:""}]};
+  saveFam(); computeFam(); autoStage(); renderEditor(); renderFamily();
+}
+function clearFam(){ fam={nombre:"",hijos:[],ejemplo:false}; store(KEY_FAM,null); computeFam(); renderEditor(); renderFamily(); }
+
+/* ===================== ETAPAS ===================== */
+var cur=0;
+function renderChips(){
+  var box=$("#chips"); box.innerHTML="";
+  STAGES.forEach(function(s,i){
+    var here=KIDS.filter(function(k){return stageIndex(k.months)===i;});
+    var b=document.createElement("button"); b.type="button"; b.className="chip"; b.setAttribute("aria-pressed",String(i===cur));
+    b.innerHTML="<b>"+s.label+"</b><span>"+s.nick+"</span>"+(here.length?"<span class='kbs'>"+here.map(function(k){return badge(k);}).join("")+"</span>":"");
+    b.addEventListener("click",function(){selectStage(i);});
+    box.appendChild(b);
+  });
+}
+function renderRuler(){
+  var r=$("#ruler"); $$(".ruler-lab,.ruler-mark",r).forEach(function(n){n.remove();});
+  for(var y=0;y<=6;y++){ var l=document.createElement("span"); l.className="ruler-lab"+(y===0?" first":"")+(y===6?" end":""); l.style.left=(y/6*100)+"%"; l.textContent=y===0?"0":y+(y===1?" año":" años"); r.appendChild(l); }
+  var s=STAGES[cur]; var sel=$("#rulerSel"); sel.style.left=(s.from/72*100)+"%"; sel.style.width=((s.to-s.from)/72*100)+"%";
+  KIDS.forEach(function(k,j){
+    if(k.months>72) return;
+    var pct=k.months/72*100, mk=document.createElement("div");
+    mk.className="ruler-mark"+(pct>78?" right":""); mk.style.left="calc("+pct+"% - 1px)"; mk.style.setProperty("--k",k.color);
+    mk.style.top=(j%2?"16px":"0");
+    mk.innerHTML="<span>"+esc(k.name)+" · "+shortAge(k.months)+"</span>"; r.appendChild(mk);
+  });
+}
+function renderStage(){
+  var s=STAGES[cur], box=$("#stage");
+  var here=KIDS.filter(function(k){return stageIndex(k.months)===cur;});
+  var soon=KIDS.filter(function(k){return k.months<s.from && s.from-k.months<=6;});
+  var fites=DOMAINS.map(function(d){return "<div class='blk' style='--c:"+d.c+"' data-sk='"+d.k+"'><h3>"+d.t+"</h3>"+list(s[d.k])+"</div>";}).join("");
+  box.innerHTML=
+   "<div class='stage-head'><div><p class='eyebrow'>Etapa "+(cur+1)+" de "+STAGES.length+"</p><h2 class='num'>"+s.label+"</h2><p class='nick'>"+s.nick+"</p></div>"+
+   "<div class='pn'><button type='button' id='prevS'"+(cur===0?" disabled":"")+">← Anterior</button><button type='button' id='nextS'"+(cur===STAGES.length-1?" disabled":"")+">Siguiente →</button></div></div>"+
+   "<div><p class='stage-sum'>"+s.sum+"</p><div class='keys'>"+s.keys.map(function(k){return "<span class='key num'>"+k+"</span>";}).join("")+"</div>"+
+   (here.length?"<div class='here-line'>En esta etapa: "+here.map(function(k){return badge(k,shortAge(k.months));}).join("")+"</div>":"")+
+   (soon.length?"<div class='here-line'>Pronto: "+soon.map(function(k){return badge(k,inMonths(s.from-k.months));}).join("")+"</div>":"")+"</div>"+
+   "<div class='stage-grid'><div class='fites'><p class='note75'>Hitos: lo que hacen <b>3 de cada 4 niños</b> al terminar esta etapa. Cada niño tiene su ritmo.</p>"+fites+"</div>"+
+   "<div class='col'><div class='cura'><div class='blk' style='--c:var(--sleep)' data-sk='sleep'><h3>Sueño</h3>"+list(s.sleep)+"</div><div class='blk' style='--c:var(--food)' data-sk='food'><h3>Alimentación</h3>"+list(s.food)+"</div></div>"+
+   "<div class='consulta' data-sk='cons'><h3>Coméntalo con pediatría si…</h3>"+list(s.cons)+"</div></div></div>"+
+   "<div class='acomp' data-sk='acomp'><h3>Cómo acompañarle</h3>"+list(s.acomp)+"</div>"+
+   "<p class='srcline'>Fuentes de esta etapa: "+s.src+".</p>";
+  $("#prevS").addEventListener("click",function(){selectStage(cur-1);});
+  $("#nextS").addEventListener("click",function(){selectStage(cur+1);});
+}
+function selectStage(i){ if(i<0||i>=STAGES.length) return; cur=i; store("crecer_etapa",String(i)); renderChips(); renderRuler(); renderStage();
+  var c=$("#chips").children[i]; if(c&&c.scrollIntoView){ try{c.scrollIntoView({block:"nearest",inline:"nearest"});}catch(e){} } }
+
+/* ===================== GRÁFICOS ===================== */
+function axisRow(min,max,ticks,fmt,lab){
+  return "<div class='rc-axis'><div class='rc-lab small'>"+(lab||"")+"</div><div class='rc-ticks'>"+ticks.map(function(v,i){var cls=i===0?"first":(i===ticks.length-1?"last":""); return "<span class='"+cls+"' style='left:"+((v-min)/(max-min)*100)+"%'>"+fmt(v)+"</span>";}).join("")+"</div></div>";
+}
+function segHtml(a,b,min,max,cls,c,label){
+  var A=Math.max(a,min), B=Math.min(b,max); if(B<=A) return "";
+  return "<span class='rc-seg"+(cls==="l"?" light":"")+(b>max?" cont":"")+"' style='--c:"+c+";left:"+((A-min)/(max-min)*100)+"%;width:"+((B-A)/(max-min)*100)+"%'>"+(label?"<em>"+label+"</em>":"")+"</span>";
+}
+function marksHtml(min,max){ return KIDS.filter(function(k){return k.months>=min&&k.months<=max;}).map(function(k){ return "<span class='rc-mark' style='--k:"+k.color+";left:calc("+((k.months-min)/(max-min)*100)+"% - 1px)'></span>"; }).join(""); }
+function kLegend(sel,min,max){
+  var ks=KIDS.filter(function(k){return k.months>=min&&k.months<=max;});
+  $(sel).innerHTML=ks.length?"<span>Líneas de color:</span>"+ks.map(function(k){return badge(k,shortAge(k.months));}).join(""):"";
+}
+var curWin="apego";
+function renderGantt(){
+  var min=0,max=72, ticks=[0,12,24,36,48,60,72];
+  var fmt=function(v){return v===0?"0":(v/12)+" a";};
+  var h="<div class='rc' style='--n:6;min-width:520px'>"+axisRow(min,max,ticks,fmt,"Edad");
+  WINDOWS.forEach(function(w){
+    if(w.g){ h+="<div class='rc-group'><span class='g'>"+w.g+"</span></div>"; return; }
+    h+="<button type='button' class='rc-row' data-w='"+w.id+"' aria-pressed='"+(w.id===curWin)+"'><span class='rc-lab'>"+w.name+"<small>"+w.sub+"</small></span><span class='rc-track'>"+w.segs.map(function(s){return segHtml(s[0],s[1],min,max,s[2],w.c);}).join("")+marksHtml(min,max)+"</span></button>";
+  });
+  h+=axisRow(min,max,ticks,fmt,"")+"</div>";
+  var g=$("#gantt"); g.innerHTML=h;
+  $$("button.rc-row",g).forEach(function(b){ b.addEventListener("click",function(){ curWin=b.getAttribute("data-w"); renderGantt(); renderWin(); if(window.matchMedia("(max-width:860px)").matches){ try{$("#fdetail").scrollIntoView({behavior:"smooth",block:"start"});}catch(e){} } }); });
+  kLegend("#kLegendG",0,72);
+}
+function fmtM(m){ if(m<24) return m+" m"; var y=m/12; return (Number.isInteger(y)?y:y.toFixed(1).replace(".",","))+" a"; }
+function renderWin(){
+  var w=WINDOWS.filter(function(x){return x.id===curWin;})[0]; if(!w) return;
+  var range=w.segs.filter(function(s){return s[2]==="s";}).map(function(s){return fmtM(s[0])+"–"+fmtM(Math.min(s[1],84));}).join(", ");
+  var inside=KIDS.filter(function(k){return w.segs.some(function(s){return s[2]==="s"&&k.months>=s[0]&&k.months<s[1];});});
+  $("#fdetail").innerHTML="<span class='tag'>"+(w.mont?"Marco Montessori":"Neurociencia y desarrollo")+" · <span class='num'>"+range+"</span></span><h3>"+w.name+"</h3>"+
+    (inside.length?"<div class='here-line' style='margin-top:0'>Ahora mismo en esta ventana: "+inside.map(function(k){return badge(k,shortAge(k.months));}).join("")+"</div>":"")+
+    (w.mont?"<p class='small'>"+MONT_TEXT+"</p>":"")+"<p class='prose'>"+w.text+"</p><div><b>Qué puedes hacer</b><ul class='list' style='margin-top:6px'>"+w.todo.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul></div>"+
+    "<p class='srcline'>Fuente: "+(w.src||MONT_SRC)+"</p>";
+}
+function renderWho(){
+  var min=0,max=18,ticks=[0,3,6,9,12,15,18];
+  var h="<div class='rc' style='--n:6;--lab:170px;min-width:480px'>"+axisRow(min,max,ticks,function(v){return v+" m";},"Meses");
+  WHO.forEach(function(w){ var lab=String(w.a).replace(".",",")+"–"+String(w.b).replace(".",","); h+="<div class='rc-row'><span class='rc-lab'>"+w.name+"</span><span class='rc-track'>"+segHtml(w.a,w.b,min,max,"s","var(--motor)",lab)+marksHtml(min,max)+"</span></div>"; });
+  $("#who").innerHTML=h+"</div>";
+  kLegend("#kLegendW",0,18);
+}
+function renderSleep(){
+  var min=8,max=18,ticks=[8,10,12,14,16,18];
+  var h="<div class='rc' style='--n:5;--lab:170px;min-width:460px'>"+axisRow(min,max,ticks,function(v){return v+" h";},"Horas / 24 h");
+  SLEEP.forEach(function(s){
+    var ks=KIDS.filter(function(k){return k.months>=s.m[0]&&k.months<s.m[1];});
+    h+="<div class='rc-row'><span class='rc-lab'>"+s.name+"<small>"+s.s+"</small>"+(ks.length?"<span class='kbs'>"+ks.map(function(k){return badge(k);}).join("")+"</span>":"")+"</span><span class='rc-track'>"+segHtml(s.a,s.b,min,max,"s","var(--sleep)",s.a+"–"+s.b+" h")+"</span></div>";
+  });
+  $("#sleepChart").innerHTML=h+"</div>";
+}
+function bars(id,rows,color){
+  $(id).innerHTML=rows.map(function(r){return "<div class='bar'><span class='small num' style='color:var(--ink2)'>"+r[0]+"</span><span class='t'><span class='f' style='width:"+r[1]+"%;background:"+color+"'></span></span><span class='v'>"+r[1]+" %</span></div>";}).join("");
+}
+
+/* ===================== APARTADOS ADAPTADOS ===================== */
+function renderEmoFam(){
+  var ks=KIDS.filter(function(k){return k.months>=12&&k.months<60;});
+  if(!ks.length){ $("#emoFam").innerHTML=""; return; }
+  $("#emoFam").innerHTML="<div class='famnote'><div class='fh'>"+icon("familia")+"En vuestra familia</div><ul>"+ks.map(function(k){
+    var m=k.months, t;
+    if(m<18) t="empiezan las primeras rabietas; distraer o dejar que pasen es válido";
+    else if(m<24) t="el 87 % de los niños de su edad tiene rabietas";
+    else if(m<30) t="está en plena franja de rabietas (18–48 meses)";
+    else if(m<36) t="el 91 % de los niños de su edad tiene rabietas: es el pico";
+    else if(m<42) t="las rabietas empiezan a bajar, aunque siguen siendo habituales";
+    else if(m<48) t="el 59 % de los niños de su edad aún tiene rabietas";
+    else t="las rabietas son menos frecuentes, pero pueden durar algo más";
+    return "<li>"+badge(k,shortAge(m))+" "+t+".</li>";
+  }).join("")+"</ul></div>";
+}
+function renderSib(){
+  var sc=sibScenario(), box=$("#sibFam");
+  $$("#sibSteps .step").forEach(function(s){ s.classList.remove("now"); var t=s.querySelector(".nowtag"); if(t) t.remove(); });
+  $$("#sibAgeTbl tbody tr").forEach(function(tr){ tr.classList.remove("hl"); var k=tr.querySelector(".kbs"); if(k) k.remove(); });
+  if(!sc){
+    box.innerHTML=BABIES.length&&!KIDS.length?"<div class='famnote'><div class='fh'>"+icon("familia")+"En vuestra familia</div><p>Esperáis vuestro primer bebé. Este apartado os servirá si más adelante llega un hermano.</p></div>":
+      "<div class='famnote'><div class='fh'>"+icon("familia")+"Adaptado a vuestra familia</div><p>Si esperáis un bebé y ya tenéis un hijo o una hija, añadidlos en <a href='#familia'>Mi familia</a>: aquí veréis en qué fase estáis y qué fila de la tabla os toca.</p></div>";
+    return;
+  }
+  var ph, msg;
+  if(sc.type==="espera"){
+    ph="antes";
+    msg="<b>"+esc(sc.baby.name)+"</b> "+(sc.baby.days>=0?"llega "+(sc.baby.weeks<=1?"esta semana":"dentro de unas "+sc.baby.weeks+" semanas")+" ("+fmtDate(sc.baby.due)+")":"tenía fecha prevista el "+fmtDate(sc.baby.due))+". "+sc.olders.map(function(o){return esc(o.k.name)+" tendrá "+ageText(o.ageAt);}).join("; ")+" cuando nazca.";
+  } else {
+    ph=sc.baby.chrono<1?"primeros":"meses";
+    msg="<b>"+esc(sc.baby.name)+"</b> tiene "+ageText(sc.baby.chrono)+". "+sc.olders.map(function(o){return esc(o.k.name)+" tenía "+ageText(o.ageAt);}).join("; ")+" cuando nació.";
+  }
+  box.innerHTML="<div class='famnote'><div class='fh'>"+icon("familia")+"En vuestra familia</div><p>"+msg+"</p><p class='small'>La fase en la que estáis y la edad del mayor están marcadas abajo.</p></div>";
+  var step=$("#sibSteps .step[data-ph='"+ph+"']");
+  if(step){ step.classList.add("now"); var t=document.createElement("span"); t.className="nowtag"; t.textContent="Ahora estáis aquí"; step.insertBefore(t,step.firstChild); }
+  $$("#sibAgeTbl tbody tr").forEach(function(tr){
+    var a=+tr.getAttribute("data-from"), b=+tr.getAttribute("data-to");
+    var os=sc.olders.filter(function(o){return o.ageAt>=a&&o.ageAt<b;});
+    if(os.length){ tr.classList.add("hl"); var d=document.createElement("div"); d.className="kbs"; d.innerHTML=os.map(function(o){return badge(o.k,shortAge(o.ageAt));}).join(""); tr.cells[0].appendChild(d); }
+  });
+}
+function renderAlertFam(){
+  var box=$("#alertFam");
+  $$("#teaDl .kbs, #motorAl .kbs").forEach(function(n){n.remove();});
+  $$("#teaDl .hl, #motorAl .hl").forEach(function(n){n.classList.remove("hl");});
+  var ks=KIDS.filter(function(k){return k.months<72;});
+  if(!ks.length){ box.innerHTML=""; return; }
+  box.innerHTML="<div class='famnote'><div class='fh'>"+icon("familia")+"En vuestra familia</div><ul>"+ks.map(function(k){
+    var sc=k.months<31?nextScreen(k.months):null, si=stageIndex(k.months);
+    return "<li>"+badge(k,shortAge(k.months))+" Revisa los hitos de su etapa"+(si>=0?" ("+STAGES[si].label+")":"")+(sc?"; próximo cribado recomendado a los "+sc.m+" meses ("+sc.t+")":"")+".</li>";
+  }).join("")+"</ul></div>";
+  var dts=$$("#teaDl dt");
+  dts.forEach(function(dt){
+    var a=+dt.getAttribute("data-from"), b=+dt.getAttribute("data-to");
+    var m=ks.filter(function(k){return k.months>=a&&k.months<b;});
+    if(m.length){ var dd=dt.nextElementSibling; dd.classList.add("hl"); var s=document.createElement("span"); s.className="kbs"; s.style.marginTop="4px"; s.innerHTML=m.map(function(k){return badge(k);}).join(""); dd.appendChild(s); }
+  });
+  $$("#motorAl li[data-from]").forEach(function(li){
+    var a=+li.getAttribute("data-from"), b=+li.getAttribute("data-to");
+    var m=ks.filter(function(k){return k.months>=a&&k.months<b;});
+    if(m.length){ li.classList.add("hl"); var s=document.createElement("span"); s.className="kbs"; s.style.marginTop="4px"; s.innerHTML=m.map(function(k){return badge(k);}).join(""); li.appendChild(s); }
+  });
+}
+
+/* ===================== SITUACIONES ===================== */
+var sitFilter=null;
+function sitKids(s){
+  var out=KIDS.filter(function(k){return k.months>=s.r[0]&&k.months<s.r[1];});
+  if(s.r[0]===0) BABIES.filter(function(b){return b.days>=0&&b.weeks<=16;}).forEach(function(b){ out.push(b); });
+  return out;
+}
+function famSitMatch(s){ if(s.sib && sibScenario()) return true; return sitKids(s).length>0; }
+function renderSitFilters(){
+  var F=[["todas","Todas"],["0-1","0–1 año"],["1-3","1–3 años"],["3-6","3–6 años"]];
+  if(hasFam()) F.unshift(["familia","Para mi familia"]);
+  if(!sitFilter || (sitFilter==="familia"&&!hasFam())) sitFilter=hasFam()?"familia":"todas";
+  $("#sitFilters").innerHTML=F.map(function(f){return "<button type='button' data-f='"+f[0]+"' aria-pressed='"+(f[0]===sitFilter)+"'>"+f[1]+"</button>";}).join("");
+  $$("#sitFilters button").forEach(function(b){b.addEventListener("click",function(){sitFilter=b.getAttribute("data-f"); renderSitFilters(); renderSits();});});
+}
+function renderSits(){
+  var R={"todas":[0,999],"0-1":[0,12],"1-3":[12,36],"3-6":[36,72]};
+  var L=SITS.filter(function(s){ if(sitFilter==="familia") return famSitMatch(s); var r=R[sitFilter]||R.todas; return s.r[0]<r[1]&&s.r[1]>r[0]; });
+  $("#sits").innerHTML=L.length?L.map(function(s){
+    var ks=sitKids(s), sib=s.sib&&sibScenario();
+    return "<article class='sit' id='sit-"+s.id+"'><p class='age'>"+s.age+"</p><h3>"+s.t+"</h3>"+
+      ((ks.length||sib)?"<div class='kbs'>"+ks.map(function(k){return badge(k,k.due?"pronto":"");}).join("")+(sib&&!ks.length?"<span class='kb' style='--k:var(--accent)'>Nuevo hermano</span>":"")+"</div>":"")+
+      "<p class='why'>"+s.why+"</p><ul>"+s.todo.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul><p class='say'><b>Puedes decir</b>"+s.say+"</p></article>";
+  }).join(""):"<p class='emptymsg'>No hay situaciones para este filtro.</p>";
+}
+
+/* ===================== OTRAS SECCIONES ===================== */
+function renderStatic(){
+  $("#princ").innerHTML=PRINC.map(function(p){return "<div class='pr' data-idx='Principio: "+esc(p.t)+"'><h3>"+p.t+"</h3><p>"+p.p+"</p><p class='ev'>"+p.ev+"</p></div>";}).join("");
+  $("#myths").innerHTML=MYTHS.map(function(m){return "<div class='myth'><div class='m'>"+m[0]+"</div><div>"+m[1]+"</div></div>";}).join("");
+  $("#srcs").innerHTML=SOURCES.map(function(g){return "<div><h3>"+g.g+"</h3><ul>"+g.items.map(function(i){return "<li><a href='"+i[1]+"' target='_blank' rel='noopener'>"+i[0]+"</a></li>";}).join("")+"</ul></div>";}).join("");
+  bars("#tantrumBars",[["18–24 meses",87],["30–36 meses",91],["42–48 meses",59]],"var(--emo)");
+  bars("#nightBars",[["6 m · 6 h",38],["6 m · 8 h",57],["12 m · 6 h",28],["12 m · 8 h",43]],"var(--sleep)");
+}
+function renderFamily(){
+  renderFamMini(); renderHome(); renderChips(); renderRuler(); renderStage(); renderGantt(); renderWin(); renderWho(); renderSleep();
+  renderEmoFam(); renderSib(); renderAlertFam(); renderSitFilters(); renderSits();
+}
+
+/* ===================== BÚSQUEDA ===================== */
+var INDEX=[];
+function viewTitle(v){ var n=NAV.filter(function(x){return x.v===v;})[0]; return n?n.t:""; }
+function buildIndex(){
+  INDEX=[];
+  var names={motor:"Motor",cog:"Cognitivo",lang:"Lenguaje",social:"Socioemocional",sleep:"Sueño",food:"Alimentación",acomp:"Cómo acompañar",cons:"Cuándo consultar"};
+  STAGES.forEach(function(s,i){
+    INDEX.push({p:"Etapas",t:s.label+" · "+s.nick,x:s.sum+" "+s.keys.join(" "),go:function(){selectStage(i); go("etapas","#stage .stage-head");}});
+    Object.keys(names).forEach(function(k){ s[k].forEach(function(item){ INDEX.push({p:"Etapas",t:s.label+" · "+names[k],x:strip(item),go:function(){selectStage(i); go("etapas","#stage [data-sk='"+k+"']");}}); }); });
+  });
+  WINDOWS.forEach(function(w){ if(w.g) return; INDEX.push({p:"Periodos sensibles",t:w.name,x:w.text+" "+w.todo.join(" "),go:function(){curWin=w.id; renderGantt(); renderWin(); go("ventanas","#fdetail");}}); });
+  SITS.forEach(function(s){ INDEX.push({p:"Situaciones",t:s.t,x:strip(s.why+" "+s.todo.join(" ")+" "+s.say),go:function(){sitFilter="todas"; renderSitFilters(); renderSits(); go("situaciones","#sit-"+s.id);}}); });
+  $$("[data-idx]").forEach(function(n){
+    var sec=n.closest("[data-view]"); if(!sec) return; var v=sec.getAttribute("data-view");
+    INDEX.push({p:viewTitle(v),t:n.getAttribute("data-idx"),x:n.textContent.replace(/\s+/g," "),go:function(){go(v,n);}});
+  });
+  NAV.forEach(function(n){ if(n.d) INDEX.push({p:"Apartado",t:n.t,x:n.d,go:function(){go(n.v);}}); });
+  INDEX.forEach(function(e){ e.nt=norm(e.t); e.nx=norm(e.x); });
+}
+function snippet(x,nx,q){
+  var i=nx.indexOf(q); if(i<0) return esc(x.slice(0,110))+(x.length>110?"…":"");
+  var a=Math.max(0,i-45), b=Math.min(x.length,i+q.length+65);
+  return (a>0?"…":"")+esc(x.slice(a,i))+"<mark>"+esc(x.slice(i,i+q.length))+"</mark>"+esc(x.slice(i+q.length,b))+(b<x.length?"…":"");
+}
+function runSearch(input,out,onPick){
+  var q=norm(input.value.trim());
+  if(q.length<2){ out.innerHTML=""; return; }
+  var words=q.split(/\s+/).filter(Boolean);
+  var hits=INDEX.map(function(e){ var sc=0; for(var j=0;j<words.length;j++){ var w=words[j], inT=e.nt.indexOf(w)>=0, inX=e.nx.indexOf(w)>=0; if(!inT&&!inX) return null; sc+=inT?3:1; } return {e:e,sc:sc}; }).filter(Boolean).sort(function(a,b){return b.sc-a.sc;}).slice(0,14);
+  out.innerHTML=hits.length?"":"<li class='none'>Sin resultados. Prueba con otra palabra (por ejemplo «dormir», «pegar», «comer»).</li>";
+  hits.forEach(function(h){ var li=document.createElement("li"); var b=document.createElement("button"); b.type="button";
+    b.innerHTML="<span class='rp'>"+esc(h.e.p)+"</span><span class='rt'>"+esc(h.e.t)+"</span><span class='rs'>"+snippet(h.e.x,h.e.nx,words[0])+"</span>";
+    b.addEventListener("click",function(){ onPick(); h.e.go(); }); li.appendChild(b); out.appendChild(li); });
+}
+var sov,qIn,qRes,qh,qhRes,lastFocus=null;
+function openSearch(){ lastFocus=document.activeElement; sov.hidden=false; qIn.value=""; qRes.innerHTML=""; setTimeout(function(){qIn.focus();},10); }
+function closeSearch(){ if(sov.hidden) return; sov.hidden=true; if(lastFocus&&lastFocus.focus) try{lastFocus.focus();}catch(e){} }
+
+/* ===================== TEMA ===================== */
+var themeBtn, mqDark;
+function effTheme(){ var t=document.documentElement.getAttribute("data-theme"); if(t==="dark"||t==="light") return t; return (mqDark&&mqDark.matches)?"dark":"light"; }
+function paintTheme(){ var d=effTheme()==="dark"; themeBtn.innerHTML=icon(d?"sol":"luna"); var l=d?"Cambiar al tema claro":"Cambiar al tema oscuro"; themeBtn.setAttribute("aria-label",l); themeBtn.title=l; }
+
+/* ===================== INICIO DE LA APP ===================== */
+renderNav();
+side=$("#side"); scrim=$("#scrim"); menuBtn=$("#tbMenu");
+mqDrawer=window.matchMedia?window.matchMedia("(max-width: 999px)"):{matches:false};
+menuBtn.addEventListener("click",function(){ side.classList.contains("open")?closeDrawer():openDrawer(); });
+scrim.addEventListener("click",closeDrawer);
+if(mqDrawer.addEventListener) mqDrawer.addEventListener("change",function(){ if(!mqDrawer.matches) closeDrawer(); syncSide(); });
+syncSide();
+
+themeBtn=$("#themeBtn"); mqDark=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+themeBtn.addEventListener("click",function(){ var n=effTheme()==="dark"?"light":"dark"; document.documentElement.setAttribute("data-theme",n); store("crecer_tema",n); paintTheme(); });
+if(mqDark){ try{ mqDark.addEventListener("change",paintTheme); }catch(e){ if(mqDark.addListener) mqDark.addListener(paintTheme); } }
+try{ new MutationObserver(paintTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]}); }catch(e){}
+var st=load("crecer_tema"); if(st==="dark"||st==="light") document.documentElement.setAttribute("data-theme",st);
+paintTheme();
+
+loadFam(); computeFam();
+var saved=parseInt(load("crecer_etapa"),10);
+if(!isNaN(saved)&&saved>=0&&saved<STAGES.length) cur=saved; else if(KIDS.length){ var si0=stageIndex(KIDS[KIDS.length-1].months); if(si0>=0) cur=si0; }
+renderStatic(); renderEditor(); bindEditor(); renderFamily();
+buildIndex();
+
+sov=$("#sov"); qIn=$("#q"); qRes=$("#qRes"); qh=$("#qh"); qhRes=$("#qhRes");
+$("#qTrigger").addEventListener("click",openSearch);
+$("#tbSearch").addEventListener("click",function(){ closeDrawer(); openSearch(); });
+$("#sclose").addEventListener("click",closeSearch);
+sov.addEventListener("click",function(e){ if(e.target===sov) closeSearch(); });
+qIn.addEventListener("input",function(){ runSearch(qIn,qRes,closeSearch); });
+qIn.addEventListener("keydown",function(e){ if(e.key==="Enter"){ var b=qRes.querySelector("button"); if(b) b.click(); } });
+qh.addEventListener("input",function(){ runSearch(qh,qhRes,function(){ qhRes.innerHTML=""; }); });
+qh.addEventListener("keydown",function(e){ if(e.key==="Enter"){ var b=qhRes.querySelector("button"); if(b) b.click(); } if(e.key==="Escape"){ qhRes.innerHTML=""; } });
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){ closeSearch(); closeDrawer(); }
+  if(e.key==="/" && !/input|textarea|select/i.test((e.target.tagName||"")) && !e.target.isContentEditable){ e.preventDefault(); openSearch(); }
+});
+window.addEventListener("hashchange",route);
+route();
+})();
+</script>
+
+</body></html>
